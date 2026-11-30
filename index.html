@@ -9,7 +9,7 @@
 			<div class="row">
 				<div class="col">
 					<div id="tabcontainer">
-						<div id="buffs-tab" class="contenttab lefttab activetab">Buffs</div>
+						<div id="buffs-tab" class="contenttab lefttab activetab">Combat</div>
 						<div id="skilling-tab" class="contenttab lefttab">Skilling</div>
 						<div id="compare-tab" class="contenttab lefttab" style="display:none;">Compare</div>
 						<div id="presets-tab" class="contenttab lefttab">Presets</div>
@@ -81,9 +81,9 @@
 					<tr>
 					<td>
 						<div class="list-group">
-						<label class="list-group-item table-item form-check form-switch form-check-label" for="animateDeadBuff">
-							<input class="form-check-input" type="checkbox" id="animateDeadBuff" role="switch">
-							Animate Dead
+						<label class="list-group-item table-item form-check form-switch form-check-label" for="antisanguineBuff">
+							<input class="form-check-input" type="checkbox" id="antisanguineBuff" role="switch">
+							Antisanguine
 						</label>
 						</div>
 					</td>
@@ -195,6 +195,25 @@
 					<tr>
 					<td>
 						<div class="list-group">
+						<label class="list-group-item table-item form-check form-switch form-check-label" for="vampBuff">
+							<input class="form-check-input" type="checkbox" id="vampBuff" role="switch">
+							Vampyrism
+						</label>
+						</div>
+					</td>
+					<td>
+						<div class="list-group">
+						<label class="list-group-item table-item form-check form-switch form-check-label" for="animateDeadBuff">
+							<input class="form-check-input" type="checkbox" id="animateDeadBuff" role="switch">
+							Animate Dead
+						</label>
+						</div>
+					</td>
+					</tr>
+
+					<tr>
+					<td>
+						<div class="list-group">
 						<label class="list-group-item table-item form-check form-switch form-check-label" for="lowFamiliarBar">
 							<input class="form-check-input" type="checkbox" id="lowFamiliarBar" role="switch">
 							Low Familiar
@@ -207,22 +226,6 @@
 							<input class="form-check-input" type="checkbox" id="quickPrayerBuff" role="switch">
 							Quick Prayer
 						</label>
-						</div>
-					</td>
-					</tr>
-
-					<tr>
-					<td>
-						<div class="list-group">
-						<label class="list-group-item table-item form-check form-switch form-check-label" for="antisanguineBuff">
-							<input class="form-check-input" type="checkbox" id="antisanguineBuff" role="switch">
-							Antisanguine
-						</label>
-						</div>
-					</td>
-					<td>
-						<div class="list-group">
-							<span class="list-group-item table-item">Placeholder</span>
 						</div>
 					</td>
 					</tr>
@@ -331,225 +334,46 @@
 		</div>
 
 		<div class="container tabcontent" id="presets-content" style="display:none;">
-			<div class="center">
-				<select class="dropdown" name="presets" id="presets">
-					<option value="new">--Create New--</option>
-				</select> 
-				<button class="btn btn-info btn-sm" id="exportPresets">Export</button>
-				<label class="btn btn-secondary btn-sm">
-					Import
-					<input type="file" id="importPresets" hidden/>
-				</label>
-			</div>
-			<div class="center">
-				<label class="form-check-label" for="presetName"  title="Preset name">
-					<form class="form-presets">
-						<input type="text" id="presetName" placeholder="Preset Name" autocomplete="off">
-						<button class="btn btn-primary btn-sm" id="savePreset">Save</button>
-						<button class="btn btn-danger btn-sm" id="deletePreset">Delete</button>
-					</form>
-				</label>
-			</div>
-			<table class="table-center">
-				<tr>
-					<td class="no-border">
-						<div class="presets-group" id="presets-col-left"></div>
-					</td>
-					<td class="no-border">
-						<div class="presets-group" id="presets-col-right"></div>
-					</td>
-				</tr>
-			</table>
-		</div>
+            <div class="preset-toolbar">
+                <select class="dropdown" name="presets" id="presets" aria-label="Choose preset"><option value="new">Create new preset</option></select>
+                <button type="button" id="duplicatePreset" disabled title="Create a copy of this preset">Duplicate</button>
+                <details class="preset-menu">
+                    <summary aria-label="Import and export presets">Import / Export</summary>
+                    <div class="preset-menu-items">
+                        <button type="button" id="exportPreset" disabled>Export selected</button>
+                        <button type="button" id="exportPresets">Export all</button>
+                        <button type="button" id="importPresetButton">Import…</button>
+                    </div>
+                </details>
+                <input type="file" id="importPresets" accept=".json,.txt,application/json,text/plain" hidden>
+            </div>
+            <form class="form-presets preset-toolbar">
+                <input type="text" id="presetName" placeholder="Preset name" aria-label="Preset name" autocomplete="off">
+                <button type="button" id="savePreset" class="preset-save">Save</button>
+                <button type="button" id="deletePreset" class="preset-delete">Delete</button>
+            </form>
+            <div class="preset-tabs" role="tablist" aria-label="Preset buffs">
+                <button type="button" id="preset-combat-tab" role="tab" aria-selected="true" aria-controls="preset-combat-panel">Combat</button>
+                <button type="button" id="preset-skilling-tab" role="tab" aria-selected="false" aria-controls="preset-skilling-panel" tabindex="-1">Skilling</button>
+            </div>
+            <div class="preset-options">
+                <div id="preset-combat-panel" role="tabpanel" aria-labelledby="preset-combat-tab">
+                    <table class="table-center"><tbody id="combat-preset-rows"></tbody></table>
+                </div>
+                <div id="preset-skilling-panel" role="tabpanel" aria-labelledby="preset-skilling-tab" hidden>
+                    <table class="table-center"><tbody id="skilling-preset-rows"></tbody></table>
+                </div>
+            </div>
+        </div>
 
-		<div class="container tabcontent settings-scroll" id="settings-content" style="display:none;">
-			<table class="table-center settings-table">
-				<tr>
-					<td colspan="2">
-						<div class="list-group">
-							<label class="list-group-item setting-item form-check-label" for="timeBufferSlider" title="Buffer time for warnings to be displayed.">
-								Time Buffer(s)
-								<input id="timeBufferSlider" class="input-range" type="range" min="1" max="60" step="1" value="15">
-								<output id="timeBufferSliderOutput">15</output>
-							</label>
-						</div>
-					</td>
-				</tr>
-
-				<tr>
-					<td colspan="2">
-						<div class="list-group">
-							<label class="list-group-item setting-item form-check-label" for="lowHealthSlider" title="Threshold to trigger Low Health warning.">
-								Health Threshold
-								<input id="lowHealthSlider" class="input-range" type="range" min="500" max="15000" step="500" value="5000">
-								<output id="lowHealthSliderOutput">5000</output>
-							</label>
-						</div>
-					</td>
-				</tr>
-
-				<tr>
-					<td colspan="2">
-						<div class="list-group">
-							<label class="list-group-item setting-item form-check-label" for="lowPrayerSlider" title="Threshold to trigger Low Prayer warning.">
-								Prayer Threshold
-								<input id="lowPrayerSlider" class="input-range" type="range" min="100" max="800" step="10" value="200">
-								<output id="lowPrayerSliderOutput">200</output>
-							</label>
-						</div>
-					</td>
-				</tr>
-
-				<tr>
-					<td colspan="2">
-						<div class="list-group">
-							<label class="list-group-item setting-item form-check-label" for="lowFamiliarSlider" title="Threshold to trigger Low Familiar Health warning.">
-								Familiar Threshold
-								<input id="lowFamiliarSlider" class="input-range" type="range" min="500" max="20000" step="500" value="10000">
-								<output id="lowFamiliarSliderOutput">10000</output>
-							</label>
-						</div>
-					</td>
-				</tr>
-
-				<tr>
-					<td colspan="2">
-						<div class="list-group">
-							<label class="list-group-item setting-item form-check-label" for="excaliburSlider" title="Health threshold to trigger Excalibur warning.">
-								Excalibur Threshold
-								<input id="excaliburSlider" class="input-range" type="range" min="1000" max="15000" step="500" value="9000">
-								<output id="excaliburSliderOutput">8000</output>
-							</label>
-						</div>
-					</td>
-				</tr>
-
-				<tr>
-					<td colspan="2">
-						<div class="list-group">
-							<label class="list-group-item setting-item form-check-label" for="ritualShardSlider" title="Prayer threshold to trigger Ritual Shard warning.">
-								Shard Threshold
-								<input id="ritualShardSlider" class="input-range" type="range" min="0" max="1100" step="50" value="700">
-								<output id="ritualShardSliderOutput">700</output>
-							</label>
-						</div>
-					</td>
-				</tr>
-
-				<tr>
-					<td colspan="2">
-						<div class="list-group">
-							<label class="list-group-item setting-item form-check-label" for="refreshRateSlider" title="Rate at which checks are done. The higher the refresh rate, the less accurate the app.">
-								Refresh Rate(ms)
-								<input id="refreshRateSlider" class="input-range" type="range" min="100" max="5000" step="100" value="1000">
-								<output id="refreshRateSliderOutput">1000</output>
-							</label>
-						</div>
-					</td>
-				</tr>
-
-				<tr>
-					<td colspan="2">
-						<div class="list-group">
-							<label class="list-group-item setting-item form-check-label" for="soundVolumeSlider" title="Volume for the Sounds alert.">
-								Sound Volume
-								<input id="soundVolumeSlider" class="input-range" type="range" min="0" max="1" step=".01" value="1">
-								<output id="soundVolumeSliderOutput">1</output>
-							</label>
-						</div>
-					</td>
-				</tr>
-
-				<!-- <tr>
-					<td colspan="2">
-						<div class="list-group">
-							<label class="list-group-item setting-item form-check-label" for="interfaceScalingDropdown" title="Set images to use based on the Interface Scaling in game.">
-								Interface Scaling
-								<select class="dropdown" name="interfaceScalingDropdown" id="interfaceScalingDropdown">
-								<option>100</option>
-								<option>135</option>
-								</select> 
-							</label>
-						</div>
-					</td>
-				</tr> -->
-
-				<tr>
-					<td>
-						<div class="list-group">
-							<label class="list-group-item setting-item form-check form-switch form-check-label" for="mouseTooltip" title="Display warnings on mouse.">
-								<input class="form-check-input" type="checkbox" id="mouseTooltip" role="switch">
-								Mouse Tooltip
-							</label>
-						</div>
-					</td>
-					<td>
-						<div class="list-group">
-							<label class="list-group-item setting-item form-check form-switch form-check-label" for="soundsOn" title="Play sound for warnings.">
-								<input class="form-check-input" type="checkbox" id="soundsOn" role="switch">
-								Sounds On
-							</label>
-						</div>
-					</td>
-				</tr>
-
-				<tr>
-					<td>
-						<div class="list-group">
-						<label class="list-group-item setting-item form-check form-switch form-check-label" for="buffColor" title="Change color of buff box for warnings.">
-							<input class="form-check-input" type="checkbox" id="buffColor" role="switch">
-							Buff Colors
-						</label>
-						</div>
-					</td>
-					<td>
-						<div class="list-group">
-						<label class="list-group-item setting-item form-check form-switch form-check-label" for="skillingTab" title="Show Skilling buffs tab.">
-							<input class="form-check-input" type="checkbox" id="skillingTab" role="switch">
-							Skilling Tab
-						</label>
-						</div>
-					</td>
-				</tr>
-
-				<tr>
-					<td>
-						<div class="list-group">
-						<label class="list-group-item setting-item form-check form-switch form-check-label" for="nexusTab" title="Show Nexus tab.">
-							<input class="form-check-input" type="checkbox" id="nexusTab" role="switch">
-							Nexus Tab
-						</label>
-						</div>
-					</td>
-					<td>
-						<div class="list-group">
-						<label class="list-group-item setting-item form-check form-switch form-check-label" for="presetsTab" title="Show Presets tab.">
-							<input class="form-check-input" type="checkbox" id="presetsTab" role="switch">
-							Presets Tab
-						</label>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td>
-						<div class="list-group">
-						<label class="list-group-item setting-item form-check form-switch form-check-label" for="compareTab" title="Show Compare tab.">
-							<input class="form-check-input" type="checkbox" id="compareTab" role="switch">
-							Compare Tab
-						</label>
-						</div>
-					</td>
-					<td>
-						<div class="list-group">
-						<label class="list-group-item setting-item form-check form-switch form-check-label" for="debugMode" title="Debug mode for additional logging.">
-							<input class="form-check-input" type="checkbox" id="debugMode" role="switch">
-							Debug Mode
-						</label>
-						</div>
-					</td>
-				</tr>
-			</table>
-		</div>
+<div class="container tabcontent" id="settings-content" style="display:none;"><div class="settings-tabs" role="tablist" aria-label="Settings categories"><button type="button" id="settings-alerts-tab" role="tab" aria-controls="settings-alerts-panel" aria-selected="true" tabindex="0">Alerts</button><button type="button" id="settings-appearance-tab" role="tab" aria-controls="settings-appearance-panel" aria-selected="false" tabindex="-1">Appearance</button><button type="button" id="settings-advanced-tab" role="tab" aria-controls="settings-advanced-panel" aria-selected="false" tabindex="-1">Advanced</button></div><div class="settings-scroll"><div id="settings-alerts-panel" role="tabpanel" aria-labelledby="settings-alerts-tab" ><div class="setting-range"><div class="setting-heading"><label for="timeBufferSlider">Time Buffer(s)</label><div class="setting-value"><input type="number" id="timeBufferSliderValue" data-range="timeBufferSlider" aria-label="Time Buffer(s)" min="1" max="60" step="1" value="15"><span>s</span></div></div><input type="range" id="timeBufferSlider" min="1" max="60" step="1" value="15" aria-label="Time Buffer(s)"></div>
+<div class="setting-range"><div class="setting-heading"><label for="lowHealthSlider">Health Threshold</label><div class="setting-value"><input type="number" id="lowHealthSliderValue" data-range="lowHealthSlider" aria-label="Health Threshold" min="500" max="15000" step="500" value="5000"><span>HP</span></div></div><input type="range" id="lowHealthSlider" min="500" max="15000" step="500" value="5000" aria-label="Health Threshold"></div>
+<div class="setting-range"><div class="setting-heading"><label for="lowPrayerSlider">Prayer Threshold</label><div class="setting-value"><input type="number" id="lowPrayerSliderValue" data-range="lowPrayerSlider" aria-label="Prayer Threshold" min="100" max="800" step="100" value="200"><span>points</span></div></div><input type="range" id="lowPrayerSlider" min="100" max="800" step="100" value="200" aria-label="Prayer Threshold"></div>
+<div class="setting-range"><div class="setting-heading"><label for="lowFamiliarSlider">Familiar Threshold</label><div class="setting-value"><input type="number" id="lowFamiliarSliderValue" data-range="lowFamiliarSlider" aria-label="Familiar Threshold" min="500" max="20000" step="500" value="10000"><span>HP</span></div></div><input type="range" id="lowFamiliarSlider" min="500" max="20000" step="500" value="10000" aria-label="Familiar Threshold"></div>
+<div class="setting-range"><div class="setting-heading"><label for="excaliburSlider">Excalibur Threshold</label><div class="setting-value"><input type="number" id="excaliburSliderValue" data-range="excaliburSlider" aria-label="Excalibur Threshold" min="1000" max="15000" step="500" value="8000"><span>HP</span></div></div><input type="range" id="excaliburSlider" min="1000" max="15000" step="500" value="8000" aria-label="Excalibur Threshold"></div>
+<div class="setting-range"><div class="setting-heading"><label for="ritualShardSlider">Shard Threshold</label><div class="setting-value"><input type="number" id="ritualShardSliderValue" data-range="ritualShardSlider" aria-label="Shard Threshold" min="0" max="1100" step="50" value="650"><span>points</span></div></div><input type="range" id="ritualShardSlider" min="0" max="1100" step="50" value="650" aria-label="Shard Threshold"></div></div>
+<div id="settings-appearance-panel" role="tabpanel" aria-labelledby="settings-appearance-tab" hidden><label class="setting-toggle" for="mouseTooltip"><span>Mouse Tooltip</span><input class="form-check-input" type="checkbox" role="switch" id="mouseTooltip"></label><label class="setting-toggle" for="buffColor"><span>Buff Colors</span><input class="form-check-input" type="checkbox" role="switch" id="buffColor"></label><label class="setting-toggle" for="soundsOn"><span>Sounds On</span><input class="form-check-input" type="checkbox" role="switch" id="soundsOn"></label><div class="setting-range"><div class="setting-heading"><label for="soundVolumeSlider">Sound Volume</label><div class="setting-value"><input type="number" id="soundVolumeSliderValue" data-range="soundVolumeSlider" aria-label="Sound Volume" min="0" max="100" step="1" value="20"><span>%</span></div></div><input type="range" id="soundVolumeSlider" min="0" max="1" step="0.01" value="0.2" aria-label="Sound Volume"></div><div class="custom-sound"><div class="setting-heading"><span>Alert Sound</span><span id="alertSoundName">Default sound</span></div><div class="sound-actions"><button type="button" id="uploadAlertSound">Choose sound…</button><button type="button" id="previewAlertSound">Preview</button><button type="button" id="resetAlertSound">Use default</button></div><input type="file" id="customAlertSoundFile" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac" hidden><p class="settings-help">Audio file, up to 2 MB. Saved on this device.</p><p id="alertSoundStatus" class="settings-help" role="status" aria-live="polite"></p></div><h3>Visible tabs</h3><label class="setting-toggle" for="skillingTab"><span>Skilling Tab</span><input class="form-check-input" type="checkbox" role="switch" id="skillingTab"></label><label class="setting-toggle" for="presetsTab"><span>Presets Tab</span><input class="form-check-input" type="checkbox" role="switch" id="presetsTab"></label><label class="setting-toggle" for="nexusTab"><span>Nexus Tab</span><input class="form-check-input" type="checkbox" role="switch" id="nexusTab"></label></div>
+<div id="settings-advanced-panel" role="tabpanel" aria-labelledby="settings-advanced-tab" hidden><div class="setting-range"><div class="setting-heading"><label for="refreshRateSlider">Refresh Rate(ms)</label><div class="setting-value"><input type="number" id="refreshRateSliderValue" data-range="refreshRateSlider" aria-label="Refresh Rate(ms)" min="100" max="5000" step="100" value="1000"><span>ms</span></div></div><input type="range" id="refreshRateSlider" min="100" max="5000" step="100" value="1000" aria-label="Refresh Rate(ms)"></div><p class="settings-help">Shorter intervals check more often.</p><label class="setting-toggle" for="compareTab"><span>Compare Tab</span><input class="form-check-input" type="checkbox" role="switch" id="compareTab"></label><label class="setting-toggle" for="debugMode"><span>Debug Mode</span><input class="form-check-input" type="checkbox" role="switch" id="debugMode"></label></div></div></div>
 
 		<script src="./index.bundle.js"></script>
 	</body>

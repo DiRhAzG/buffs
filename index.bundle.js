@@ -2121,7 +2121,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "#tabcontainer::after {\r\n    content: '';\r\n    display: table;\r\n    clear: both;\r\n}\r\n\r\n.table-center, #presets-content {\r\n    margin-top: 10px;\r\n    margin-left: auto;\r\n    margin-right: auto;\r\n    border-collapse: collapse;\r\n    border-spacing: 0;\r\n}\r\n\r\n.table-center td {\r\n    padding: 0;\r\n    margin: 0;\r\n    border: 1px solid #ffffff;\r\n\r\n}\r\n\r\n.table-center td.no-border,\r\n.table-center th.no-border {\r\n    border: none;\r\n}\r\n\r\n.table-item {\r\n    color: #ffffff;\r\n    background-color: transparent;\r\n    width: 170px;\r\n    margin: 0;\r\n    border-radius: 0;\r\n}\r\n\r\n.table-center td div,\r\n.table-center td label,\r\n.table-center td select {\r\n    border-radius: 0;\r\n}\r\n\r\n.setting-item {\r\n    color: #ffffff;\r\n    background-color: transparent;\r\n    /* width: 353px; */\r\n    /* width: 170px; */\r\n}\r\n\r\n.alert-item {\r\n    color: #ffffff;\r\n    background-color: transparent;\r\n    border-color: #ffffff;\r\n    width: 305px;\r\n}\r\n\r\n#nexus-content {\r\n    text-align: center;\r\n}\r\n\r\n.nexus-wrap {\r\n    display: inline-block;\r\n    text-align: left;\r\n    margin-top: 10px;\r\n}\r\n\r\n.nexus-switch {\r\n    margin-bottom: 4px;\r\n}\r\n\r\n.nexus-table {\r\n    color: #ffffff;\r\n    background-color: transparent;\r\n    border-color: #ffffff;\r\n    width: 353;\r\n    border-collapse: collapse;\r\n    font-size: 12px;\r\n    font-weight: bold;\r\n}\r\n\r\n.nexus-table th,\r\n.nexus-table td {\r\n    border: 1px solid #ffffff;\r\n    padding: 8px;\r\n    text-align: left;\r\n}\r\n\r\n.nexus-table thead th {\r\n    background-color: #333366;\r\n    color: #ffcc00;\r\n}\r\n\r\n.ability-icon {\r\n    width: 20px;\r\n    height: 20px;\r\n    vertical-align: middle;\r\n    margin-right: 8px;\r\n}\r\n\r\n.rune-icon {\r\n    width: 20px;\r\n    height: 20px;\r\n    vertical-align: middle;\r\n    margin-right: 8px;\r\n}\r\n\r\n.form-check {\r\n    margin-bottom: 0;\r\n    min-height: 0;\r\n}\r\n\r\n.list-group-item {\r\n    padding: .3rem .7rem;\r\n}\r\n\r\n.form-check-label {\r\n    font-size: 14px;\r\n    font-weight: bold;\r\n    -webkit-touch-callout: none; /* iOS Safari */\r\n    -webkit-user-select: none; /* Safari */\r\n     -khtml-user-select: none; /* Konqueror HTML */\r\n       -moz-user-select: none; /* Old versions of Firefox */\r\n        -ms-user-select: none; /* Internet Explorer/Edge */\r\n            user-select: none; /* Non-prefixed version, currently\r\n                                  supported by Chrome, Edge, Opera and Firefox */\r\n}\r\n\r\ninput[type=\"checkbox\"]:focus {\r\n    outline: none !important;\r\n    box-shadow: 0 0 0 rgb(255, 255, 255) !important;\r\n}\r\n\r\n.input-range {\r\n    vertical-align: middle;\r\n}\r\n\r\n.warning {\r\n    background-color: #e60808c5;\r\n}\r\n\r\n#buffOnOffSwitch, #skillingOnOffSwitch, #nexusOnOffSwitch {\r\n    width: 4.5em;\r\n    height: 2em;\r\n    margin-left: -34px;\r\n    position: relative;\r\n    display: inline-block;\r\n}\r\n\r\n\r\n.form-check-label {\r\n    position: relative;\r\n    display: inline-block;\r\n}\r\n\r\n.slider:after {\r\n    content:'OFF';\r\n    color: gray;\r\n    display: block;\r\n    position: absolute;\r\n    transform: translate(-50%,-50%);\r\n    top: 56%;\r\n    left: 35%;\r\n    font-size: 15px;\r\n}\r\n\r\ninput:checked + .slider:after {  \r\n    content:'ON';\r\n    color: white;\r\n    left: -37%;\r\n}\r\n\r\n.settings-container {\r\n    display: flex;\r\n    flex-wrap: wrap;\r\n    padding: 0rem 0rem;\r\n}\r\n  \r\n.col-settings {\r\n    width: 50%;\r\n    /* padding: .3rem .7rem; */\r\n}\r\n\r\n.border-right {\r\n    border-right: 1px solid white;\r\n}\r\n\r\nlabel.form-switch {\r\n    padding: .3rem 0rem .3rem 2.7rem;\r\n}\r\n\r\ninput[type=\"range\"] {\r\n    width: 140px;\r\n}\r\n\r\n.form-presets {\r\n    width: 300px;\r\n}\r\n\r\n.form-presets-label, .presets-group {\r\n    width: 130px;\r\n}\r\n\r\n.dropdown {\r\n    width: 160px;\r\n}\r\n\r\n.center {\r\n    margin-top: 10px;\r\n    text-align: center;\r\n}\r\n\r\n.settings-scroll {\r\n  overflow-y: auto;\r\n  padding-right: 6px;\r\n}", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "#tabcontainer::after {\n    content: '';\n    display: table;\n    clear: both;\n}\n\n.table-center, #presets-content {\n    margin-top: 10px;\n    margin-left: auto;\n    margin-right: auto;\n    border-collapse: collapse;\n    border-spacing: 0;\n}\n\n.table-center td {\n    padding: 0;\n    margin: 0;\n    border: 1px solid #ffffff;\n\n}\n\n.table-center td.no-border,\n.table-center th.no-border {\n    border: none;\n}\n\n.table-item {\n    color: #ffffff;\n    background-color: transparent;\n    width: 170px;\n    margin: 0;\n    border-radius: 0;\n}\n\n.table-center td div,\n.table-center td label,\n.table-center td select {\n    border-radius: 0;\n}\n\n.setting-item {\n    color: #ffffff;\n    background-color: transparent;\n    /* width: 353px; */\n    /* width: 170px; */\n}\n\n.alert-item {\n    color: #ffffff;\n    background-color: transparent;\n    border-color: #ffffff;\n    width: 305px;\n}\n\n#nexus-content {\n    text-align: center;\n}\n\n.nexus-wrap {\n    display: inline-block;\n    text-align: left;\n    margin-top: 10px;\n}\n\n.nexus-switch {\n    margin-bottom: 4px;\n}\n\n.nexus-table {\n    color: #ffffff;\n    background-color: transparent;\n    border-color: #ffffff;\n    width: 353;\n    border-collapse: collapse;\n    font-size: 12px;\n    font-weight: bold;\n}\n\n.nexus-table th,\n.nexus-table td {\n    border: 1px solid #ffffff;\n    padding: 8px;\n    text-align: left;\n}\n\n.nexus-table thead th {\n    background-color: #333366;\n    color: #ffcc00;\n}\n\n.ability-icon {\n    width: 20px;\n    height: 20px;\n    vertical-align: middle;\n    margin-right: 8px;\n}\n\n.rune-icon {\n    width: 20px;\n    height: 20px;\n    vertical-align: middle;\n    margin-right: 8px;\n}\n\n.form-check {\n    margin-bottom: 0;\n    min-height: 0;\n}\n\n.list-group-item {\n    padding: .3rem .7rem;\n}\n\n.form-check-label {\n    font-size: 14px;\n    font-weight: bold;\n    -webkit-touch-callout: none; /* iOS Safari */\n    -webkit-user-select: none; /* Safari */\n     -khtml-user-select: none; /* Konqueror HTML */\n       -moz-user-select: none; /* Old versions of Firefox */\n        -ms-user-select: none; /* Internet Explorer/Edge */\n            user-select: none; /* Non-prefixed version, currently\n                                  supported by Chrome, Edge, Opera and Firefox */\n}\n\ninput[type=\"checkbox\"]:focus {\n    outline: none !important;\n    box-shadow: 0 0 0 rgb(255, 255, 255) !important;\n}\n\n.input-range {\n    vertical-align: middle;\n}\n\n.warning {\n    background-color: #e60808c5;\n}\n\n#buffOnOffSwitch, #skillingOnOffSwitch, #nexusOnOffSwitch {\n    width: 4.5em;\n    height: 2em;\n    margin-left: -34px;\n    position: relative;\n    display: inline-block;\n}\n\n\n.form-check-label {\n    position: relative;\n    display: inline-block;\n}\n\n.slider:after {\n    content:'OFF';\n    color: gray;\n    display: block;\n    position: absolute;\n    transform: translate(-50%,-50%);\n    top: 56%;\n    left: 35%;\n    font-size: 15px;\n}\n\ninput:checked + .slider:after {\n    content:'ON';\n    color: white;\n    left: -37%;\n}\n\n.settings-container {\n    display: flex;\n    flex-wrap: wrap;\n    padding: 0rem 0rem;\n}\n\n.col-settings {\n    width: 50%;\n    /* padding: .3rem .7rem; */\n}\n\n.border-right {\n    border-right: 1px solid white;\n}\n\nlabel.form-switch {\n    padding: .3rem 0rem .3rem 2.7rem;\n}\n\ninput[type=\"range\"] {\n    width: 140px;\n}\n\n.form-presets {\n    width: 300px;\n}\n\n.form-presets-label, .presets-group {\n    width: 130px;\n}\n\n.dropdown {\n    width: 160px;\n}\n\n.center {\n    margin-top: 10px;\n    text-align: center;\n}\n\n.settings-scroll {\n  overflow-y: auto;\n  padding-right: 6px;\n}/* Compact preset editor: sized for the small Alt1 overlay. */\n#presets-content { max-width: 380px; padding: 0 10px; margin-top: 7px; color: #e8edf1; }\n#presets-content .preset-toolbar { display: flex; gap: 6px; width: 100%; margin: 0 0 6px; }\n#presets-content button, #presets-content summary, #presets-content input[type=\"text\"], #presets-content select {\n    min-height: 28px; border: 1px solid #49606b; border-radius: 4px; background: #152b36; color: #e8edf1;\n    font: 12px/1.2 Arial, sans-serif; padding: 5px 8px;\n}\n#presets-content button, #presets-content summary { cursor: pointer; white-space: nowrap; }\n#presets-content button:hover:not(:disabled), #presets-content summary:hover { background: #284554; border-color: #8aa6b3; }\n#presets-content button:disabled { opacity: .4; cursor: default; }\n#presets-content :focus-visible { outline: 2px solid #66cadd !important; outline-offset: 1px; }\n#presets-content select, #presetName { flex: 1; min-width: 0; width: 0; }\n#presets-content #presetName { background: #0c1e28; }\n#presets-content #presetName::placeholder { color: #9babb3; }\n#presets-content .preset-save { background: #236376; border-color: #3b8ca1; }\n#presets-content .preset-delete { color: #f2acac; }\n.preset-menu { position: relative; }\n#presets-content .preset-menu summary { list-style: none; }\n.preset-menu summary::-webkit-details-marker { display: none; }\n.preset-menu-items { position: absolute; right: 0; top: 33px; width: 145px; z-index: 30; padding: 5px; background: #10232e; border: 1px solid #49606b; border-radius: 5px; box-shadow: 0 5px 16px #0009; }\n#presets-content .preset-menu-items button { display: block; width: 100%; border: 0; text-align: left; }\n.preset-tabs { display: flex; gap: 4px; margin-top: 8px; border-bottom: 1px solid #49606b; }\n#presets-content .preset-tabs button { flex: 1; border: 0; border-radius: 4px 4px 0 0; background: transparent; color: #aabac3; }\n#presets-content .preset-tabs [aria-selected=\"true\"] { color: #f0d99d; background: #203843; box-shadow: inset 0 -2px #d2b36d; }\n.preset-options { max-height: calc(100vh - 130px); overflow-y: auto; scrollbar-width: thin; }\n#presets-content .table-center { width: 100%; table-layout: fixed; margin-top: 5px; }\n#presets-content .table-center td { border: 0; padding: 1px 2px; }\n#presets-content label.table-item { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 25px; padding: 4px 6px; border: 0; border-radius: 3px; font-size: 12px; font-weight: normal; line-height: 17px; cursor: pointer; background: #12273199; }\n#presets-content label.table-item:hover { background: #294450; }\n#presets-content .form-check-input { float: none; flex-shrink: 0; width: 24px; height: 13px; margin: 0; }\n#settings-content { max-width: 380px; padding: 0 10px; margin-top: 7px; color: #e8edf1; font: 12px/1.3 Arial, sans-serif; }\n.settings-tabs { display: flex; gap: 4px; border-bottom: 1px solid #49606b; }\n.settings-tabs button { flex: 1; padding: 7px 4px; border: 0; border-radius: 4px 4px 0 0; background: transparent; color: #aabac3; cursor: pointer; }\n.settings-tabs button[aria-selected=\"true\"] { color: #f0d99d; background: #203843; box-shadow: inset 0 -2px #d2b36d; }\n#settings-content .settings-scroll { padding: 3px 3px 6px 0; scrollbar-width: thin; max-height: calc(100vh - 65px); }\n.setting-range { padding: 6px 5px; border-bottom: 1px solid #49606b66; }\n.setting-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }\n.setting-heading label { margin: 0; }\n.setting-value { display: flex; align-items: center; gap: 5px; }\n.setting-number { display: grid; grid-template-columns: 64px 22px; grid-template-rows: 14px 14px; overflow: hidden; border: 1px solid #49606b; border-radius: 5px; background: #0c1e28; }\n.setting-number:focus-within { border-color: #66cadd; box-shadow: 0 0 0 1px #66cadd55; }\n.setting-value .setting-number input { grid-row: 1 / 3; width: 64px; min-width: 0; height: 28px; padding: 3px 8px; border: 0; border-radius: 0; background: transparent; color: #f0f4f7; text-align: right; font: 12px/1.3 Arial, sans-serif; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }\n.setting-number input::-webkit-inner-spin-button, .setting-number input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }\n.number-step { display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-left: 1px solid #49606b; background: #203843; color: #b7cbd5; font: 13px/1 Arial, sans-serif; cursor: pointer; }\n.number-step-down { border-top: 1px solid #49606b66; }\n.number-step:hover:not(:disabled) { background: #355665; color: #fff; }\n.number-step:active:not(:disabled) { background: #427185; }\n.number-step:disabled { color: #536b76; cursor: default; }\n.setting-value span { color: #aabac3; width: 34px; font-size: 11px; }\n#settings-content input[type=\"range\"] { display: block; width: 100%; height: 14px; margin: 4px 0 0; accent-color: #63b1c5; cursor: pointer; }\n.setting-toggle { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: 5px; border-bottom: 1px solid #49606b66; cursor: pointer; }\n#settings-content .setting-toggle input { float: none; margin: 0; width: 16px; height: 16px; cursor: pointer; }\n#settings-content h3 { font-size: 11px; font-weight: bold; color: #cbb780; letter-spacing: .05em; margin: 10px 5px 3px; }\n.settings-help { color: #aabac3; margin: 5px; font-size: 11px; }\n#settings-content :focus-visible { outline: 2px solid #66cadd !important; outline-offset: 2px; }\n.custom-sound { padding: 7px 5px; border-bottom: 1px solid #49606b66; }\n#alertSoundName { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #aabac3; }\n.sound-actions { display: flex; gap: 5px; margin-top: 7px; }\n.sound-actions button { padding: 5px 7px; border: 1px solid #49606b; border-radius: 4px; background: #203843; color: #e8edf1; font: 12px Arial, sans-serif; cursor: pointer; }\n.sound-actions button:hover:not(:disabled) { background: #355665; }\n.sound-actions button:disabled { opacity: .4; cursor: default; }\n#alertSoundStatus:empty { display: none; }\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -24336,6 +24336,70 @@ module.exports = styleTagTransform;
 
 /***/ }),
 
+/***/ "./scripts/alert-sound.ts":
+/*!********************************!*\
+  !*** ./scripts/alert-sound.ts ***!
+  \********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "defaultSound": () => (/* binding */ defaultSound),
+/* harmony export */   "getAlertSoundSource": () => (/* binding */ getAlertSoundSource),
+/* harmony export */   "getCustomSound": () => (/* binding */ getCustomSound),
+/* harmony export */   "resetCustomSound": () => (/* binding */ resetCustomSound),
+/* harmony export */   "saveCustomSound": () => (/* binding */ saveCustomSound),
+/* harmony export */   "validateSound": () => (/* binding */ validateSound)
+/* harmony export */ });
+const defaultSound = 'src/sounds/alert_1.mp3';
+const storageKey = 'customAlertSound';
+function getCustomSound() {
+    try {
+        const sound = JSON.parse(localStorage.getItem(storageKey) || 'null');
+        return sound && typeof sound.name === 'string' && typeof sound.data === 'string' &&
+            /^data:audio\/[\w.+-]+;base64,/.test(sound.data) ? sound : null;
+    }
+    catch (_a) {
+        return null;
+    }
+}
+function saveCustomSound(name, data) {
+    localStorage.setItem(storageKey, JSON.stringify({ name, data }));
+}
+function resetCustomSound() {
+    localStorage.removeItem(storageKey);
+}
+function getAlertSoundSource() {
+    var _a;
+    return ((_a = getCustomSound()) === null || _a === void 0 ? void 0 : _a.data) || defaultSound;
+}
+function validateSound(source) {
+    return new Promise((resolve, reject) => {
+        const sound = new Audio();
+        const finish = (error) => {
+            clearTimeout(timeout);
+            sound.onloadeddata = null;
+            sound.onerror = null;
+            sound.removeAttribute('src');
+            sound.load();
+            if (error)
+                reject(new Error(error));
+            else
+                resolve();
+        };
+        const timeout = setTimeout(() => finish('This sound could not be loaded. Try another audio file.'), 10000);
+        sound.onloadeddata = () => finish();
+        sound.onerror = () => finish('This audio format is not supported. Try an MP3 or WAV file.');
+        sound.preload = 'auto';
+        sound.src = source;
+        sound.load();
+    });
+}
+
+
+/***/ }),
+
 /***/ "./scripts/buff.ts":
 /*!*************************!*\
   !*** ./scripts/buff.ts ***!
@@ -24438,6 +24502,76 @@ function setBuffTime(selectedBuff, buffTime, buffTimers) {
 
 /***/ }),
 
+/***/ "./scripts/exclusive-buffs.ts":
+/*!************************************!*\
+  !*** ./scripts/exclusive-buffs.ts ***!
+  \************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "enforceExclusiveBuffs": () => (/* binding */ enforceExclusiveBuffs)
+/* harmony export */ });
+const exclusiveBuffs = ['vampBuff', 'penanceBuff', 'darknessBuff', 'animateDeadBuff'];
+function enforceExclusiveBuffs(preset = false, preferred) {
+    const suffix = preset ? 'Preset' : '';
+    const isActive = (name) => {
+        var _a;
+        return preset
+            ? (_a = document.getElementById(name + suffix)) === null || _a === void 0 ? void 0 : _a.checked
+            : localStorage.getItem(name) === 'true';
+    };
+    const selected = preferred && exclusiveBuffs.includes(preferred) && isActive(preferred)
+        ? preferred : exclusiveBuffs.find(isActive);
+    for (const name of exclusiveBuffs) {
+        const checked = name === selected;
+        const input = document.getElementById(name + suffix);
+        if (input)
+            input.checked = checked;
+        if (!preset)
+            localStorage.setItem(name, String(checked));
+    }
+}
+
+
+/***/ }),
+
+/***/ "./scripts/preset-import.ts":
+/*!**********************************!*\
+  !*** ./scripts/preset-import.ts ***!
+  \**********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "importPresets": () => (/* binding */ importPresets)
+/* harmony export */ });
+function importPresets(data, existing, newId) {
+    const parsed = JSON.parse(data);
+    const presets = Array.isArray(parsed) ? parsed : [parsed];
+    for (const preset of presets) {
+        if (!preset || typeof preset.id !== 'string' || typeof preset.presetName !== 'string' ||
+            !Array.isArray(preset.options) || preset.options.some((option) => !option || typeof option.name !== 'string' || typeof option.setting !== 'boolean')) {
+            throw new Error('Choose a valid exported preset or preset collection.');
+        }
+    }
+    // Preserve the existing collection import behavior. Single presets are added as copies.
+    if (Array.isArray(parsed))
+        return presets;
+    const copy = { ...parsed, id: newId() };
+    const baseName = copy.presetName;
+    let number = 2;
+    while (existing.some(preset => preset.presetName === copy.presetName)) {
+        copy.presetName = `${baseName} (${number++})`;
+    }
+    return [...existing, copy];
+}
+
+
+/***/ }),
+
 /***/ "./scripts/script.ts":
 /*!***************************!*\
   !*** ./scripts/script.ts ***!
@@ -24463,6 +24597,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _js_jquery_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../js/jquery.js */ "./js/jquery.js");
 /* harmony import */ var _js_jquery_js__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_js_jquery_js__WEBPACK_IMPORTED_MODULE_6__);
 /* harmony import */ var _buff_registry_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./buff-registry.js */ "./scripts/buff-registry.js");
+/* harmony import */ var _alert_sound__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./alert-sound */ "./scripts/alert-sound.ts");
+
 
 
 
@@ -24478,9 +24614,14 @@ let barStats = [];
 let expiredBuffs = [];
 let lowStats = [];
 let alertSound = null;
+let alertSoundSource = '';
 const getAlertSound = () => {
-    if (!alertSound)
-        alertSound = new Audio("src/sounds/alert_1.mp3");
+    const source = (0,_alert_sound__WEBPACK_IMPORTED_MODULE_8__.getAlertSoundSource)();
+    if (!alertSound || source !== alertSoundSource) {
+        alertSound === null || alertSound === void 0 ? void 0 : alertSound.pause();
+        alertSound = new Audio(source);
+        alertSoundSource = source;
+    }
     return alertSound;
 };
 let alertPlayed = false;
@@ -25083,6 +25224,7 @@ const buffImagesData = {
     "sumRenewBuff": ["iVBORw0KGgoAAAANSUhEUgAAABsAAAAbCAYAAACN1PRVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAA8nYBAOgDAADydgEA6AMAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAAArIfcnPEIHlAAAATJJREFUSEvt1b9Kw0AAx/Hv9YqNVXJJaklTWv/g5GaXoosPoItzn0B0cFF8Ame3Lu4+jSB1cxAnEVwsqFBpLud+ILlKyJTPmPzgC4HcidE4MZREjMaJuTt9E/YL2/XV0Mx+NF/fc25uH3P3ttE4MTX74V82+z7bG4qtdZ+Lk91/fQ3nmDGGVGvSVKN1Rqi8hYPOMa0z0tSQavicKQaDA3uSyyl2fnZpHp6HPL3u8/K+x9zs4KvAnuVyivlhCz8Iaa76LHke1AQf06k9y+UUC5QiilpEUQulApabK0wm9/Ysl1MsbifEax26nR69bp+4HSNl3Z7lcoqBwBiQUiLrdWRNsvCP5hrzmh4Nr4GQgizTABwdHtuzfGUdVwudIEWoYoWoYoWoYoWoYoUoNSbKumIAfgEyCUu3MMdKegAAAABJRU5ErkJggg=="],
     "superheatBuff": ["iVBORw0KGgoAAAANSUhEUgAAABsAAAAbCAYAAACN1PRVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuMTGKCBbOAAAAuGVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECABEAAABaAAAAaYcEAAEAAABsAAAAAAAAAGAAAAABAAAAYAAAAAEAAABQYWludC5ORVQgNS4xLjExAAADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlgAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAAAGNdRzso9yOwAAAPhJREFUSEvt1TFLgkEcx/HvPT7n86j1EGKSRIiGidTcEAji3htw6xWEo1NzW5NLSFNvxa0pHKK2psbEMAyff/vBEzdcz3Tf8fjBZ7o7NZo2hLzKCxtNGxKYh/+Zx5zkMSd5jMerY/m+r8n7Q1feJh2ZX7fkbHAhvWHf+gWyxu5eq2zDQ3QhZvegSL0ccqq+kNTasseWlRIvixXJUUjxJAKtuDlfk5rDP7LGlMDtU4ygiap19tsxzW6J5GdtTjOzxpYbYSF78CHoWpmg0yRQMB5+mtPMrLE4gC2K2bMi3STonTYSFbjsJ+Y0O/+fuchjTvKYk1RelxrgFxTtPvm5PwlYAAAAAElFTkSuQmCC"],
     "torstolBuff": ["iVBORw0KGgoAAAANSUhEUgAAABsAAAAbCAYAAACN1PRVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuMTGKCBbOAAAAuGVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECABEAAABaAAAAaYcEAAEAAABsAAAAAAAAAGAAAAABAAAAYAAAAAEAAABQYWludC5ORVQgNS4xLjExAAADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlgAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAAAGNdRzso9yOwAAAJpJREFUSEvt1DEKwkAQheG3LokEVhElrEu2VUgTxFJvkoPlfN5AU0jIEjP2AcViXETmLweGr3uqbhwhVrGwunE0mx6/mWAsCcaSYCz9Drb0K9ocD7T1ntx+R9YXpBJNpsxJZwnpLCVT5h9v61tsvA5YVxXaELA4n9B2PQprkd6BMTwwdwbd5TZ9e52sPkeCsSQYS/+LqVhzBQBPvA0pk/EVNc8AAAAASUVORK5CYII="],
+    "vampBuff": ["iVBORw0KGgoAAAANSUhEUgAAABsAAAAbCAYAAACN1PRVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKNSURBVEhL7VZNaxNRFD3zlc+Z1o9SqC1palFSW7C0VVtQMGpjyUK7ErGLuijuxIX+AFduXIngyn/hj9CtKxFUtIIoFdMUY9LEmXjPnbyAQl2FrHKGcOfde8658968N8S69WysjT5Bm31/PokoijQRhmEcZdxux88RSeR1ECy5bMuK7yU6tq33juNotGU8svUJmv230W+JbBS2I/2xHoX/+UndcKmjnjB+xj9+BAELCddF+dyyPB3guQ7WFpawcrLQneHGlRKuLizKrEONHBMck0c+ddTTh36mIaHNTOLJ3QfYq1ZRPruM8zOzuHaphKTt4MbFItYWl7BZXtfGZ/JTGjlm/mbxsvLIp456+tCPMP7dmb14/BTTuTzub97B9udtVHYrmJ2cxr2N23j34T1GjxxFYiiL68VV5TNyzDzr5JFPHfX0oR99DeKZyZomXU8T2WwWpwunkE6lsZ92kBkO9KWvrlyANRIgf2xceYwca17q5JFPHfX0IehLf0KbcUlaVme3yXqvF0vIiZk3nIV9OMCJqePIiNhKJbjdOjzZgzJmnnXyyKeOevoQ9DXvvLuMTU+Sh5KyMxzYsmW/fPsKK+HCG8pgfmYOiQ41yiSx34kE8/OFOeWRTx319KEffQ3UgeeoVtkTgo2278L2U2i1mkqQQ4PA91H99ZNnAg1EePn2jUaOmQ8CX3kEddTTh370jeRIEPEyyhV93OZ6atJNesiNT6BZb+hy+dKs1pR7QWPnx1+RedbJI5866hXiR18zt+4y2rU68Oq1rKect0wKE6NjqO/sai2SL8DWo4d63+psYxOZZ50gnzrq6UM/9TXo17eRfboz6wcGzXqCQbOeYNCsJxg06wn6+I8Y+AMcZTdQu/IG0AAAAABJRU5ErkJggg=="],
     "vulnBuff": ["iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAMAAAC6V+0/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABFUExURcwAAIiUymJQfj06WB4xQTAvP6q318bF9vLu+dzm98DFz/v9/Nfb4M/T2Lq+wYOCr4CHk6Kb1mBnh+3q6GltnMzK0QAAAPc4lN4AAAAXdFJOU/////////////////////////////8A5kDmXgAAAAlwSFlzAAAOwwAADsMBx2+oZAAAAIBJREFUKFN9j9sSgyAMRBFrCQTrpS3//6luAqIOtucB2DOZzWDuSQ1/ZWf7x9DbpwaVTp8FBJEXl8jdTPq9MzAzxZFwvRBVTjpSmLNclpIVJJ0UuVqgcu8kHySjPBLOo5PfzHJ/sqTLIoTaWamd35wF+UiWwEdmJ1tAlWd+yQZjNiejGOFMjajaAAAAAElFTkSuQmCC"],
     "weaponPoisonBuff": ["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"],
 };
@@ -25122,6 +25264,7 @@ const buffRegistry = [
     { name: "penanceBuff",       friendlyName: "Penance",            timeBuffer: false, skilling: false, images: _buff_images_data_js__WEBPACK_IMPORTED_MODULE_0__.buffImagesData.penanceBuff },
     { name: "quickPrayerBuff",   friendlyName: "Quick Prayer",       timeBuffer: false, skilling: false, images: _buff_images_data_js__WEBPACK_IMPORTED_MODULE_0__.buffImagesData.quickPrayerBuff },
     { name: "antisanguineBuff",  friendlyName: "Antisanguine",       timeBuffer: true,  skilling: false, images: _buff_images_data_js__WEBPACK_IMPORTED_MODULE_0__.buffImagesData.antisanguineBuff },
+    { name: "vampBuff",          friendlyName: "Vampyrism",          timeBuffer: false, skilling: false, images: _buff_images_data_js__WEBPACK_IMPORTED_MODULE_0__.buffImagesData.vampBuff },
     // Skilling buffs
     { name: "crystalMaskBuff",   friendlyName: "Crystal Mask",       timeBuffer: true,  skilling: true,  images: _buff_images_data_js__WEBPACK_IMPORTED_MODULE_0__.buffImagesData.crystalMaskBuff },
     { name: "lightFormBuff",     friendlyName: "Light Form",         timeBuffer: false, skilling: true,  images: _buff_images_data_js__WEBPACK_IMPORTED_MODULE_0__.buffImagesData.lightFormBuff },
@@ -25952,8 +26095,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _js_jquery_js__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_js_jquery_js__WEBPACK_IMPORTED_MODULE_3__);
 /* harmony import */ var _scripts_script_ts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./scripts/script.ts */ "./scripts/script.ts");
 /* harmony import */ var _scripts_image_reader_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./scripts/image-reader.js */ "./scripts/image-reader.js");
-/* harmony import */ var uuid__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! uuid */ "../node_modules/uuid/dist/esm-browser/v4.js");
+/* harmony import */ var uuid__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! uuid */ "../node_modules/uuid/dist/esm-browser/v4.js");
 /* harmony import */ var _scripts_buff_registry_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./scripts/buff-registry.js */ "./scripts/buff-registry.js");
+/* harmony import */ var _scripts_exclusive_buffs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./scripts/exclusive-buffs */ "./scripts/exclusive-buffs.ts");
+/* harmony import */ var _scripts_preset_import__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./scripts/preset-import */ "./scripts/preset-import.ts");
+/* harmony import */ var _scripts_alert_sound__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./scripts/alert-sound */ "./scripts/alert-sound.ts");
+var _a;
+
+
+
 
 
 
@@ -25992,7 +26142,7 @@ let defaultSettings = [
     ..._scripts_buff_registry_js__WEBPACK_IMPORTED_MODULE_6__.buffRegistry.map((b) => ({ name: b.name, value: "false" })),
     { name: "savedPresets", value: "[]" },
 ];
-let presetId = (0,uuid__WEBPACK_IMPORTED_MODULE_7__["default"])();
+let presetId = (0,uuid__WEBPACK_IMPORTED_MODULE_10__["default"])();
 let savedPresets = [];
 const buffPresets = document.getElementById('buffPresets');
 const skillingPresets = document.getElementById('skillingPresets');
@@ -26018,18 +26168,29 @@ function renderSkillingTab() {
     _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__('#skilling-buff-rows').html(rows);
 }
 function renderBuffPresets() {
-    const barItems = [
-        { name: "lowHealthBar", friendlyName: "Low Health" },
-        { name: "lowPrayerBar", friendlyName: "Low Prayer" },
-        { name: "lowFamiliarBar", friendlyName: "Low Familiar" },
-    ];
-    const all = [...barItems, ..._scripts_buff_registry_js__WEBPACK_IMPORTED_MODULE_6__.buffRegistry];
-    const half = Math.ceil(all.length / 2);
-    const makeLabel = (item) => `<label class="form-presets-label" for="${item.name}Preset">` +
-        `<input class="presetOption" type="checkbox" id="${item.name}Preset" />${item.friendlyName}` +
-        `</label>`;
-    _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__('#presets-col-left').html(all.slice(0, half).map(makeLabel).join(''));
-    _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__('#presets-col-right').html(all.slice(half).map(makeLabel).join(''));
+    for (const [sourceId, targetId] of [
+        ['buffs-content', 'combat-preset-rows'],
+        ['skilling-content', 'skilling-preset-rows'],
+    ]) {
+        const target = document.getElementById(targetId);
+        if (!target)
+            continue;
+        target.innerHTML = '';
+        for (const row of Array.from(document.querySelectorAll('#' + sourceId + ' tr'))) {
+            if (!row.querySelector('label.table-item'))
+                continue;
+            const clone = row.cloneNode(true);
+            for (const input of Array.from(clone.querySelectorAll('input'))) {
+                input.id += 'Preset';
+                input.classList.add('presetOption');
+                input.checked = false;
+            }
+            for (const label of Array.from(clone.querySelectorAll('label[for]'))) {
+                label.setAttribute('for', label.getAttribute('for') + 'Preset');
+            }
+            target.appendChild(clone);
+        }
+    }
 }
 window.onload = async function start() {
     // Add defaults if missing
@@ -26062,6 +26223,7 @@ function updateScrollHeight() {
 // Run on resize
 _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__(window).on("resize", updateScrollHeight);
 let loadLocalStorageItems = async () => {
+    (0,_scripts_exclusive_buffs__WEBPACK_IMPORTED_MODULE_7__.enforceExclusiveBuffs)();
     for (let i = 0, len = localStorage.length; i < len; i++) {
         const key = localStorage.key(i);
         if (!key)
@@ -26085,6 +26247,7 @@ let loadLocalStorageItems = async () => {
         }
     }
     ;
+    syncSettingValues();
     await _scripts_script_ts__WEBPACK_IMPORTED_MODULE_4__.updateSelections();
 };
 // Listen for pasted (ctrl-v) images, usually used in the browser version of an app
@@ -26153,7 +26316,9 @@ _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__(document).on("change", ".sync-switch"
     });
 });
 let newPreset = () => {
-    presetId = (0,uuid__WEBPACK_IMPORTED_MODULE_7__["default"])();
+    presetId = (0,uuid__WEBPACK_IMPORTED_MODULE_10__["default"])();
+    _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#duplicatePreset").prop("disabled", true);
+    _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#exportPreset").prop("disabled", true);
     _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#presetName")[0].value = "";
     let options = _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__(".presetOption");
     for (let o = 0; o < options.length; o++) {
@@ -26167,6 +26332,8 @@ _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#presets").change(function () {
     else {
         presetId = this.value;
         let foundPreset = savedPresets.find(p => p.id == presetId);
+        _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#duplicatePreset").prop("disabled", !foundPreset);
+        _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#exportPreset").prop("disabled", !foundPreset);
         if (foundPreset) {
             _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#presetName")[0].value = foundPreset.presetName;
             for (let o = 0; o < foundPreset.options.length; o++) {
@@ -26177,7 +26344,28 @@ _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#presets").change(function () {
         }
     }
 });
+_js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#duplicatePreset").click(function () {
+    const original = savedPresets.find(p => p.id == presetId);
+    if (!original)
+        return;
+    const baseName = (_js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#presetName")[0].value.trim() || original.presetName) + " (copy)";
+    let copyName = baseName;
+    let number = 2;
+    while (savedPresets.some(p => p.presetName === copyName)) {
+        copyName = baseName + " " + number++;
+    }
+    presetId = (0,uuid__WEBPACK_IMPORTED_MODULE_10__["default"])();
+    _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#presets").val("new");
+    _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#exportPreset").prop("disabled", true);
+    _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#duplicatePreset").prop("disabled", true);
+    const nameInput = _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#presetName")[0];
+    nameInput.value = copyName;
+    (0,_scripts_exclusive_buffs__WEBPACK_IMPORTED_MODULE_7__.enforceExclusiveBuffs)(true);
+    nameInput.focus();
+    nameInput.select();
+});
 _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#buffPresets").change(function () { selectPreset(this); });
+_js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#presets").change(function () { (0,_scripts_exclusive_buffs__WEBPACK_IMPORTED_MODULE_7__.enforceExclusiveBuffs)(true); });
 _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#skillingPresets").change(function () { selectPreset(this); });
 let selectPreset = (selection) => {
     let foundPreset = savedPresets.find(p => p.id == selection.value);
@@ -26191,6 +26379,7 @@ let selectPreset = (selection) => {
     }
 };
 _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#savePreset").click(function () {
+    (0,_scripts_exclusive_buffs__WEBPACK_IMPORTED_MODULE_7__.enforceExclusiveBuffs)(true);
     let foundPreset = savedPresets.find(p => p.id == presetId);
     let options = _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__(".presetOption");
     if (foundPreset) {
@@ -26259,7 +26448,11 @@ _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__(document).on("change", "input:checkbo
         else {
             localStorage.setItem(checkboxId, "false");
         }
+        (0,_scripts_exclusive_buffs__WEBPACK_IMPORTED_MODULE_7__.enforceExclusiveBuffs)(false, checkboxId);
         await _scripts_script_ts__WEBPACK_IMPORTED_MODULE_4__.updateSelections();
+    }
+    else {
+        (0,_scripts_exclusive_buffs__WEBPACK_IMPORTED_MODULE_7__.enforceExclusiveBuffs)(true, checkboxId.replace(/Preset$/, ""));
     }
     if (checkboxId.includes("Tab")) {
         const tabId = checkboxId.replace("Tab", "-tab");
@@ -26272,11 +26465,157 @@ _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__(document).on("change", "input:checkbo
     }
 });
 // Store Range values in localStorage
+let soundPreview = null;
+const soundStatus = document.getElementById('alertSoundStatus');
+const soundFileInput = document.getElementById('customAlertSoundFile');
+const soundUploadButton = document.getElementById('uploadAlertSound');
+const soundResetButton = document.getElementById('resetAlertSound');
+function updateSoundControls() {
+    const sound = (0,_scripts_alert_sound__WEBPACK_IMPORTED_MODULE_9__.getCustomSound)();
+    const name = document.getElementById('alertSoundName');
+    name.textContent = (sound === null || sound === void 0 ? void 0 : sound.name) || 'Default sound';
+    name.title = name.textContent;
+    soundResetButton.disabled = !sound;
+}
+updateSoundControls();
+soundUploadButton.addEventListener('click', () => soundFileInput.click());
+soundFileInput.addEventListener('change', async () => {
+    var _a;
+    const file = (_a = soundFileInput.files) === null || _a === void 0 ? void 0 : _a[0];
+    if (!file)
+        return;
+    soundStatus.textContent = '';
+    soundUploadButton.disabled = true;
+    soundResetButton.disabled = true;
+    try {
+        if (file.size > 2 * 1024 * 1024)
+            throw new Error('Choose a sound smaller than 2 MB.');
+        if (!file.size)
+            throw new Error('This file is empty. Choose another sound.');
+        const types = { mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', m4a: 'audio/mp4', aac: 'audio/aac', flac: 'audio/flac' };
+        const type = file.type.startsWith('audio/') ? file.type : types[file.name.split('.').pop().toLowerCase()];
+        if (!type)
+            throw new Error('Choose an audio file, such as MP3 or WAV.');
+        soundStatus.textContent = 'Checking sound…';
+        const data = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error('Could not read this file. Try again.'));
+            reader.readAsDataURL(new Blob([file], { type }));
+        });
+        await (0,_scripts_alert_sound__WEBPACK_IMPORTED_MODULE_9__.validateSound)(data);
+        try {
+            (0,_scripts_alert_sound__WEBPACK_IMPORTED_MODULE_9__.saveCustomSound)(file.name, data);
+        }
+        catch (_b) {
+            throw new Error('Not enough local storage. Try a smaller sound file.');
+        }
+        soundPreview === null || soundPreview === void 0 ? void 0 : soundPreview.pause();
+        soundStatus.textContent = 'Custom sound saved.';
+    }
+    catch (error) {
+        soundStatus.textContent = error instanceof Error ? error.message : 'Could not save this sound.';
+    }
+    finally {
+        soundFileInput.value = '';
+        soundUploadButton.disabled = false;
+        updateSoundControls();
+    }
+});
+document.getElementById('previewAlertSound').addEventListener('click', async () => {
+    var _a;
+    soundPreview === null || soundPreview === void 0 ? void 0 : soundPreview.pause();
+    soundPreview = new Audio((0,_scripts_alert_sound__WEBPACK_IMPORTED_MODULE_9__.getAlertSoundSource)());
+    soundPreview.volume = Math.max(0, Math.min(1, Number((_a = localStorage.getItem('soundVolumeSlider')) !== null && _a !== void 0 ? _a : '0.2')));
+    try {
+        await soundPreview.play();
+        soundStatus.textContent = 'Playing preview.';
+    }
+    catch (_b) {
+        soundStatus.textContent = 'Could not play this sound. Try another file or use the default.';
+    }
+});
+soundResetButton.addEventListener('click', () => {
+    (0,_scripts_alert_sound__WEBPACK_IMPORTED_MODULE_9__.resetCustomSound)();
+    soundPreview === null || soundPreview === void 0 ? void 0 : soundPreview.pause();
+    updateSoundControls();
+    soundStatus.textContent = 'Default sound restored.';
+});
+function syncSettingValues() {
+    document.querySelectorAll('#settings-content input[data-range]').forEach(input => {
+        var _a;
+        const range = document.getElementById(input.dataset.range);
+        input.value = String(Math.round(Number(range.value) * (range.id === 'soundVolumeSlider' ? 100 : 1)));
+        (_a = input.parentElement) === null || _a === void 0 ? void 0 : _a.querySelectorAll('.number-step').forEach(button => {
+            button.disabled = button.dataset.direction === 'up'
+                ? input.valueAsNumber >= Number(input.max) : input.valueAsNumber <= Number(input.min);
+        });
+    });
+}
+document.querySelectorAll('#settings-content input[data-range]').forEach(input => {
+    const control = document.createElement('div');
+    control.className = 'setting-number';
+    input.before(control);
+    control.appendChild(input);
+    for (const direction of ['up', 'down']) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'number-step number-step-' + direction;
+        button.dataset.direction = direction;
+        button.setAttribute('aria-label', (direction === 'up' ? 'Increase ' : 'Decrease ') + input.getAttribute('aria-label'));
+        button.textContent = direction === 'up' ? '▴' : '▾';
+        button.addEventListener('click', () => {
+            if (input.value === '')
+                syncSettingValues();
+            if (direction === 'up')
+                input.stepUp();
+            else
+                input.stepDown();
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        control.appendChild(button);
+    }
+    input.addEventListener('change', () => {
+        const range = document.getElementById(input.dataset.range);
+        if (input.value === '' || !Number.isFinite(input.valueAsNumber)) {
+            syncSettingValues();
+            return;
+        }
+        const factor = range.id === 'soundVolumeSlider' ? 100 : 1;
+        const value = input.valueAsNumber / factor;
+        const step = Number(range.step);
+        range.value = String(Number((Number(range.min) + Math.round((value - Number(range.min)) / step) * step).toFixed(6)));
+        range.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+});
 _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("input[type=range]").on("input", function () {
     var rangeId = _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__(this).attr("id");
     var rangeValue = _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__(this).val();
     localStorage.setItem(rangeId, rangeValue);
     _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#" + rangeId + "Output").val(rangeValue);
+    syncSettingValues();
+});
+document.querySelectorAll('.settings-tabs [role="tab"]').forEach(tab => {
+    const tabs = Array.from(document.querySelectorAll('.settings-tabs [role="tab"]'));
+    tab.addEventListener('click', () => {
+        tabs.forEach(other => {
+            const selected = other === tab;
+            other.setAttribute('aria-selected', String(selected));
+            other.tabIndex = selected ? 0 : -1;
+            document.getElementById(other.getAttribute('aria-controls')).hidden = !selected;
+        });
+        document.querySelector('.settings-scroll').scrollTop = 0;
+        updateScrollHeight();
+    });
+    tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key))
+            return;
+        event.preventDefault();
+        const index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
+            (tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[index].click();
+        tabs[index].focus();
+    });
 });
 _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#compareImages").on("change", async function () {
     var firstImage;
@@ -26304,11 +26643,64 @@ _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#exportPresets").on("click", async f
     a.click();
     a.remove();
 });
-_js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#importPresets").on("change", async function () {
-    readFile(this.files[0], (data) => {
-        localStorage.setItem("savedPresets", data);
-        loadPresetDropdown();
+_js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#importPresetButton").on("click", function () {
+    document.getElementById('importPresets').click();
+});
+document.querySelectorAll('.preset-tabs [role="tab"]').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.preset-tabs [role="tab"]').forEach(other => {
+            const selected = other === tab;
+            other.setAttribute('aria-selected', String(selected));
+            other.tabIndex = selected ? 0 : -1;
+            document.getElementById(other.getAttribute('aria-controls')).hidden = !selected;
+        });
     });
+    tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key))
+            return;
+        event.preventDefault();
+        const tabs = Array.from(document.querySelectorAll('.preset-tabs [role="tab"]'));
+        const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs[1] : tabs.find(other => other !== tab);
+        next.click();
+        next.focus();
+    });
+});
+(_a = document.querySelector('.form-presets')) === null || _a === void 0 ? void 0 : _a.addEventListener('submit', event => {
+    event.preventDefault();
+    document.getElementById('savePreset').click();
+});
+document.addEventListener('click', event => {
+    const menu = document.querySelector('.preset-menu');
+    if (menu && (!menu.contains(event.target) || event.target.closest('button')))
+        menu.open = false;
+});
+_js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#importPresets").on("change", async function () {
+    var _a;
+    if (!((_a = this.files) === null || _a === void 0 ? void 0 : _a[0]))
+        return;
+    readFile(this.files[0], (data) => {
+        try {
+            const imported = (0,_scripts_preset_import__WEBPACK_IMPORTED_MODULE_8__.importPresets)(data, savedPresets, uuid__WEBPACK_IMPORTED_MODULE_10__["default"]);
+            localStorage.setItem("savedPresets", JSON.stringify(imported));
+            loadPresetDropdown(true);
+        }
+        catch (error) {
+            window.alert('Could not import presets. Choose a valid exported preset or preset collection.');
+        }
+        this.value = '';
+    });
+});
+_js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#exportPreset").on("click", function () {
+    const preset = savedPresets.find(p => p.id == presetId);
+    if (!preset)
+        return;
+    const blob = new Blob([JSON.stringify(preset, null, 2)], { type: 'application/json' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.download = (preset.presetName.replace(/[^a-z0-9_-]/gi, '_') || 'preset') + '.json';
+    link.href = url;
+    link.click();
+    setTimeout(() => window.URL.revokeObjectURL(url), 1000);
 });
 _js_jquery_js__WEBPACK_IMPORTED_MODULE_3__("#interfaceScalingDropdown").change(async function () {
     localStorage.setItem("interfaceScalingDropdown", this.value);

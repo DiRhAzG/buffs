@@ -6,6 +6,9 @@ import * as main from "./scripts/script.ts";
 import * as ImageReader from "./scripts/image-reader.js";
 import { v4 as uuid } from 'uuid';
 import { buffRegistry } from './scripts/buff-registry.js';
+import { enforceExclusiveBuffs } from './scripts/exclusive-buffs';
+import { importPresets } from './scripts/preset-import';
+import { getCustomSound, getAlertSoundSource, saveCustomSound, resetCustomSound, validateSound } from './scripts/alert-sound';
 
 // Tell webpack to add index.html and appconfig.json to output
 require("!file-loader?name=[name].[ext]!./index.html");
@@ -69,19 +72,27 @@ function renderSkillingTab() {
 }
 
 function renderBuffPresets() {
-	const barItems = [
-		{ name: "lowHealthBar",   friendlyName: "Low Health" },
-		{ name: "lowPrayerBar",   friendlyName: "Low Prayer" },
-		{ name: "lowFamiliarBar", friendlyName: "Low Familiar" },
-	];
-	const all = [...barItems, ...buffRegistry];
-	const half = Math.ceil(all.length / 2);
-	const makeLabel = (item: any) =>
-		`<label class="form-presets-label" for="${item.name}Preset">` +
-		`<input class="presetOption" type="checkbox" id="${item.name}Preset" />${item.friendlyName}` +
-		`</label>`;
-	$('#presets-col-left').html(all.slice(0, half).map(makeLabel).join(''));
-	$('#presets-col-right').html(all.slice(half).map(makeLabel).join(''));
+	for (const [sourceId, targetId] of [
+		['buffs-content', 'combat-preset-rows'],
+		['skilling-content', 'skilling-preset-rows'],
+	]) {
+		const target = document.getElementById(targetId);
+		if (!target) continue;
+		target.innerHTML = '';
+		for (const row of Array.from(document.querySelectorAll('#' + sourceId + ' tr'))) {
+			if (!row.querySelector('label.table-item')) continue;
+			const clone = row.cloneNode(true) as HTMLElement;
+			for (const input of Array.from(clone.querySelectorAll('input'))) {
+				input.id += 'Preset';
+				input.classList.add('presetOption');
+				input.checked = false;
+			}
+			for (const label of Array.from(clone.querySelectorAll('label[for]'))) {
+				label.setAttribute('for', label.getAttribute('for') + 'Preset');
+			}
+			target.appendChild(clone);
+		}
+	}
 }
 
 window.onload = async function start() {
@@ -123,6 +134,7 @@ function updateScrollHeight() {
 $(window).on("resize", updateScrollHeight);
 
 let loadLocalStorageItems = async () => {
+	enforceExclusiveBuffs();
 	for (let i = 0, len = localStorage.length; i < len; i++) {
 		const key = localStorage.key(i);
 		if (!key) continue;
@@ -146,6 +158,7 @@ let loadLocalStorageItems = async () => {
 	  	} 
 	};
 
+	syncSettingValues();
 	await main.updateSelections();
 }
 
@@ -229,6 +242,8 @@ $(document).on("change", ".sync-switch", function() {
 
 let newPreset = () => {
 	presetId = uuid();
+	$("#duplicatePreset").prop("disabled", true);
+	$("#exportPreset").prop("disabled", true);
 	$("#presetName")[0].value = "";
 
 	let options = $(".presetOption");
@@ -243,6 +258,8 @@ $("#presets").change(function() {
 	} else {
 		presetId = this.value;
 		let foundPreset = savedPresets.find(p => p.id == presetId);
+		$("#duplicatePreset").prop("disabled", !foundPreset);
+		$("#exportPreset").prop("disabled", !foundPreset);
 		
 		if (foundPreset) {
 			$("#presetName")[0].value = foundPreset.presetName;
@@ -256,7 +273,28 @@ $("#presets").change(function() {
 	}
 });
 
+$("#duplicatePreset").click(function() {
+	const original = savedPresets.find(p => p.id == presetId);
+	if (!original) return;
+	const baseName = ($("#presetName")[0].value.trim() || original.presetName) + " (copy)";
+	let copyName = baseName;
+	let number = 2;
+	while (savedPresets.some(p => p.presetName === copyName)) {
+		copyName = baseName + " " + number++;
+	}
+	presetId = uuid();
+	$("#presets").val("new");
+	$("#exportPreset").prop("disabled", true);
+	$("#duplicatePreset").prop("disabled", true);
+	const nameInput = $("#presetName")[0] as HTMLInputElement;
+	nameInput.value = copyName;
+	enforceExclusiveBuffs(true);
+	nameInput.focus();
+	nameInput.select();
+});
+
 $("#buffPresets").change(function() {selectPreset(this)});
+$("#presets").change(function() { enforceExclusiveBuffs(true); });
 $("#skillingPresets").change(function() {selectPreset(this)});
 
 let selectPreset = (selection: any) => {
@@ -274,6 +312,7 @@ let selectPreset = (selection: any) => {
 }
 
 $("#savePreset").click(function() {
+	enforceExclusiveBuffs(true);
 	let foundPreset = savedPresets.find(p => p.id == presetId);
 	let options = $(".presetOption");
 		
@@ -357,7 +396,10 @@ $(document).on("change", "input:checkbox", async function() {
 			localStorage.setItem(checkboxId, "false");
 		}
 	
+		enforceExclusiveBuffs(false, checkboxId);
 		await main.updateSelections();
+	} else {
+		enforceExclusiveBuffs(true, checkboxId.replace(/Preset$/, ""));
 	}
 
 	if (checkboxId.includes("Tab")) {
@@ -372,12 +414,137 @@ $(document).on("change", "input:checkbox", async function() {
 });
 
 // Store Range values in localStorage
+let soundPreview: HTMLAudioElement | null = null;
+const soundStatus = document.getElementById('alertSoundStatus')!;
+const soundFileInput = document.getElementById('customAlertSoundFile') as HTMLInputElement;
+const soundUploadButton = document.getElementById('uploadAlertSound') as HTMLButtonElement;
+const soundResetButton = document.getElementById('resetAlertSound') as HTMLButtonElement;
+function updateSoundControls() {
+	const sound = getCustomSound();
+	const name = document.getElementById('alertSoundName')!;
+	name.textContent = sound?.name || 'Default sound';
+	name.title = name.textContent;
+	soundResetButton.disabled = !sound;
+}
+updateSoundControls();
+soundUploadButton.addEventListener('click', () => soundFileInput.click());
+soundFileInput.addEventListener('change', async () => {
+	const file = soundFileInput.files?.[0];
+	if (!file) return;
+	soundStatus.textContent = '';
+	soundUploadButton.disabled = true;
+	soundResetButton.disabled = true;
+	try {
+		if (file.size > 2 * 1024 * 1024) throw new Error('Choose a sound smaller than 2 MB.');
+		if (!file.size) throw new Error('This file is empty. Choose another sound.');
+		const types: { [extension: string]: string } = { mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', m4a: 'audio/mp4', aac: 'audio/aac', flac: 'audio/flac' };
+		const type = file.type.startsWith('audio/') ? file.type : types[file.name.split('.').pop()!.toLowerCase()];
+		if (!type) throw new Error('Choose an audio file, such as MP3 or WAV.');
+		soundStatus.textContent = 'Checking sound…';
+		const data = await new Promise<string>((resolve, reject) => {
+			const reader = new FileReader();
+			reader.onload = () => resolve(reader.result as string);
+			reader.onerror = () => reject(new Error('Could not read this file. Try again.'));
+			reader.readAsDataURL(new Blob([file], { type }));
+		});
+		await validateSound(data);
+		try { saveCustomSound(file.name, data); }
+		catch { throw new Error('Not enough local storage. Try a smaller sound file.'); }
+		soundPreview?.pause();
+		soundStatus.textContent = 'Custom sound saved.';
+	} catch (error) {
+		soundStatus.textContent = error instanceof Error ? error.message : 'Could not save this sound.';
+	} finally {
+		soundFileInput.value = '';
+		soundUploadButton.disabled = false;
+		updateSoundControls();
+	}
+});
+document.getElementById('previewAlertSound')!.addEventListener('click', async () => {
+	soundPreview?.pause();
+	soundPreview = new Audio(getAlertSoundSource());
+	soundPreview.volume = Math.max(0, Math.min(1, Number(localStorage.getItem('soundVolumeSlider') ?? '0.2')));
+	try {
+		await soundPreview.play();
+		soundStatus.textContent = 'Playing preview.';
+	} catch { soundStatus.textContent = 'Could not play this sound. Try another file or use the default.'; }
+});
+soundResetButton.addEventListener('click', () => {
+	resetCustomSound();
+	soundPreview?.pause();
+	updateSoundControls();
+	soundStatus.textContent = 'Default sound restored.';
+});
+
+function syncSettingValues() {
+	document.querySelectorAll<HTMLInputElement>('#settings-content input[data-range]').forEach(input => {
+		const range = document.getElementById(input.dataset.range!) as HTMLInputElement;
+		input.value = String(Math.round(Number(range.value) * (range.id === 'soundVolumeSlider' ? 100 : 1)));
+		input.parentElement?.querySelectorAll<HTMLButtonElement>('.number-step').forEach(button => {
+			button.disabled = button.dataset.direction === 'up'
+				? input.valueAsNumber >= Number(input.max) : input.valueAsNumber <= Number(input.min);
+		});
+	});
+}
+
+document.querySelectorAll<HTMLInputElement>('#settings-content input[data-range]').forEach(input => {
+	const control = document.createElement('div');
+	control.className = 'setting-number';
+	input.before(control);
+	control.appendChild(input);
+	for (const direction of ['up', 'down']) {
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = 'number-step number-step-' + direction;
+		button.dataset.direction = direction;
+		button.setAttribute('aria-label', (direction === 'up' ? 'Increase ' : 'Decrease ') + input.getAttribute('aria-label'));
+		button.textContent = direction === 'up' ? '▴' : '▾';
+		button.addEventListener('click', () => {
+			if (input.value === '') syncSettingValues();
+			if (direction === 'up') input.stepUp(); else input.stepDown();
+			input.dispatchEvent(new Event('change', { bubbles: true }));
+		});
+		control.appendChild(button);
+	}
+	input.addEventListener('change', () => {
+		const range = document.getElementById(input.dataset.range!) as HTMLInputElement;
+		if (input.value === '' || !Number.isFinite(input.valueAsNumber)) { syncSettingValues(); return; }
+		const factor = range.id === 'soundVolumeSlider' ? 100 : 1;
+		const value = input.valueAsNumber / factor;
+		const step = Number(range.step);
+		range.value = String(Number((Number(range.min) + Math.round((value - Number(range.min)) / step) * step).toFixed(6)));
+		range.dispatchEvent(new Event('input', { bubbles: true }));
+	});
+});
+
 $("input[type=range]").on("input", function() {
 	var rangeId = $(this).attr("id");
 	var rangeValue = $(this).val();
 
 	localStorage.setItem(rangeId, rangeValue);
 	$("#" + rangeId + "Output").val(rangeValue);
+	syncSettingValues();
+});
+
+document.querySelectorAll<HTMLButtonElement>('.settings-tabs [role="tab"]').forEach(tab => {
+	const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.settings-tabs [role="tab"]'));
+	tab.addEventListener('click', () => {
+		tabs.forEach(other => {
+			const selected = other === tab;
+			other.setAttribute('aria-selected', String(selected));
+			other.tabIndex = selected ? 0 : -1;
+			document.getElementById(other.getAttribute('aria-controls')!)!.hidden = !selected;
+		});
+		document.querySelector('.settings-scroll')!.scrollTop = 0;
+		updateScrollHeight();
+	});
+	tab.addEventListener('keydown', event => {
+		if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+		event.preventDefault();
+		const index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
+			(tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+		tabs[index].click(); tabs[index].focus();
+	});
 });
 
 $("#compareImages").on("change", async function() {
@@ -411,11 +578,63 @@ $("#exportPresets").on("click", async function() {
 	a.remove();
 });
 
-$("#importPresets").on("change", async function() {
-	readFile(this.files[0], (data) => {
-		localStorage.setItem("savedPresets", data);
-		loadPresetDropdown();
+$("#importPresetButton").on("click", function() {
+	(document.getElementById('importPresets') as HTMLInputElement).click();
+});
+
+document.querySelectorAll<HTMLButtonElement>('.preset-tabs [role="tab"]').forEach(tab => {
+	tab.addEventListener('click', () => {
+		document.querySelectorAll<HTMLButtonElement>('.preset-tabs [role="tab"]').forEach(other => {
+			const selected = other === tab;
+			other.setAttribute('aria-selected', String(selected));
+			other.tabIndex = selected ? 0 : -1;
+			document.getElementById(other.getAttribute('aria-controls')!)!.hidden = !selected;
+		});
 	});
+	tab.addEventListener('keydown', event => {
+		if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+		event.preventDefault();
+		const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.preset-tabs [role="tab"]'));
+		const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs[1] : tabs.find(other => other !== tab)!;
+		next.click();
+		next.focus();
+	});
+});
+
+document.querySelector('.form-presets')?.addEventListener('submit', event => {
+	event.preventDefault();
+	document.getElementById('savePreset')!.click();
+});
+
+document.addEventListener('click', event => {
+	const menu = document.querySelector<HTMLDetailsElement>('.preset-menu');
+	if (menu && (!menu.contains(event.target as Node) || (event.target as HTMLElement).closest('button'))) menu.open = false;
+});
+
+$("#importPresets").on("change", async function() {
+	if (!this.files?.[0]) return;
+	readFile(this.files[0], (data) => {
+		try {
+			const imported = importPresets(data, savedPresets, uuid);
+			localStorage.setItem("savedPresets", JSON.stringify(imported));
+			loadPresetDropdown(true);
+		} catch (error) {
+			window.alert('Could not import presets. Choose a valid exported preset or preset collection.');
+		}
+		this.value = '';
+	});
+});
+
+$("#exportPreset").on("click", function() {
+	const preset = savedPresets.find(p => p.id == presetId);
+	if (!preset) return;
+	const blob = new Blob([JSON.stringify(preset, null, 2)], { type: 'application/json' });
+	const url = window.URL.createObjectURL(blob);
+	const link = document.createElement('a');
+	link.download = (preset.presetName.replace(/[^a-z0-9_-]/gi, '_') || 'preset') + '.json';
+	link.href = url;
+	link.click();
+	setTimeout(() => window.URL.revokeObjectURL(url), 1000);
 });
 
 $("#interfaceScalingDropdown").change(async function() {

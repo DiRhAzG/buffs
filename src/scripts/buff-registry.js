@@ -18,6 +18,7 @@ export const buffRegistry = [
     { name: "penanceBuff",       friendlyName: "Penance",            timeBuffer: false, skilling: false, images: buffImagesData["penanceBuff"] },
     { name: "quickPrayerBuff",   friendlyName: "Quick Prayer",       timeBuffer: false, skilling: false, images: buffImagesData["quickPrayerBuff"] },
     { name: "antisanguineBuff",  friendlyName: "Antisanguine",       timeBuffer: true,  skilling: false, images: buffImagesData["antisanguineBuff"] },
+    { name: "vampBuff",          friendlyName: "Vampyrism",          timeBuffer: false, skilling: false, images: buffImagesData["vampBuff"] },
     // Skilling buffs
     { name: "crystalMaskBuff",   friendlyName: "Crystal Mask",       timeBuffer: true,  skilling: true,  images: buffImagesData["crystalMaskBuff"] },
     { name: "lightFormBuff",     friendlyName: "Light Form",         timeBuffer: false, skilling: true,  images: buffImagesData["lightFormBuff"] },

@@ -6,6 +6,7 @@ import * as Nexus from "./nexus.js";
 import * as moment from 'moment';
 import * as $ from "../js/jquery.js";
 import { buffRegistry } from './buff-registry.js';
+import { getAlertSoundSource } from './alert-sound';
 
 interface Warning {
     id: number;
@@ -30,8 +31,14 @@ let barStats: BarStat[] = [];
 let expiredBuffs: Buff.BuffTimer[] = [];
 let lowStats: BarStat[] = [];
 let alertSound: HTMLAudioElement | null = null;
+let alertSoundSource = '';
 const getAlertSound = (): HTMLAudioElement => {
-    if (!alertSound) alertSound = new Audio("src/sounds/alert_1.mp3");
+    const source = getAlertSoundSource();
+    if (!alertSound || source !== alertSoundSource) {
+        alertSound?.pause();
+        alertSound = new Audio(source);
+        alertSoundSource = source;
+    }
     return alertSound;
 };
 let alertPlayed = false;
