@@ -8,6 +8,7 @@ import { v4 as uuid } from 'uuid';
 import { buffRegistry } from './scripts/buff-registry.js';
 import { enforceExclusiveBuffs } from './scripts/exclusive-buffs';
 import { importPresets } from './scripts/preset-import';
+import { initBuffExtractor } from './scripts/extract-buffs';
 import { getCustomSound, getAlertSoundSource, saveCustomSound, resetCustomSound, validateSound } from './scripts/alert-sound';
 
 // Tell webpack to add index.html and appconfig.json to output
@@ -26,6 +27,7 @@ let defaultSettings = [
 	{ name: "nexusTab", value: "false" },
 	{ name: "presetsTab", value: "true" },
 	{ name: "compareTab", value: "false" },
+	{ name: "extractTab", value: "true" },
 	{ name: "soundVolumeSlider", value: "0.2" },
 	{ name: "lowHealthSlider", value: "5000" },
 	{ name: "lowPrayerSlider", value: "200" },
@@ -107,6 +109,7 @@ window.onload = async function start() {
 	
 	renderSkillingTab();
 	renderBuffPresets();
+	initBuffExtractor();
 
 	// Load localStorage into elements
 	await loadLocalStorageItems();
@@ -128,6 +131,10 @@ function updateScrollHeight() {
 
     const newHeight = windowHeight - offsetTop;
     $(".settings-scroll").css("max-height", newHeight + "px");
+    const extract = document.getElementById('extract-content');
+    if (extract && extract.getClientRects().length) {
+        extract.style.maxHeight = Math.max(0, window.innerHeight - extract.getBoundingClientRect().top - 4) + 'px';
+    }
 }
 
 // Run on resize
@@ -380,9 +387,7 @@ $(".contenttab").on("click", function () {
   const contentId = this.id.replace("-tab", "-content");
   $("#" + contentId).show();
 
-  if (this.id == "settings-tab") {
-	updateScrollHeight();
-  }
+  updateScrollHeight();
 });
 
 // Store Checkbox values in localStorage

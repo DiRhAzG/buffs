@@ -11,7 +11,7 @@ export const buffRegistry = [
     { name: "antifireBuff",      friendlyName: "Antifire",           timeBuffer: true,  skilling: false, images: buffImagesData["antifireBuff"] },
     { name: "aggressionBuff",    friendlyName: "Aggression",         timeBuffer: true,  skilling: false, images: buffImagesData["aggressionBuff"] },
     { name: "sumRenewBuff",      friendlyName: "Summon Renew",       timeBuffer: true,  skilling: false, images: buffImagesData["sumRenewBuff"] },
-    { name: "bookBuff",          friendlyName: "Book",               timeBuffer: false, skilling: false, images: [...buffImagesData["bookBuff"], ...buffImagesData["scrimshawBuff"]] },
+    { name: "bookBuff",          friendlyName: "Book",               timeBuffer: false, skilling: false, images: buffImagesData["bookBuff"] },
     { name: "vulnBuff",          friendlyName: "Vulnerability",      timeBuffer: false, skilling: false, images: buffImagesData["vulnBuff"] },
     { name: "smokeCloudBuff",    friendlyName: "Smoke Cloud",        timeBuffer: false, skilling: false, images: buffImagesData["smokeCloudBuff"] },
     { name: "darknessBuff",      friendlyName: "Darkness",           timeBuffer: true,  skilling: false, images: buffImagesData["darknessBuff"] },
@@ -27,4 +27,6 @@ export const buffRegistry = [
     { name: "torstolBuff",       friendlyName: "Torstol Sticks",     timeBuffer: false, skilling: true,  images: buffImagesData["torstolBuff"] },
     { name: "clanBuff",          friendlyName: "Clan Boost",         timeBuffer: false, skilling: true,  images: buffImagesData["clanBuff"] },
     { name: "farmJujuBuff",      friendlyName: "Farm Juju",          timeBuffer: true,  skilling: true,  images: buffImagesData["farmJujuBuff"] },
+    { name: "porterBuff",        friendlyName: "Porter",             timeBuffer: false, skilling: true,  images: buffImagesData["porterBuff"] },
+    { name: "spiritAttractionBuff", friendlyName: "Spirit Attraction", timeBuffer: true, skilling: true, images: buffImagesData["spiritAttractionBuff"] },
 ];
