@@ -39,7 +39,7 @@ export function getBar(img, barName) {
             let barValue = ImageReader.readNumbers(buffer, barName);
             
             if (localStorage.debugMode == "true"){
-                console.log(barName + ": " + barValue.toString());
+                console.log(barName + ": " + barValue?.toString());
                 ImageReader.outputImage(buffer);
             }
 

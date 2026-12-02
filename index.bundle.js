@@ -25519,7 +25519,7 @@ function getBar(img, barName) {
             let barValue = _image_reader_js__WEBPACK_IMPORTED_MODULE_0__.readNumbers(buffer, barName);
             
             if (localStorage.debugMode == "true"){
-                console.log(barName + ": " + barValue.toString());
+                console.log(barName + ": " + barValue?.toString());
                 _image_reader_js__WEBPACK_IMPORTED_MODULE_0__.outputImage(buffer);
             }
 
