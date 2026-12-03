@@ -235,8 +235,9 @@ export function readNumbers(buffer, type = "") {
             } else {
                 // if (foundWarning.timeBuffer) return Number(localStorage.timeBufferSlider) + 5
                 // return 5;
-                if (str <= Number(localStorage.timeBufferSlider) + 5) return str;
-                else if (foundWarning.timeBuffer) return Number(localStorage.timeBufferSlider) + 5
+                // if (str <= Number(localStorage.timeBufferSlider) + 5) return str;
+                // else 
+                    if (foundWarning.timeBuffer) return Number(localStorage.timeBufferSlider) + 5
                 else return 5;
             }
         }
