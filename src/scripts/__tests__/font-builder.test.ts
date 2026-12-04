@@ -50,3 +50,24 @@ it('tests recognition using opaque template pixels and reader tolerance without 
     const image = {width:3,height:1,data:new Uint8ClampedArray([0,0,0,255,245,245,245,255,255,255,255,255])};
     expect(findFontMatches(p,image)).toEqual([{char:'5',x:1,y:0}]);
 });
+
+it('exports bar and familiar sheets with the proper character counts and slash placement', () => {
+    for (const type of ['bar', 'familiar'] as const) {
+        const p = newFontProject(1, 1, type);
+        const chars = type === 'bar' ? '0123456789/mh' : '0123456789/';
+        [...chars].forEach((char, index) => {
+            const pixels = [index, 20, 30, 255];
+            p.glyphs[char].samples = [{name:'a',pixels}, {name:'b',pixels:[...pixels]}];
+        });
+        const sheet = buildFontSheet(p);
+        expect(sheet.length).toBe(chars.length * 4);
+        expect(sheet[10 * 4]).toBe(10);
+        expect(parseFontProject(JSON.stringify(p)).fontType).toBe(type);
+    }
+});
+
+it('loads legacy buff drafts and rejects unknown font types', () => {
+    const legacy: any = newFontProject(); delete legacy.fontType;
+    expect(parseFontProject(JSON.stringify(legacy)).fontType).toBe('buff');
+    expect(() => parseFontProject(JSON.stringify({...legacy,fontType:'unknown'}))).toThrow('font type');
+});

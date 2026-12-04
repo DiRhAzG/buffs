@@ -1,10 +1,10 @@
-import { FONT_CHARACTERS, FontProject, newFontProject, parseFontProject, compareGlyph, glyphReady, buildFontSheet, findFontMatches } from './font-builder-model';
+import { FONT_TYPES, FontType, fontCharacters, FontProject, newFontProject, parseFontProject, compareGlyph, glyphReady, buildFontSheet, findFontMatches } from './font-builder-model';
 import { initCapturePanel } from './alt1-capture';
 
 export function initFontBuilder(): void {
     const root = document.getElementById('font-content')!;
     root.innerHTML = `
-        <p>Build 0–9, m and h from aligned samples on different backgrounds. Changing/translucent pixels become transparent.</p>
+        <label>Font type <select id="font-type"><option value="buff">Buff</option><option value="bar">Bar</option><option value="familiar">Familiar</option></select></label><p>Build characters from aligned samples on different backgrounds. Changing/translucent pixels become transparent.</p>
         <div class="font-actions"><button id="font-save">Save project</button><label>Load project<input id="font-load" type="file" accept=".json" hidden></label><button id="font-clear">Clear</button></div>
         <p id="font-status" role="status"></p>
         <div class="font-actions"><label>Cell W <input id="font-width" type="number" min="1" max="32" value="6"></label><label>H <input id="font-height" type="number" min="1" max="32" value="9"></label><button id="font-size">Set size</button></div>
@@ -26,8 +26,16 @@ export function initFontBuilder(): void {
         <p class="settings-help">Tests completed characters with the reader’s pixel tolerance. Multiple matches can reveal ambiguous templates.</p><div id="font-test-result"></div>`;
     const el = <T extends HTMLElement>(id: string) => root.querySelector<T>('#' + id)!;
     const status = (text: string) => { el('font-status').textContent = text; };
+    const storageKey = (type: FontType) => type === 'buff' ? 'buffFontBuilder' : type + 'FontBuilder';
+    const drafts: Partial<Record<FontType, FontProject>> = {};
+    function loadDraft(type: FontType): FontProject {
+        if (drafts[type]) return drafts[type]!;
+        const saved = localStorage.getItem(storageKey(type));
+        if (saved) { const parsed = parseFontProject(saved); if (parsed.fontType !== type) throw new Error('Saved draft has the wrong font type.'); return parsed; }
+        return newFontProject(FONT_TYPES[type].width, FONT_TYPES[type].height, type);
+    }
     let project = newFontProject();
-    try { const saved = localStorage.getItem('buffFontBuilder'); if (saved) project = parseFontProject(saved); } catch { status('Saved draft could not be loaded. You can import a saved project.'); }
+    try { project = loadDraft('buff'); } catch { status('Saved draft could not be loaded. You can import a saved project.'); }
     let character = '0';
     const sources: { name: string; canvas: HTMLCanvasElement }[] = [];
     const captureHost = document.createElement('div');
@@ -42,7 +50,7 @@ export function initFontBuilder(): void {
         render();
         status(`${files.length} Alt1 captures added. Select a character and align samples before adding them.`);
     });
-    const save = () => { try { localStorage.setItem('buffFontBuilder', JSON.stringify(project)); } catch { status('Draft could not be saved locally. Use Save project to keep your work.'); } };
+    const save = () => { drafts[project.fontType] = project; try { localStorage.setItem(storageKey(project.fontType), JSON.stringify(project)); } catch { status('Draft could not be saved locally. Use Save project to keep your work.'); } };
     const paint = (canvas: HTMLCanvasElement, data: Uint8ClampedArray, width: number, height: number, scale = 1) => {
         canvas.width = width; canvas.height = height;
         const ctx = canvas.getContext('2d')!; const pixels = ctx.createImageData(width, height); pixels.data.set(data); ctx.putImageData(pixels, 0, 0);
@@ -61,9 +69,11 @@ export function initFontBuilder(): void {
         ctx.strokeRect(number('font-x') + .5, number('font-y') + .5, project.width - 1, project.height - 1);
     };
     const render = () => {
+        el<HTMLSelectElement>('font-type').value = project.fontType;
+        el('font-export').textContent = 'Export ' + FONT_TYPES[project.fontType].filename;
         el<HTMLInputElement>('font-width').value = String(project.width); el<HTMLInputElement>('font-height').value = String(project.height);
         const checklist = el('font-characters'); checklist.textContent = '';
-        for (const char of FONT_CHARACTERS) {
+        for (const char of fontCharacters(project)) {
             const button = document.createElement('button'); button.textContent = char + (glyphReady(project, char) ? ' ✓' : '');
             button.title = `${project.glyphs[char].samples.length} samples`; button.setAttribute('aria-pressed', String(char === character));
             button.onclick = () => { character = char; render(); }; checklist.appendChild(button);
@@ -81,9 +91,9 @@ export function initFontBuilder(): void {
         const compared = compareGlyph(project, character); const retained = compared.filter((v, i) => i % 4 === 3 && v === 255).length;
         el('font-preview-title').textContent = `${character} · ${project.glyphs[character].samples.length} samples · ${retained} pixels retained`;
         paint(el<HTMLCanvasElement>('font-preview'), compared, project.width, project.height, 12);
-        const ready = [...FONT_CHARACTERS].filter(char => glyphReady(project, char));
-        el('font-progress').textContent = `${ready.length}/12 ready. Each needs two or more samples and retained pixels.`;
-        el<HTMLButtonElement>('font-export').disabled = ready.length !== 12;
+        const ready = [...fontCharacters(project)].filter(char => glyphReady(project, char));
+        el('font-progress').textContent = `${ready.length}/${fontCharacters(project).length} ready. Each needs two or more samples and retained pixels.`;
+        el<HTMLButtonElement>('font-export').disabled = ready.length !== fontCharacters(project).length;
         el('font-test-result').textContent = ''; draw();
     };
     async function loadImage(file: File): Promise<HTMLCanvasElement> {
@@ -127,25 +137,27 @@ export function initFontBuilder(): void {
     };
     el('font-reset-mask').onclick = () => { project.glyphs[character].ignored = []; save(); render(); };
     el('font-size').onclick = () => {
-        if ([...FONT_CHARACTERS].some(char => project.glyphs[char].samples.length)) { status('Save your project, then Clear before changing cell dimensions.'); render(); return; }
+        if ([...fontCharacters(project)].some(char => project.glyphs[char].samples.length)) { status('Save your project, then Clear before changing cell dimensions.'); render(); return; }
         const width = number('font-width'), height = number('font-height');
         if (![width, height].every(n => Number.isInteger(n) && n >= 1 && n <= 32)) { status('Cell dimensions must be whole numbers from 1 to 32.'); return; }
-        project = newFontProject(width, height); save(); render();
+        project = newFontProject(width, height, project.fontType); save(); render();
     };
-    el('font-clear').onclick = () => { if (window.confirm('Clear all font samples and masks? Save project first to keep a copy.')) { project = newFontProject(project.width, project.height); save(); render(); status('Draft cleared.'); } };
-    el('font-save').onclick = () => download(new Blob([JSON.stringify(project)], { type: 'application/json' }), 'buff_font_project.json');
+    el('font-clear').onclick = () => { if (window.confirm('Clear all font samples and masks? Save project first to keep a copy.')) { project = newFontProject(project.width, project.height, project.fontType); save(); render(); status('Draft cleared.'); } };
+    el('font-save').onclick = () => download(new Blob([JSON.stringify(project)], { type: 'application/json' }), project.fontType + '_font_project.json');
     el('font-load').addEventListener('change', async () => {
         const input = el<HTMLInputElement>('font-load'), file = input.files?.[0]; if (!file) return;
         try {
             if (file.size > 8000000) throw new Error('Project file is too large.');
             const loaded = parseFontProject(await file.text());
-            if ([...FONT_CHARACTERS].some(char => project.glyphs[char].samples.length) && !window.confirm('Replace the current draft with this project?')) return;
-            project = loaded; save(); render(); status('Project loaded.');
+            const target = loaded.fontType === project.fontType ? project : loadDraft(loaded.fontType);
+            if ([...fontCharacters(target)].some(char => target.glyphs[char].samples.length) && !window.confirm('Replace the ' + FONT_TYPES[loaded.fontType].label + ' draft with this project?')) return;
+            save(); project = loaded; character = '0'; save(); render(); status('Project loaded.');
         } catch (error) { status((error as Error).message); } finally { input.value = ''; }
     });
     el('font-export').onclick = () => {
-        try { const data = buildFontSheet(project), canvas = document.createElement('canvas'); paint(canvas, data, project.width * 12, project.height);
-            canvas.toBlob(blob => { if (blob) download(blob, 'buff_numbers.png'); else status('Could not export PNG.'); }, 'image/png');
+        try { const data = buildFontSheet(project), canvas = document.createElement('canvas'); paint(canvas, data, project.width * fontCharacters(project).length, project.height);
+            const filename = FONT_TYPES[project.fontType].filename;
+            canvas.toBlob(blob => { if (blob) download(blob, filename); else status('Could not export PNG.'); }, 'image/png');
         } catch (error) { status((error as Error).message); }
     };
     el('font-test').addEventListener('change', async () => {
@@ -158,6 +170,13 @@ export function initFontBuilder(): void {
             if (matches.length === 500) output.appendChild(document.createTextNode(' Result limit reached; templates may be too sparse.'));
             canvas.style.width = canvas.width * 4 + 'px'; canvas.style.imageRendering = 'pixelated'; output.appendChild(canvas);
         } catch (error) { status((error as Error).message); } finally { input.value = ''; }
+    });
+    el('font-type').addEventListener('change', () => {
+        const type = el<HTMLSelectElement>('font-type').value as FontType;
+        save();
+        try { project = loadDraft(type); character = '0'; status(FONT_TYPES[type].label + ' draft selected.'); }
+        catch (error) { status((error as Error).message); }
+        render();
     });
     render();
 }

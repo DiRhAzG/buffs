@@ -1,18 +1,27 @@
 export const FONT_CHARACTERS = '0123456789mh';
+export type FontType = 'buff' | 'bar' | 'familiar';
+export const FONT_TYPES = {
+    buff: { label: 'Buff', characters: FONT_CHARACTERS, filename: 'buff_numbers.png', width: 6, height: 9 },
+    bar: { label: 'Bar', characters: '0123456789/mh', filename: 'bar_numbers.png', width: 6, height: 9 },
+    familiar: { label: 'Familiar', characters: '0123456789/', filename: 'familiar_numbers.png', width: 7, height: 10 },
+};
+export const fontCharacters = (project: FontProject) => FONT_TYPES[project.fontType].characters;
 export interface FontSample { name: string; pixels: number[]; }
 export interface FontGlyph { samples: FontSample[]; ignored: number[]; }
-export interface FontProject { version: 1; width: number; height: number; glyphs: { [character: string]: FontGlyph }; }
-export function newFontProject(width = 6, height = 9): FontProject {
+export interface FontProject { version: 1; fontType: FontType; width: number; height: number; glyphs: { [character: string]: FontGlyph }; }
+export function newFontProject(width = 6, height = 9, fontType: FontType = 'buff'): FontProject {
     const glyphs: FontProject['glyphs'] = {};
-    for (const character of FONT_CHARACTERS) glyphs[character] = { samples: [], ignored: [] };
-    return { version: 1, width, height, glyphs };
+    for (const character of FONT_TYPES[fontType].characters) glyphs[character] = { samples: [], ignored: [] };
+    return { version: 1, fontType, width, height, glyphs };
 }
 export function parseFontProject(text: string): FontProject {
     const value = JSON.parse(text);
     if (value?.version !== 1 || !Number.isInteger(value.width) || !Number.isInteger(value.height) ||
         value.width < 1 || value.width > 32 || value.height < 1 || value.height > 32) throw new Error('Invalid font project dimensions.');
-    const clean = newFontProject(value.width, value.height);
-    for (const char of FONT_CHARACTERS) {
+    const fontType = value.fontType === undefined ? 'buff' : value.fontType;
+    if (!['buff', 'bar', 'familiar'].includes(fontType)) throw new Error('Invalid font type.');
+    const clean = newFontProject(value.width, value.height, fontType);
+    for (const char of fontCharacters(clean)) {
         const glyph = value.glyphs?.[char];
         if (!glyph || !Array.isArray(glyph.samples) || glyph.samples.length > 100 || !Array.isArray(glyph.ignored) ||
             glyph.ignored.some((n: number) => !Number.isInteger(n) || n < 0 || n >= value.width * value.height)) throw new Error('Invalid character samples.');
@@ -40,12 +49,12 @@ export function glyphReady(project: FontProject, char: string): boolean {
     return project.glyphs[char].samples.length >= 2 && compareGlyph(project, char).some((v, i) => i % 4 === 3 && v === 255);
 }
 export function buildFontSheet(project: FontProject): Uint8ClampedArray {
-    if ([...FONT_CHARACTERS].some(char => !glyphReady(project, char))) throw new Error('Each character needs at least two samples and at least one retained pixel.');
-    const result = new Uint8ClampedArray(project.width * 12 * project.height * 4);
-    [...FONT_CHARACTERS].forEach((char, slot) => {
+    if ([...fontCharacters(project)].some(char => !glyphReady(project, char))) throw new Error('Each character needs at least two samples and at least one retained pixel.');
+    const result = new Uint8ClampedArray(project.width * fontCharacters(project).length * project.height * 4);
+    [...fontCharacters(project)].forEach((char, slot) => {
         const glyph = compareGlyph(project, char);
         for (let y = 0; y < project.height; y++) {
-            result.set(glyph.slice(y * project.width * 4, (y + 1) * project.width * 4), (y * project.width * 12 + slot * project.width) * 4);
+            result.set(glyph.slice(y * project.width * 4, (y + 1) * project.width * 4), (y * project.width * fontCharacters(project).length + slot * project.width) * 4);
         }
     });
     return result;

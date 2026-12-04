@@ -37,13 +37,13 @@ export async function loadImages() {
     imgBarNumbers = await ImageDetect.imageDataFromBase64(numberImages.find(i => i.name == "barNumbers").imgData);
     
     // Split the numbers into a dataset with each individual number
-    barNumbers = ImageDataSet.fromFilmStrip(imgBarNumbers, 6);
+    barNumbers = ImageDataSet.fromFilmStrip(imgBarNumbers, imgBarNumbers.width / barValues.length);
 
     // The numbers used for familiars
     imgFamiliarNumbers = await ImageDetect.imageDataFromBase64(numberImages.find(i => i.name == "familiarNumbers").imgData);
     
     // Split the numbers into a dataset with each individual number
-    familiarNumbers = ImageDataSet.fromFilmStrip(imgFamiliarNumbers, 7);
+    familiarNumbers = ImageDataSet.fromFilmStrip(imgFamiliarNumbers, imgFamiliarNumbers.width / familiarValues.length);
 
     // The numbers used for Nexus
     imgWhiteNexusNumbers = await ImageDetect.imageDataFromBase64(numberImages.find(i => i.name == "whiteNexusNumbers").imgData);
@@ -235,9 +235,8 @@ export function readNumbers(buffer, type = "") {
             } else {
                 // if (foundWarning.timeBuffer) return Number(localStorage.timeBufferSlider) + 5
                 // return 5;
-                // if (str <= Number(localStorage.timeBufferSlider) + 5) return str;
-                // else 
-                if (foundWarning.timeBuffer) return Number(localStorage.timeBufferSlider) + 5
+                if (str <= Number(localStorage.timeBufferSlider) + 5) return str;
+                else if (foundWarning.timeBuffer) return Number(localStorage.timeBufferSlider) + 5
                 else return 5;
             }
         }

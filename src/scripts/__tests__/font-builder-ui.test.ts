@@ -33,3 +33,23 @@ it('validates cell sizes and prevents resizing populated templates', () => {
     width.value='8'; document.getElementById('font-size')!.click();
     expect(parseFontProject(localStorage.getItem('buffFontBuilder')!).width).toBe(8);
 });
+
+it('switches between separate drafts and preserves the original buff samples', () => {
+    const buff = newFontProject();
+    buff.glyphs['0'].samples = [{name:'keep me',pixels:new Array(216).fill(255)}];
+    localStorage.setItem('buffFontBuilder',JSON.stringify(buff));
+    initFontBuilder();
+    const select = document.getElementById('font-type') as HTMLSelectElement;
+    select.value='bar'; select.dispatchEvent(new Event('change'));
+    expect(document.querySelectorAll('#font-characters button').length).toBe(13);
+    expect(document.getElementById('font-export')!.textContent).toBe('Export bar_numbers.png');
+    (document.getElementById('font-width') as HTMLInputElement).value='8';
+    document.getElementById('font-size')!.click();
+    select.value='familiar';select.dispatchEvent(new Event('change'));
+    expect(document.querySelectorAll('#font-characters button').length).toBe(11);
+    expect((document.getElementById('font-width') as HTMLInputElement).value).toBe('7');
+    select.value='bar';select.dispatchEvent(new Event('change'));
+    expect((document.getElementById('font-width') as HTMLInputElement).value).toBe('8');
+    select.value='buff';select.dispatchEvent(new Event('change'));
+    expect(document.getElementById('font-samples')!.textContent).toContain('keep me');
+});

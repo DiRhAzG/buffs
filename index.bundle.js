@@ -25140,19 +25140,27 @@ function initBuffExtractor() {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "FONT_CHARACTERS": () => (/* binding */ FONT_CHARACTERS),
+/* harmony export */   "FONT_TYPES": () => (/* binding */ FONT_TYPES),
 /* harmony export */   "buildFontSheet": () => (/* binding */ buildFontSheet),
 /* harmony export */   "compareGlyph": () => (/* binding */ compareGlyph),
 /* harmony export */   "findFontMatches": () => (/* binding */ findFontMatches),
+/* harmony export */   "fontCharacters": () => (/* binding */ fontCharacters),
 /* harmony export */   "glyphReady": () => (/* binding */ glyphReady),
 /* harmony export */   "newFontProject": () => (/* binding */ newFontProject),
 /* harmony export */   "parseFontProject": () => (/* binding */ parseFontProject)
 /* harmony export */ });
 const FONT_CHARACTERS = '0123456789mh';
-function newFontProject(width = 6, height = 9) {
+const FONT_TYPES = {
+    buff: { label: 'Buff', characters: FONT_CHARACTERS, filename: 'buff_numbers.png', width: 6, height: 9 },
+    bar: { label: 'Bar', characters: '0123456789/mh', filename: 'bar_numbers.png', width: 6, height: 9 },
+    familiar: { label: 'Familiar', characters: '0123456789/', filename: 'familiar_numbers.png', width: 7, height: 10 },
+};
+const fontCharacters = (project) => FONT_TYPES[project.fontType].characters;
+function newFontProject(width = 6, height = 9, fontType = 'buff') {
     const glyphs = {};
-    for (const character of FONT_CHARACTERS)
+    for (const character of FONT_TYPES[fontType].characters)
         glyphs[character] = { samples: [], ignored: [] };
-    return { version: 1, width, height, glyphs };
+    return { version: 1, fontType, width, height, glyphs };
 }
 function parseFontProject(text) {
     var _a;
@@ -25160,8 +25168,11 @@ function parseFontProject(text) {
     if ((value === null || value === void 0 ? void 0 : value.version) !== 1 || !Number.isInteger(value.width) || !Number.isInteger(value.height) ||
         value.width < 1 || value.width > 32 || value.height < 1 || value.height > 32)
         throw new Error('Invalid font project dimensions.');
-    const clean = newFontProject(value.width, value.height);
-    for (const char of FONT_CHARACTERS) {
+    const fontType = value.fontType === undefined ? 'buff' : value.fontType;
+    if (!['buff', 'bar', 'familiar'].includes(fontType))
+        throw new Error('Invalid font type.');
+    const clean = newFontProject(value.width, value.height, fontType);
+    for (const char of fontCharacters(clean)) {
         const glyph = (_a = value.glyphs) === null || _a === void 0 ? void 0 : _a[char];
         if (!glyph || !Array.isArray(glyph.samples) || glyph.samples.length > 100 || !Array.isArray(glyph.ignored) ||
             glyph.ignored.some((n) => !Number.isInteger(n) || n < 0 || n >= value.width * value.height))
@@ -25193,13 +25204,13 @@ function glyphReady(project, char) {
     return project.glyphs[char].samples.length >= 2 && compareGlyph(project, char).some((v, i) => i % 4 === 3 && v === 255);
 }
 function buildFontSheet(project) {
-    if ([...FONT_CHARACTERS].some(char => !glyphReady(project, char)))
+    if ([...fontCharacters(project)].some(char => !glyphReady(project, char)))
         throw new Error('Each character needs at least two samples and at least one retained pixel.');
-    const result = new Uint8ClampedArray(project.width * 12 * project.height * 4);
-    [...FONT_CHARACTERS].forEach((char, slot) => {
+    const result = new Uint8ClampedArray(project.width * fontCharacters(project).length * project.height * 4);
+    [...fontCharacters(project)].forEach((char, slot) => {
         const glyph = compareGlyph(project, char);
         for (let y = 0; y < project.height; y++) {
-            result.set(glyph.slice(y * project.width * 4, (y + 1) * project.width * 4), (y * project.width * 12 + slot * project.width) * 4);
+            result.set(glyph.slice(y * project.width * 4, (y + 1) * project.width * 4), (y * project.width * fontCharacters(project).length + slot * project.width) * 4);
         }
     });
     return result;
@@ -25251,7 +25262,7 @@ __webpack_require__.r(__webpack_exports__);
 function initFontBuilder() {
     const root = document.getElementById('font-content');
     root.innerHTML = `
-        <p>Build 0–9, m and h from aligned samples on different backgrounds. Changing/translucent pixels become transparent.</p>
+        <label>Font type <select id="font-type"><option value="buff">Buff</option><option value="bar">Bar</option><option value="familiar">Familiar</option></select></label><p>Build characters from aligned samples on different backgrounds. Changing/translucent pixels become transparent.</p>
         <div class="font-actions"><button id="font-save">Save project</button><label>Load project<input id="font-load" type="file" accept=".json" hidden></label><button id="font-clear">Clear</button></div>
         <p id="font-status" role="status"></p>
         <div class="font-actions"><label>Cell W <input id="font-width" type="number" min="1" max="32" value="6"></label><label>H <input id="font-height" type="number" min="1" max="32" value="9"></label><button id="font-size">Set size</button></div>
@@ -25273,11 +25284,23 @@ function initFontBuilder() {
         <p class="settings-help">Tests completed characters with the reader’s pixel tolerance. Multiple matches can reveal ambiguous templates.</p><div id="font-test-result"></div>`;
     const el = (id) => root.querySelector('#' + id);
     const status = (text) => { el('font-status').textContent = text; };
+    const storageKey = (type) => type === 'buff' ? 'buffFontBuilder' : type + 'FontBuilder';
+    const drafts = {};
+    function loadDraft(type) {
+        if (drafts[type])
+            return drafts[type];
+        const saved = localStorage.getItem(storageKey(type));
+        if (saved) {
+            const parsed = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.parseFontProject)(saved);
+            if (parsed.fontType !== type)
+                throw new Error('Saved draft has the wrong font type.');
+            return parsed;
+        }
+        return (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.newFontProject)(_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[type].width, _font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[type].height, type);
+    }
     let project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.newFontProject)();
     try {
-        const saved = localStorage.getItem('buffFontBuilder');
-        if (saved)
-            project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.parseFontProject)(saved);
+        project = loadDraft('buff');
     }
     catch (_a) {
         status('Saved draft could not be loaded. You can import a saved project.');
@@ -25298,8 +25321,8 @@ function initFontBuilder() {
         render();
         status(`${files.length} Alt1 captures added. Select a character and align samples before adding them.`);
     });
-    const save = () => { try {
-        localStorage.setItem('buffFontBuilder', JSON.stringify(project));
+    const save = () => { drafts[project.fontType] = project; try {
+        localStorage.setItem(storageKey(project.fontType), JSON.stringify(project));
     }
     catch (_a) {
         status('Draft could not be saved locally. Use Save project to keep your work.');
@@ -25336,11 +25359,13 @@ function initFontBuilder() {
         ctx.strokeRect(number('font-x') + .5, number('font-y') + .5, project.width - 1, project.height - 1);
     };
     const render = () => {
+        el('font-type').value = project.fontType;
+        el('font-export').textContent = 'Export ' + _font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[project.fontType].filename;
         el('font-width').value = String(project.width);
         el('font-height').value = String(project.height);
         const checklist = el('font-characters');
         checklist.textContent = '';
-        for (const char of _font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_CHARACTERS) {
+        for (const char of (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project)) {
             const button = document.createElement('button');
             button.textContent = char + ((0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.glyphReady)(project, char) ? ' ✓' : '');
             button.title = `${project.glyphs[char].samples.length} samples`;
@@ -25371,9 +25396,9 @@ function initFontBuilder() {
         const retained = compared.filter((v, i) => i % 4 === 3 && v === 255).length;
         el('font-preview-title').textContent = `${character} · ${project.glyphs[character].samples.length} samples · ${retained} pixels retained`;
         paint(el('font-preview'), compared, project.width, project.height, 12);
-        const ready = [..._font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_CHARACTERS].filter(char => (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.glyphReady)(project, char));
-        el('font-progress').textContent = `${ready.length}/12 ready. Each needs two or more samples and retained pixels.`;
-        el('font-export').disabled = ready.length !== 12;
+        const ready = [...(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project)].filter(char => (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.glyphReady)(project, char));
+        el('font-progress').textContent = `${ready.length}/${(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project).length} ready. Each needs two or more samples and retained pixels.`;
+        el('font-export').disabled = ready.length !== (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project).length;
         el('font-test-result').textContent = '';
         draw();
     };
@@ -25452,7 +25477,7 @@ function initFontBuilder() {
     };
     el('font-reset-mask').onclick = () => { project.glyphs[character].ignored = []; save(); render(); };
     el('font-size').onclick = () => {
-        if ([..._font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_CHARACTERS].some(char => project.glyphs[char].samples.length)) {
+        if ([...(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project)].some(char => project.glyphs[char].samples.length)) {
             status('Save your project, then Clear before changing cell dimensions.');
             render();
             return;
@@ -25462,17 +25487,17 @@ function initFontBuilder() {
             status('Cell dimensions must be whole numbers from 1 to 32.');
             return;
         }
-        project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.newFontProject)(width, height);
+        project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.newFontProject)(width, height, project.fontType);
         save();
         render();
     };
     el('font-clear').onclick = () => { if (window.confirm('Clear all font samples and masks? Save project first to keep a copy.')) {
-        project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.newFontProject)(project.width, project.height);
+        project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.newFontProject)(project.width, project.height, project.fontType);
         save();
         render();
         status('Draft cleared.');
     } };
-    el('font-save').onclick = () => download(new Blob([JSON.stringify(project)], { type: 'application/json' }), 'buff_font_project.json');
+    el('font-save').onclick = () => download(new Blob([JSON.stringify(project)], { type: 'application/json' }), project.fontType + '_font_project.json');
     el('font-load').addEventListener('change', async () => {
         var _a;
         const input = el('font-load'), file = (_a = input.files) === null || _a === void 0 ? void 0 : _a[0];
@@ -25482,9 +25507,12 @@ function initFontBuilder() {
             if (file.size > 8000000)
                 throw new Error('Project file is too large.');
             const loaded = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.parseFontProject)(await file.text());
-            if ([..._font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_CHARACTERS].some(char => project.glyphs[char].samples.length) && !window.confirm('Replace the current draft with this project?'))
+            const target = loaded.fontType === project.fontType ? project : loadDraft(loaded.fontType);
+            if ([...(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(target)].some(char => target.glyphs[char].samples.length) && !window.confirm('Replace the ' + _font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[loaded.fontType].label + ' draft with this project?'))
                 return;
+            save();
             project = loaded;
+            character = '0';
             save();
             render();
             status('Project loaded.');
@@ -25499,9 +25527,10 @@ function initFontBuilder() {
     el('font-export').onclick = () => {
         try {
             const data = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.buildFontSheet)(project), canvas = document.createElement('canvas');
-            paint(canvas, data, project.width * 12, project.height);
+            paint(canvas, data, project.width * (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project).length, project.height);
+            const filename = _font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[project.fontType].filename;
             canvas.toBlob(blob => { if (blob)
-                download(blob, 'buff_numbers.png');
+                download(blob, filename);
             else
                 status('Could not export PNG.'); }, 'image/png');
         }
@@ -25533,6 +25562,19 @@ function initFontBuilder() {
         finally {
             input.value = '';
         }
+    });
+    el('font-type').addEventListener('change', () => {
+        const type = el('font-type').value;
+        save();
+        try {
+            project = loadDraft(type);
+            character = '0';
+            status(_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[type].label + ' draft selected.');
+        }
+        catch (error) {
+            status(error.message);
+        }
+        render();
     });
     render();
 }
@@ -26195,10 +26237,14 @@ function checkBar(img, selectedBar, barStats) {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "buffFontData": () => (/* binding */ buffFontData)
+/* harmony export */   "barFontData": () => (/* binding */ barFontData),
+/* harmony export */   "buffFontData": () => (/* binding */ buffFontData),
+/* harmony export */   "familiarFontData": () => (/* binding */ familiarFontData)
 /* harmony export */ });
-// Generated from src/images/100%/buff_numbers.png
-const buffFontData = "iVBORw0KGgoAAAANSUhEUgAAAEgAAAAJCAMAAACmN5q8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACWUExURfv8/P///4uLi4yNjUtLS0ZGRtbW1svLy/r6+omJiQAAAL+/v3x8fPz8/Hh4eNPT05mZmSgoKPf39xQUFPn5+evr6wQEBLKysvT09O3t7aysrKenp7GxsZaWlvv7+5CQkIGBgfHx8QsLC46OjoyMjI+Pj21tbba2tvX19U1NTTs7O6ampiEhIe/v7wMDA+np6QEBAQAAAIC+kG8AAAAydFJOU/////////////////////////////////////////////////////////////////8ADVCY7wAAAAlwSFlzAAAOwgAADsIBFShKgAAAABl0RVh0U29mdHdhcmUAUGFpbnQuTkVUIDUuMS4xMYoIFs4AAAC4ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEQAAAFoAAABphwQAAQAAAGwAAAAAAAAA8nYBAOgDAADydgEA6AMAAFBhaW50Lk5FVCA1LjEuMTEAAAMAAJAHAAQAAAAwMjMwAaADAAEAAAABAAAABaAEAAEAAACWAAAAAAAAAAIAAQACAAQAAABSOTgAAgAHAAQAAAAwMTAwAAAAAFztYfoJ6Kq7AAAA2UlEQVQoU22SiXLCMAxEo+Ae0NIDaClHoTcQ6PH+/+cYyXKcNOxMZO9qtRPHKXAUadOAgIjUzNB2mF5qLcyttOdyo1JCCGdpIoRwfpG7ly5LX2sBA7hKuXXQtdaha/8hN7bcuvdOa32idhD3SXOejzQCxi6OtCETeOgG8ZinTJsKPMEsGRnGnj5zkIUsgUk3SPG8itra6ouR19y27RvIO8iHfKrpdJC+cH1H8sWm2QO27tKjlzYp+dbaQTuqqpK9kUP3QzlvBfENPy7mP2WQjBG/cflLPKIZdATzSWKsoRaEbwAAAABJRU5ErkJggg==";
+// Generated from src/images/100%/*_numbers.png
+const buffFontData = "iVBORw0KGgoAAAANSUhEUgAAAEgAAAAJCAYAAACR6WqOAAAAAXNSR0IArs4c6QAAAmlJREFUSEulVs3rMVEUPsOUfO5k7WNnyXYWFBaK/0C2SiL/hjQlWVlZsJeiFIXlbO2QpbJSRvJx3+783jtd153L730tZO6ce85znvOcc0hAfRBCSJIkiT7Dv9lz/ExsaHtiZ+WH3KHt6Fg8X/QdFhex/4T7Ex7W7wsmERnP5xPZbDYJB/D7/XA8Hk3ynE4nyufz0O/3gSEVk2fc4ZHNEh6JREyy9/s93G43M4Yk/bghGImtz+eD1WoFg8EAisUiiW/EpTHj+Ha7HT0eDyEeIUG8REajEcpmswawRqOB6vU6sATRlVVVFWq12ovysN9yuQztdvujIkUArd7RuDudDiqVSkYcWp3RaBTW67UZf7FYIEVRzGeR8rAvTLDBrKIosFwu3xKhSRARlEwmYTabvd13uVxI13UuQQQAT8G4IM1m0xIPPRVwHvf7Hcmy/KJuXdchlUrBdDp980NUhv1sNhsUCoUMMmjCxuMxymQyP60Qj8dB07R/IugvWEPe3yqBAFFVFVWr1bfKb7dbCIfDxjmdDDvD6Hin0wl5PB7AI4GcHw4HFAgEPuJilGTmYpzjr0QiAfP5/H8IeuPm2xlEX5xMJiidTkMul4PhcGji2e12KBgMvuBj5xPxc71ekcPh+EgKHVc45EWz4psWE6lG0zQUi8WMIlhtIF6LFQoF6PV63CR5G9VqGfxW0dyFhQ/pCvHY5G2xT8FZP7IsGyR1u13ABLBJ0fY8xdDx3G43Op/PZmu2Wi2oVCq/Us3XCrLo65eZQhMkUgN5R5LHfwUul4vlFmPt8RIis8yqUDy14Pnj9XqFpIsKKmqxPyL48wEBY7piAAAAAElFTkSuQmCC";
+const barFontData = "iVBORw0KGgoAAAANSUhEUgAAAE4AAAAJCAYAAACc9xrJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsEAAA7BAbiRa+0AAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAA2XYBAOgDAADZdgEA6AMAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAAACMojeFEB6NgAAAhtJREFUSEutls1u4jAQxwcSwXJrOXLiaXgdTkgI8QCII9L2tn0HLtuHQNxbHoCINGlK7JjECcweGkfGHylh+5OQ8Mx4ZP89nhigJMs4iv8qCTtZfU1JKK1yxXFcm5eeUquf8xSLorD6byEMP76dL6+3MYQQdFxXSzCdTjUbAMB8PsfNZmP0EULQabdlH7puxxgLAND51at8vV4XxW88HuN6vbbOk3l+/mONcxzH6oM64Ti3V5qAEIIAYIw7+L7R7vsHoz2OY1W4/6Iocnx8fNDy5fn1vrbbrRYDANDp2A8NACAM3nE2m+kxiIjfTeY8swrXFEoJtkvhPM/TcuZ5rtnuIU0ZjkajKtdH9Fmb93K5XPlFQZ3PZ/M8zjm2Wq3KSWmiBXKeYbdbL64AEWvjKKVaxb28/K3GiIiTyQQBAJ6eftfmEkSRuVftdrvKHirC+cpNUdctxqq94taKu1U4AIDVamWNpZSi4+hX1fP2COUVc6V+GgR6K/g8Es3WlNfXN5T7W5JcFwy19DbGyjjGTjgcDo1BgqbCAQAcDl89rigKDIJ3DMMAoTwo9bRlOM+w3+9b/QLxsSqK+6+2XDCqUOrYyHK5rA26RziZwWBQzSWEoDw2sVgsrH616afpzzyVVKHUsRXGmDVQFi7PcySEYBRFeFTeYYTUv8tA+ThUZW/geLQ3c/kqCxjTN5qm5j3t919tQUYVSh0LxJr/AQZqoeJu30h7AAAAAElFTkSuQmCC";
+const familiarFontData = "iVBORw0KGgoAAAANSUhEUgAAAE0AAAAKCAYAAADxVNNkAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAAYAAAAAEAAABgAAAAAQAAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAABMz8BIJY/XoAAAAs9JREFUSEudlk9L41AUxa9VItSVCCOFcVHUhUxBUNx1q9ClOxdddSfi1/ATiOtxnZ2rcRxBEOpGEMEuKhQabdqmaWhNazVT5cwmL7x/iY4/CDTv3PuanLx73yMKeX5+Rsd1we5lAGi1Xr+PXr+v1TzPw3A41Go88tyQ4DVGx3XxdzwGaeIZco7v+/A8TxmnUGu321otka2trdhJAWBmZkarrays4M/5OX6fnSn68vIyTNNE9f5e0RgAMD09Lehzc3Ngl2EYkdbr9aLf3xcWkE6nIcfv7e2hXC5HcU9PT9HvXC6Hk5MTXF9fK8+zubmJVquljCv0uQkZv05PhbF8Po8k0xgvLy+xehAEsZrOtCQmJyc/HUvh/N/m54Wc19dXMI0fJyLiDWdxAgCwuLQkCI1GQwn8jGmWZSXqPA3bjmJ504bDIR4eHtDpdJS5+Bd4fHxUdMZgMFC0w8NDZYzC/56PMZSIyHEcTExMiLkAMDs7KwzqVsVnTJMZDAZ4f3+PzZmamgJpVtr6+jp+5HIolUrocu0CAC4vL6P7+4SST6VSglatVtF2HMiGdj0PBwcHwpi8+thzRuhMG4cNlucrphERFQoF3N3dJebJpsmwPgYAa2trQpzcg+I2pa7nYXd3F6ZpKqvYtm0EQRD1c9lYBQDIZrNCkKMpja+axmC7KBKQcxjsI0JTSroPnJJ6His3vhfe3t4KMZlMBoZhYH9/Hzc3N6CYiiMKjwU7OzuCWL66UoLxgWn8DqeD33BWV1fBrmKxCADY2NhIzKfQ+O3tbSGuXq9/mKcze5SwaTGarabazxiVSiUS4pamzrSu19XG/i9IKE/5CFSr1bRxlLB7u66Lo6MjrSZjcxsU6foZ4+fxMXzfj5qu3ERJYxpXVQJMtywLQRBAfggdkEzzfR+j0Si6l48YdrMJx3G088atjIuLC+Eded7e3tDiDraxRoX8Aw8qsdlrES+nAAAAAElFTkSuQmCC";
 
 
 /***/ }),
@@ -26320,8 +26366,8 @@ __webpack_require__.r(__webpack_exports__);
 let numberImages = {
     100: [
         { id: 1, name: "buffNumbers", imgData: _buff_font_data_js__WEBPACK_IMPORTED_MODULE_0__.buffFontData },
-        { id: 2, name: "barNumbers", imgData: "iVBORw0KGgoAAAANSUhEUgAAAE4AAAAJCAYAAACc9xrJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsEAAA7BAbiRa+0AAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAA2XYBAOgDAADZdgEA6AMAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAAACMojeFEB6NgAAAhtJREFUSEutls1u4jAQxwcSwXJrOXLiaXgdTkgI8QCII9L2tn0HLtuHQNxbHoCINGlK7JjECcweGkfGHylh+5OQ8Mx4ZP89nhigJMs4iv8qCTtZfU1JKK1yxXFcm5eeUquf8xSLorD6byEMP76dL6+3MYQQdFxXSzCdTjUbAMB8PsfNZmP0EULQabdlH7puxxgLAND51at8vV4XxW88HuN6vbbOk3l+/mONcxzH6oM64Ti3V5qAEIIAYIw7+L7R7vsHoz2OY1W4/6Iocnx8fNDy5fn1vrbbrRYDANDp2A8NACAM3nE2m+kxiIjfTeY8swrXFEoJtkvhPM/TcuZ5rtnuIU0ZjkajKtdH9Fmb93K5XPlFQZ3PZ/M8zjm2Wq3KSWmiBXKeYbdbL64AEWvjKKVaxb28/K3GiIiTyQQBAJ6eftfmEkSRuVftdrvKHirC+cpNUdctxqq94taKu1U4AIDVamWNpZSi4+hX1fP2COUVc6V+GgR6K/g8Es3WlNfXN5T7W5JcFwy19DbGyjjGTjgcDo1BgqbCAQAcDl89rigKDIJ3DMMAoTwo9bRlOM+w3+9b/QLxsSqK+6+2XDCqUOrYyHK5rA26RziZwWBQzSWEoDw2sVgsrH616afpzzyVVKHUsRXGmDVQFi7PcySEYBRFeFTeYYTUv8tA+ThUZW/geLQ3c/kqCxjTN5qm5j3t919tQUYVSh0LxJr/AQZqoeJu30h7AAAAAElFTkSuQmCC" },
-        { id: 3, name: "familiarNumbers", imgData: "iVBORw0KGgoAAAANSUhEUgAAAE0AAAAKCAYAAADxVNNkAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAAYAAAAAEAAABgAAAAAQAAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAABMz8BIJY/XoAAAAs9JREFUSEudlk9L41AUxa9VItSVCCOFcVHUhUxBUNx1q9ClOxdddSfi1/ATiOtxnZ2rcRxBEOpGEMEuKhQabdqmaWhNazVT5cwmL7x/iY4/CDTv3PuanLx73yMKeX5+Rsd1we5lAGi1Xr+PXr+v1TzPw3A41Go88tyQ4DVGx3XxdzwGaeIZco7v+/A8TxmnUGu321otka2trdhJAWBmZkarrays4M/5OX6fnSn68vIyTNNE9f5e0RgAMD09Lehzc3Ngl2EYkdbr9aLf3xcWkE6nIcfv7e2hXC5HcU9PT9HvXC6Hk5MTXF9fK8+zubmJVquljCv0uQkZv05PhbF8Po8k0xgvLy+xehAEsZrOtCQmJyc/HUvh/N/m54Wc19dXMI0fJyLiDWdxAgCwuLQkCI1GQwn8jGmWZSXqPA3bjmJ504bDIR4eHtDpdJS5+Bd4fHxUdMZgMFC0w8NDZYzC/56PMZSIyHEcTExMiLkAMDs7KwzqVsVnTJMZDAZ4f3+PzZmamgJpVtr6+jp+5HIolUrocu0CAC4vL6P7+4SST6VSglatVtF2HMiGdj0PBwcHwpi8+thzRuhMG4cNlucrphERFQoF3N3dJebJpsmwPgYAa2trQpzcg+I2pa7nYXd3F6ZpKqvYtm0EQRD1c9lYBQDIZrNCkKMpja+axmC7KBKQcxjsI0JTSroPnJJ6His3vhfe3t4KMZlMBoZhYH9/Hzc3N6CYiiMKjwU7OzuCWL66UoLxgWn8DqeD33BWV1fBrmKxCADY2NhIzKfQ+O3tbSGuXq9/mKcze5SwaTGarabazxiVSiUS4pamzrSu19XG/i9IKE/5CFSr1bRxlLB7u66Lo6MjrSZjcxsU6foZ4+fxMXzfj5qu3ERJYxpXVQJMtywLQRBAfggdkEzzfR+j0Si6l48YdrMJx3G088atjIuLC+Eded7e3tDiDraxRoX8Aw8qsdlrES+nAAAAAElFTkSuQmCC" },
+        { id: 2, name: "barNumbers", imgData: _buff_font_data_js__WEBPACK_IMPORTED_MODULE_0__.barFontData },
+        { id: 3, name: "familiarNumbers", imgData: _buff_font_data_js__WEBPACK_IMPORTED_MODULE_0__.familiarFontData },
         { id: 4, name: "whiteNexusNumbers", imgData: "iVBORw0KGgoAAAANSUhEUgAAAEIAAAAICAMAAAB6SdnQAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAGUExURf///wAAAFXC034AAAACdFJOU/8A5bcwSgAAAAlwSFlzAAAOwwAADsMBx2+oZAAAABh0RVh0U29mdHdhcmUAUGFpbnQuTkVUIDUuMS45bG7aPgAAALZlWElmSUkqAAgAAAAFABoBBQABAAAASgAAABsBBQABAAAAUgAAACgBAwABAAAAAgAAADEBAgAQAAAAWgAAAGmHBAABAAAAagAAAAAAAABgAAAAAQAAAGAAAAABAAAAUGFpbnQuTkVUIDUuMS45AAMAAJAHAAQAAAAwMjMwAaADAAEAAAABAAAABaAEAAEAAACUAAAAAAAAAAIAAQACAAQAAABSOTgAAgAHAAQAAAAwMTAwAAAAAEzPwEglj9egAAAAc0lEQVQoU22RAQ7AMAgC9f+fXiogtFmWqEU826y6q5uhq05GkIB2bR2RnvkwNRKObivJsB47uZHe2/qAOJiIyQ8iNJSsRbZk9UY4AcE63kb/kP4QnMIYDGq+CCzBSTlal3kR3mJEGvSn5s42713jrWzv7g+DTwFyFUdIwAAAAABJRU5ErkJggg==" },
         { id: 5, name: "yellowNexusNumbers", imgData: "iVBORw0KGgoAAAANSUhEUgAAAEIAAAAICAMAAAB6SdnQAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAGUExURf//AAAAAIvH1Y8AAAACdFJOU/8A5bcwSgAAAAlwSFlzAAAOwwAADsMBx2+oZAAAABh0RVh0U29mdHdhcmUAUGFpbnQuTkVUIDUuMS45bG7aPgAAALZlWElmSUkqAAgAAAAFABoBBQABAAAASgAAABsBBQABAAAAUgAAACgBAwABAAAAAgAAADEBAgAQAAAAWgAAAGmHBAABAAAAagAAAAAAAABgAAAAAQAAAGAAAAABAAAAUGFpbnQuTkVUIDUuMS45AAMAAJAHAAQAAAAwMjMwAaADAAEAAAABAAAABaAEAAEAAACUAAAAAAAAAAIAAQACAAQAAABSOTgAAgAHAAQAAAAwMTAwAAAAAEzPwEglj9egAAAAc0lEQVQoU22RAQ7AMAgC9f+fXiogtFmWqEU826y6q5uhq05GkIB2bR2RnvkwNRKObivJsB47uZHe2/qAOJiIyQ8iNJSsRbZk9UY4AcE63kb/kP4QnMIYDGq+CCzBSTlal3kR3mJEGvSn5s42713jrWzv7g+DTwFyFUdIwAAAAABJRU5ErkJggg==" },
     ]
@@ -26425,13 +26471,13 @@ async function loadImages() {
     imgBarNumbers = await _alt1_base__WEBPACK_IMPORTED_MODULE_0__.ImageDetect.imageDataFromBase64(numberImages.find(i => i.name == "barNumbers").imgData);
     
     // Split the numbers into a dataset with each individual number
-    barNumbers = _alt1_base_dist_imagedetect__WEBPACK_IMPORTED_MODULE_1__.ImageDataSet.fromFilmStrip(imgBarNumbers, 6);
+    barNumbers = _alt1_base_dist_imagedetect__WEBPACK_IMPORTED_MODULE_1__.ImageDataSet.fromFilmStrip(imgBarNumbers, imgBarNumbers.width / barValues.length);
 
     // The numbers used for familiars
     imgFamiliarNumbers = await _alt1_base__WEBPACK_IMPORTED_MODULE_0__.ImageDetect.imageDataFromBase64(numberImages.find(i => i.name == "familiarNumbers").imgData);
     
     // Split the numbers into a dataset with each individual number
-    familiarNumbers = _alt1_base_dist_imagedetect__WEBPACK_IMPORTED_MODULE_1__.ImageDataSet.fromFilmStrip(imgFamiliarNumbers, 7);
+    familiarNumbers = _alt1_base_dist_imagedetect__WEBPACK_IMPORTED_MODULE_1__.ImageDataSet.fromFilmStrip(imgFamiliarNumbers, imgFamiliarNumbers.width / familiarValues.length);
 
     // The numbers used for Nexus
     imgWhiteNexusNumbers = await _alt1_base__WEBPACK_IMPORTED_MODULE_0__.ImageDetect.imageDataFromBase64(numberImages.find(i => i.name == "whiteNexusNumbers").imgData);
@@ -26623,9 +26669,8 @@ function readNumbers(buffer, type = "") {
             } else {
                 // if (foundWarning.timeBuffer) return Number(localStorage.timeBufferSlider) + 5
                 // return 5;
-                // if (str <= Number(localStorage.timeBufferSlider) + 5) return str;
-                // else 
-                if (foundWarning.timeBuffer) return Number(localStorage.timeBufferSlider) + 5
+                if (str <= Number(localStorage.timeBufferSlider) + 5) return str;
+                else if (foundWarning.timeBuffer) return Number(localStorage.timeBufferSlider) + 5
                 else return 5;
             }
         }
