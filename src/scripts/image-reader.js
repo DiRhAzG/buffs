@@ -31,7 +31,7 @@ export async function loadImages() {
     imgBuffNumbers = await ImageDetect.imageDataFromBase64(numberImages.find(i => i.name == "buffNumbers").imgData);
     
     // Split the numbers into a dataset with each individual number
-    buffNumbers = ImageDataSet.fromFilmStrip(imgBuffNumbers, 6);
+    buffNumbers = ImageDataSet.fromFilmStrip(imgBuffNumbers, imgBuffNumbers.width / buffValues.length);
 
     // The numbers used for action bar
     imgBarNumbers = await ImageDetect.imageDataFromBase64(numberImages.find(i => i.name == "barNumbers").imgData);

@@ -1,0 +1,52 @@
+import { FONT_CHARACTERS, newFontProject, parseFontProject, compareGlyph, glyphReady, buildFontSheet, findFontMatches } from '../font-builder-model';
+
+it('removes changed and translucent pixels while keeping exact opaque matches', () => {
+    const p = newFontProject(3, 1);
+    p.glyphs['0'].samples = [
+        { name: 'first', pixels: [255,255,255,255, 100,100,100,255, 200,200,200,128] },
+        { name: 'second', pixels: [255,255,255,255, 101,100,100,255, 200,200,200,128] },
+    ];
+    expect(Array.from(compareGlyph(p, '0'))).toEqual([255,255,255,255, 0,0,0,0, 0,0,0,0]);
+    expect(p.glyphs['0'].samples[0].pixels[4]).toBe(100);
+    p.glyphs['0'].ignored = [0];
+    expect(compareGlyph(p, '0').every(v => v === 0)).toBe(true);
+    expect(glyphReady(p, '0')).toBe(false);
+});
+
+it('requires multiple samples and rejects empty templates for export', () => {
+    const p = newFontProject(1, 1);
+    expect(() => buildFontSheet(p)).toThrow('two');
+    p.glyphs['0'].samples.push({ name: 'one', pixels: [255,255,255,255] });
+    expect(glyphReady(p, '0')).toBe(false);
+});
+
+it('assembles all characters in row-major filmstrip order with their original pixels', () => {
+    const p = newFontProject(2, 2);
+    [...FONT_CHARACTERS].forEach((char, i) => {
+        const pixels = [i,1,2,255, i,3,4,255, i,5,6,255, i,7,8,255];
+        p.glyphs[char].samples = [{name:'a',pixels}, {name:'b',pixels:[...pixels]}];
+    });
+    const sheet = buildFontSheet(p);
+    expect(sheet.length).toBe(24 * 2 * 4);
+    [...FONT_CHARACTERS].forEach((char, i) => {
+        expect(Array.from(sheet.slice(i*8, i*8+8))).toEqual(p.glyphs[char].samples[0].pixels.slice(0,8));
+        expect(Array.from(sheet.slice(96+i*8, 96+i*8+8))).toEqual(p.glyphs[char].samples[0].pixels.slice(8));
+    });
+});
+
+it('round-trips projects and rejects malformed dimensions, pixel data, and masks', () => {
+    const p = newFontProject();
+    p.glyphs['h'].samples = [{ name:'test', pixels:new Array(216).fill(255) }]; p.glyphs['h'].ignored=[1];
+    expect(parseFontProject(JSON.stringify(p))).toEqual(p);
+    expect(() => parseFontProject(JSON.stringify({...p,width:0}))).toThrow();
+    p.glyphs['h'].samples[0].pixels[0] = 999;
+    expect(() => parseFontProject(JSON.stringify(p))).toThrow();
+    expect(() => parseFontProject('{}')).toThrow();
+});
+
+it('tests recognition using opaque template pixels and reader tolerance without row wrap', () => {
+    const p = newFontProject(2,1);
+    p.glyphs['5'].samples = [{name:'a',pixels:[255,255,255,255,0,0,0,0]}, {name:'b',pixels:[255,255,255,255,0,0,0,0]}];
+    const image = {width:3,height:1,data:new Uint8ClampedArray([0,0,0,255,245,245,245,255,255,255,255,255])};
+    expect(findFontMatches(p,image)).toEqual([{char:'5',x:1,y:0}]);
+});

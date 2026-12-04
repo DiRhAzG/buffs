@@ -2,6 +2,7 @@
 // src/scripts/buff-images-data.js so the registry can import them without
 // any webpack loader configuration.
 const fs = require('fs');
+require('./generate-font-images.js');
 const path = require('path');
 
 const imgDir = path.join(__dirname, 'src/images/buffs');

@@ -1,3 +1,5 @@
+import { initCapturePanel } from './alt1-capture';
+import { addBuffNaming } from './buff-image-naming';
 export interface BuffBox { x: number; y: number; size: number; color: string; }
 
 export function selectBuffCrops<T>(sources: T[][], selections: number[]): T[] {
@@ -98,6 +100,17 @@ export function initBuffExtractor(): void {
     const urlButton = document.getElementById('extractUrlButton') as HTMLButtonElement;
     let urls: string[] = [];
     let busy = false;
+    let captureActive = false;
+    let capturedFiles: File[] = [];
+    const captureHost = document.createElement('div');
+    document.getElementById('extract-content')!.insertBefore(captureHost, input.parentElement === document.getElementById('extract-content') ? input : results);
+    initCapturePanel(captureHost, async files => {
+        capturedFiles = [...capturedFiles, ...files].slice(-30);
+        await processImages(capturedFiles.map(file => ({name: file.name, file})));
+    }, () => !busy, active => {
+        captureActive = active;
+        input.disabled = urlButton.disabled = urlInput.disabled = active || busy;
+    });
     async function processImages(files: { name: string; file?: File; url?: string }[]) {
         if (busy) return;
         if (!files.length) return;
@@ -165,6 +178,7 @@ export function initBuffExtractor(): void {
                     const pick = document.createElement('label'); pick.className = 'extract-choice';
                     pick.appendChild(choice); pick.appendChild(preview);
                     row.appendChild(pick); row.appendChild(link); section.appendChild(row); count++;
+                    addBuffNaming(row, link, link.download);
                     fileCrops.push(cropPixels);
                 }
             } catch (error) {
@@ -196,6 +210,7 @@ export function initBuffExtractor(): void {
                 const preview = document.createElement('img'); preview.src = url; preview.alt = 'Pixels shared by all extracted icons'; preview.width = canvas.width; preview.height = canvas.height;
                 const link = document.createElement('a'); link.href = url; link.download = filename; link.textContent = `Download comparison · ${canvas.width} × ${canvas.height}`;
                 row.appendChild(preview); row.appendChild(link); section.appendChild(row);
+                addBuffNaming(row, link, filename);
                 const note = document.createElement('p');
                 note.textContent = `Compared ${crops.length} icons. Keeps the top 40% inside the border; differences and the lower interior are transparent.`;
                 if (!matching.some((value, index) => index % 4 === 3 && value > 0)) note.textContent += ' No visible pixels match across all icons.';
@@ -211,7 +226,7 @@ export function initBuffExtractor(): void {
             const manual = document.createElement('section'); manual.hidden = true;
             controls.appendChild(help); controls.appendChild(button); results.appendChild(controls); results.appendChild(manual);
             button.addEventListener('click', async () => {
-                if (busy) return;
+                if (busy || captureActive) return;
                 busy = true; button.disabled = input.disabled = urlButton.disabled = urlInput.disabled = true;
                 const choices = Array.from(results.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
                 choices.forEach(choice => choice.disabled = true);
@@ -223,7 +238,9 @@ export function initBuffExtractor(): void {
                     choices.forEach(choice => choice.disabled = false);
                 }
             });
-            results.onchange = () => { manual.hidden = true; };
+            results.onchange = event => {
+                if ((event.target as HTMLInputElement).type === 'radio') manual.hidden = true;
+            };
         }
         for (let groupIndex = 0; groupIndex < groups.length; groupIndex++) {
             const section = document.createElement('section'); results.appendChild(section);
@@ -234,9 +251,11 @@ export function initBuffExtractor(): void {
         input.disabled = urlButton.disabled = urlInput.disabled = false; input.value = '';
     }
     input.addEventListener('change', () => {
+        capturedFiles = [];
         void processImages(Array.from(input.files || []).map(file => ({ name: file.name, file })));
     });
     urlButton.addEventListener('click', () => {
+        capturedFiles = [];
         const links = urlInput.value.split(/\s+/).filter(Boolean);
         if (!links.length) { status.textContent = 'Paste an Imgur image link first.'; return; }
         void processImages(links.map(url => {

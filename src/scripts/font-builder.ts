@@ -1,0 +1,163 @@
+import { FONT_CHARACTERS, FontProject, newFontProject, parseFontProject, compareGlyph, glyphReady, buildFontSheet, findFontMatches } from './font-builder-model';
+import { initCapturePanel } from './alt1-capture';
+
+export function initFontBuilder(): void {
+    const root = document.getElementById('font-content')!;
+    root.innerHTML = `
+        <p>Build 0–9, m and h from aligned samples on different backgrounds. Changing/translucent pixels become transparent.</p>
+        <div class="font-actions"><button id="font-save">Save project</button><label>Load project<input id="font-load" type="file" accept=".json" hidden></label><button id="font-clear">Clear</button></div>
+        <p id="font-status" role="status"></p>
+        <div class="font-actions"><label>Cell W <input id="font-width" type="number" min="1" max="32" value="6"></label><label>H <input id="font-height" type="number" min="1" max="32" value="9"></label><button id="font-size">Set size</button></div>
+        <div id="font-characters" aria-label="Character checklist"></div>
+        <label class="font-upload">Add screenshots <input id="font-files" type="file" accept="image/png" multiple></label>
+        <select id="font-source" aria-label="Source screenshot"></select>
+        <div class="font-actions"><label>Zoom <select id="font-zoom"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label><label>X <input id="font-x" type="number" min="0" value="0"></label><label>Y <input id="font-y" type="number" min="0" value="0"></label></div>
+        <p class="settings-help">Click the top-left of a character cell. Use X/Y to adjust by one pixel. Keep the same baseline and padding in every sample.</p>
+        <div class="font-source-scroll"><div class="font-image-grid"><canvas id="font-canvas" aria-label="Screenshot crop selector"></canvas></div></div>
+        <button id="font-add">Add sample for 0</button>
+        <div id="font-samples"></div>
+        <h3 id="font-preview-title">0 · compared pixels</h3>
+        <canvas id="font-preview" aria-label="Click a pixel to ignore or restore it"></canvas>
+        <p class="settings-help">Click preview pixels to ignore/restore them. Use different backgrounds: identical background pixels also match.</p>
+        <button id="font-reset-mask">Reset ignored pixels</button>
+        <p id="font-progress"></p><button id="font-export">Export buff_numbers.png</button>
+        <p class="settings-help">Save the PNG in src/images/100%/ and rebuild. Cell size is inferred automatically. Save a project to keep your samples for later edits.</p>
+        <h3>Test recognition</h3><label>New screenshot <input id="font-test" type="file" accept="image/png"></label>
+        <p class="settings-help">Tests completed characters with the reader’s pixel tolerance. Multiple matches can reveal ambiguous templates.</p><div id="font-test-result"></div>`;
+    const el = <T extends HTMLElement>(id: string) => root.querySelector<T>('#' + id)!;
+    const status = (text: string) => { el('font-status').textContent = text; };
+    let project = newFontProject();
+    try { const saved = localStorage.getItem('buffFontBuilder'); if (saved) project = parseFontProject(saved); } catch { status('Saved draft could not be loaded. You can import a saved project.'); }
+    let character = '0';
+    const sources: { name: string; canvas: HTMLCanvasElement }[] = [];
+    const captureHost = document.createElement('div');
+    el('font-source').before(captureHost);
+    initCapturePanel(captureHost, async files => {
+        for (const file of files) {
+            const canvas = await loadImage(file);
+            sources.push({name:file.name,canvas});
+            const option = document.createElement('option'); option.value = String(sources.length-1); option.textContent=file.name;
+            el('font-source').appendChild(option);
+        }
+        render();
+        status(`${files.length} Alt1 captures added. Select a character and align samples before adding them.`);
+    });
+    const save = () => { try { localStorage.setItem('buffFontBuilder', JSON.stringify(project)); } catch { status('Draft could not be saved locally. Use Save project to keep your work.'); } };
+    const paint = (canvas: HTMLCanvasElement, data: Uint8ClampedArray, width: number, height: number, scale = 1) => {
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d')!; const pixels = ctx.createImageData(width, height); pixels.data.set(data); ctx.putImageData(pixels, 0, 0);
+        canvas.style.width = width * scale + 'px'; canvas.style.height = height * scale + 'px';
+    };
+    const number = (id: string) => Number(el<HTMLInputElement>(id).value);
+    const source = () => sources[number('font-source')];
+    const draw = () => {
+        const current = source(); const canvas = el<HTMLCanvasElement>('font-canvas');
+        if (!current) { canvas.width = canvas.height = 0; return; }
+        const zoom = number('font-zoom'); canvas.width = current.canvas.width; canvas.height = current.canvas.height;
+        canvas.style.width = canvas.width * zoom + 'px'; canvas.style.height = canvas.height * zoom + 'px';
+        canvas.parentElement!.style.setProperty('--font-zoom', zoom + 'px');
+        const ctx = canvas.getContext('2d')!; ctx.drawImage(current.canvas, 0, 0);
+        ctx.strokeStyle = '#ffdc72'; ctx.lineWidth = 1;
+        ctx.strokeRect(number('font-x') + .5, number('font-y') + .5, project.width - 1, project.height - 1);
+    };
+    const render = () => {
+        el<HTMLInputElement>('font-width').value = String(project.width); el<HTMLInputElement>('font-height').value = String(project.height);
+        const checklist = el('font-characters'); checklist.textContent = '';
+        for (const char of FONT_CHARACTERS) {
+            const button = document.createElement('button'); button.textContent = char + (glyphReady(project, char) ? ' ✓' : '');
+            button.title = `${project.glyphs[char].samples.length} samples`; button.setAttribute('aria-pressed', String(char === character));
+            button.onclick = () => { character = char; render(); }; checklist.appendChild(button);
+        }
+        el('font-add').textContent = 'Add sample for ' + character;
+        el<HTMLButtonElement>('font-add').disabled = !source();
+        const samples = el('font-samples'); samples.textContent = '';
+        project.glyphs[character].samples.forEach((sample, index) => {
+            const row = document.createElement('div'); row.className = 'font-sample'; const canvas = document.createElement('canvas');
+            paint(canvas, new Uint8ClampedArray(sample.pixels), project.width, project.height, 3);
+            const label = document.createElement('span'); label.textContent = sample.name;
+            const remove = document.createElement('button'); remove.textContent = 'Remove'; remove.onclick = () => { project.glyphs[character].samples.splice(index, 1); save(); render(); };
+            row.appendChild(canvas); row.appendChild(label); row.appendChild(remove); samples.appendChild(row);
+        });
+        const compared = compareGlyph(project, character); const retained = compared.filter((v, i) => i % 4 === 3 && v === 255).length;
+        el('font-preview-title').textContent = `${character} · ${project.glyphs[character].samples.length} samples · ${retained} pixels retained`;
+        paint(el<HTMLCanvasElement>('font-preview'), compared, project.width, project.height, 12);
+        const ready = [...FONT_CHARACTERS].filter(char => glyphReady(project, char));
+        el('font-progress').textContent = `${ready.length}/12 ready. Each needs two or more samples and retained pixels.`;
+        el<HTMLButtonElement>('font-export').disabled = ready.length !== 12;
+        el('font-test-result').textContent = ''; draw();
+    };
+    async function loadImage(file: File): Promise<HTMLCanvasElement> {
+        const url = URL.createObjectURL(file);
+        try {
+            const image = await new Promise<HTMLImageElement>((resolve, reject) => {
+                const img = new Image(); img.onload = () => resolve(img); img.onerror = () => reject(new Error('Could not read image.')); img.src = url;
+            });
+            if (image.width * image.height > 2000000) throw new Error('Crop the screenshot to the buff area first (maximum 2 million pixels).');
+            const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height; canvas.getContext('2d')!.drawImage(image, 0, 0); return canvas;
+        } finally { URL.revokeObjectURL(url); }
+    }
+    const download = (blob: Blob, name: string) => { const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+    el('font-files').addEventListener('change', async () => {
+        const input = el<HTMLInputElement>('font-files');
+        for (const file of Array.from(input.files || [])) {
+            try { const canvas = await loadImage(file); sources.push({ name: file.name, canvas }); const option = document.createElement('option'); option.value = String(sources.length - 1); option.textContent = file.name; el('font-source').appendChild(option); }
+            catch (error) { status((error as Error).message); }
+        }
+        input.value = ''; render();
+    });
+    ['font-source', 'font-zoom', 'font-x', 'font-y'].forEach(id => el(id).addEventListener('change', () => { draw(); el<HTMLButtonElement>('font-add').disabled = !source(); }));
+    el('font-canvas').addEventListener('click', event => {
+        const canvas = el<HTMLCanvasElement>('font-canvas'), rect = canvas.getBoundingClientRect(), zoom = number('font-zoom');
+        el<HTMLInputElement>('font-x').value = String(Math.floor((event.clientX - rect.left) * canvas.width / rect.width));
+        el<HTMLInputElement>('font-y').value = String(Math.floor((event.clientY - rect.top) * canvas.height / rect.height)); draw();
+    });
+    el('font-add').onclick = () => {
+        const current = source(), x = number('font-x'), y = number('font-y');
+        if (!current || !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x + project.width > current.canvas.width || y + project.height > current.canvas.height) { status('Position the entire cell inside the screenshot.'); return; }
+        if (project.glyphs[character].samples.length >= 100) { status('Maximum 100 samples per character.'); return; }
+        const pixels = Array.from(current.canvas.getContext('2d')!.getImageData(x, y, project.width, project.height).data);
+        project.glyphs[character].samples.push({ name: `${current.name} (${x}, ${y})`, pixels }); status('Sample added. Select another screenshot or position for the next sample.'); save(); render();
+    };
+    el('font-preview').onclick = event => {
+        const canvas = el<HTMLCanvasElement>('font-preview'), rect = canvas.getBoundingClientRect();
+        const x = Math.floor((event.clientX - rect.left) * project.width / rect.width), y = Math.floor((event.clientY - rect.top) * project.height / rect.height);
+        if (x < 0 || y < 0 || x >= project.width || y >= project.height) return;
+        const index = y * project.width + x, ignored = project.glyphs[character].ignored;
+        project.glyphs[character].ignored = ignored.includes(index) ? ignored.filter(n => n !== index) : [...ignored, index]; save(); render();
+    };
+    el('font-reset-mask').onclick = () => { project.glyphs[character].ignored = []; save(); render(); };
+    el('font-size').onclick = () => {
+        if ([...FONT_CHARACTERS].some(char => project.glyphs[char].samples.length)) { status('Save your project, then Clear before changing cell dimensions.'); render(); return; }
+        const width = number('font-width'), height = number('font-height');
+        if (![width, height].every(n => Number.isInteger(n) && n >= 1 && n <= 32)) { status('Cell dimensions must be whole numbers from 1 to 32.'); return; }
+        project = newFontProject(width, height); save(); render();
+    };
+    el('font-clear').onclick = () => { if (window.confirm('Clear all font samples and masks? Save project first to keep a copy.')) { project = newFontProject(project.width, project.height); save(); render(); status('Draft cleared.'); } };
+    el('font-save').onclick = () => download(new Blob([JSON.stringify(project)], { type: 'application/json' }), 'buff_font_project.json');
+    el('font-load').addEventListener('change', async () => {
+        const input = el<HTMLInputElement>('font-load'), file = input.files?.[0]; if (!file) return;
+        try {
+            if (file.size > 8000000) throw new Error('Project file is too large.');
+            const loaded = parseFontProject(await file.text());
+            if ([...FONT_CHARACTERS].some(char => project.glyphs[char].samples.length) && !window.confirm('Replace the current draft with this project?')) return;
+            project = loaded; save(); render(); status('Project loaded.');
+        } catch (error) { status((error as Error).message); } finally { input.value = ''; }
+    });
+    el('font-export').onclick = () => {
+        try { const data = buildFontSheet(project), canvas = document.createElement('canvas'); paint(canvas, data, project.width * 12, project.height);
+            canvas.toBlob(blob => { if (blob) download(blob, 'buff_numbers.png'); else status('Could not export PNG.'); }, 'image/png');
+        } catch (error) { status((error as Error).message); }
+    };
+    el('font-test').addEventListener('change', async () => {
+        const input = el<HTMLInputElement>('font-test'), file = input.files?.[0]; if (!file) return;
+        try {
+            const canvas = await loadImage(file);
+            if (canvas.width * canvas.height > 100000) throw new Error('Use a cropped timer screenshot under 100,000 pixels for testing.');
+            const matches = findFontMatches(project, canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height));
+            const output = el('font-test-result'); output.textContent = matches.length ? matches.map(m => `${m.char} at (${m.x}, ${m.y})`).join('; ') : 'No matches. Add more samples, check alignment, or remove background pixels.';
+            if (matches.length === 500) output.appendChild(document.createTextNode(' Result limit reached; templates may be too sparse.'));
+            canvas.style.width = canvas.width * 4 + 'px'; canvas.style.imageRendering = 'pixelated'; output.appendChild(canvas);
+        } catch (error) { status((error as Error).message); } finally { input.value = ''; }
+    });
+    render();
+}
