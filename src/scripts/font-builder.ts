@@ -13,7 +13,7 @@ export function initFontBuilder(): void {
         <p id="font-status" role="status"></p>
         <div id="font-characters" aria-label="Character checklist"></div>
         <label class="font-upload"><input aria-label="Add screenshots" id="font-files" type="file" accept="image/png" multiple></label>
-        <div class="font-actions font-source-toolbar" id="font-source-toolbar"><select id="font-source" aria-label="Source screenshot"></select>
+        <div class="font-actions font-source-toolbar" id="font-source-toolbar"><select id="font-source" aria-label="Source screenshot"></select><button type="button" id="font-source-prev" aria-label="Previous captured image" title="Previous image">▲</button><button type="button" id="font-source-next" aria-label="Next captured image" title="Next image">▼</button>
         <label>Zoom <select id="font-zoom"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label><label>X <input id="font-x" type="number" min="0" value="0"></label><label>Y <input id="font-y" type="number" min="0" value="0"></label></div>
         <div class="font-source-scroll"><div class="font-image-grid"><canvas id="font-canvas" aria-label="Screenshot crop selector"></canvas></div></div>
         <div class="font-actions"><button id="font-add">Add sample for 0</button><label>Cell W <input id="font-width" type="number" min="1" max="32" value="6"></label><label>H <input id="font-height" type="number" min="1" max="32" value="9"></label><button id="font-size">Set size</button></div>
@@ -21,7 +21,7 @@ export function initFontBuilder(): void {
         <h3 id="font-preview-title">0 · compared pixels</h3>
         <div class="font-comparison"><canvas id="font-preview" aria-label="Click a pixel to ignore or restore it"></canvas><div class="font-comparison-controls"><label>Comparison tolerance <input id="font-tolerance" type="number" min="0" max="255" step="1" value="0"></label><button id="font-reset-mask">Reset ignored pixels</button></div></div>
 
-        <p id="font-progress"></p><button id="font-export">Export buff_numbers.png</button>
+        <button id="font-export">Export buff_numbers.png</button>
         <h3>Test recognition</h3><button type="button" id="font-read-area">Read selected area</button>
         <div id="font-test-result"></div>`;
     const el = <T extends HTMLElement>(id: string) => root.querySelector<T>('#' + id)!;
@@ -59,6 +59,9 @@ export function initFontBuilder(): void {
     const number = (id: string) => Number(el<HTMLInputElement>(id).value);
     const source = () => sources[number('font-source')];
     const draw = () => {
+        const selector = el<HTMLSelectElement>('font-source');
+        el<HTMLButtonElement>('font-source-prev').disabled = selector.selectedIndex <= 0;
+        el<HTMLButtonElement>('font-source-next').disabled = selector.selectedIndex < 0 || selector.selectedIndex >= selector.options.length - 1;
         const current = source(); const canvas = el<HTMLCanvasElement>('font-canvas');
         if (!current) { canvas.width = canvas.height = 0; return; }
         const zoom = number('font-zoom'); canvas.width = current.canvas.width; canvas.height = current.canvas.height;
@@ -93,7 +96,6 @@ export function initFontBuilder(): void {
         el('font-preview-title').textContent = `${character} · ${project.glyphs[character].samples.length} samples · ${retained} pixels retained`;
         paint(el<HTMLCanvasElement>('font-preview'), compared, project.width, project.height, 12);
         const ready = [...fontCharacters(project)].filter(char => glyphReady(project, char));
-        el('font-progress').textContent = `${ready.length}/${fontCharacters(project).length} ready. Each needs two or more samples and retained pixels.`;
         el<HTMLButtonElement>('font-export').disabled = ready.length !== fontCharacters(project).length;
         el('font-test-result').textContent = ''; draw();
     };
@@ -117,6 +119,15 @@ export function initFontBuilder(): void {
         input.value = ''; render();
     });
     ['font-source', 'font-zoom', 'font-x', 'font-y'].forEach(id => el(id).addEventListener('change', () => { draw(); el<HTMLButtonElement>('font-add').disabled = !source(); }));
+    for (const [id, step] of [['font-source-prev', -1], ['font-source-next', 1]] as const) {
+        el(id).onclick = () => {
+            const selector = el<HTMLSelectElement>('font-source');
+            const next = selector.selectedIndex + step;
+            if (next < 0 || next >= selector.options.length) return;
+            selector.selectedIndex = next;
+            selector.dispatchEvent(new Event('change'));
+        };
+    }
     el('font-canvas').addEventListener('click', event => {
         const canvas = el<HTMLCanvasElement>('font-canvas'), rect = canvas.getBoundingClientRect(), zoom = number('font-zoom');
         el<HTMLInputElement>('font-x').value = String(Math.floor((event.clientX - rect.left) * canvas.width / rect.width));
