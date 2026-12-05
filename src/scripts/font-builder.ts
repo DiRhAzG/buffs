@@ -11,19 +11,18 @@ export function initFontBuilder(): void {
         <div class="font-actions font-toolbar"><label>Font type <select id="font-type"><option value="buff">Buff</option><option value="bar">Bar</option><option value="familiar">Familiar</option></select></label>
         <button id="font-save">Save project</button><label>Load project<input id="font-load" type="file" accept=".json" hidden></label><button id="font-clear">Clear</button></div>
         <p id="font-status" role="status"></p>
-        <div class="font-actions"><label>Cell W <input id="font-width" type="number" min="1" max="32" value="6"></label><label>H <input id="font-height" type="number" min="1" max="32" value="9"></label><button id="font-size">Set size</button></div>
         <div id="font-characters" aria-label="Character checklist"></div>
         <label class="font-upload"><input aria-label="Add screenshots" id="font-files" type="file" accept="image/png" multiple></label>
         <div class="font-actions font-source-toolbar" id="font-source-toolbar"><select id="font-source" aria-label="Source screenshot"></select>
         <label>Zoom <select id="font-zoom"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label><label>X <input id="font-x" type="number" min="0" value="0"></label><label>Y <input id="font-y" type="number" min="0" value="0"></label></div>
         <div class="font-source-scroll"><div class="font-image-grid"><canvas id="font-canvas" aria-label="Screenshot crop selector"></canvas></div></div>
-        <button id="font-add">Add sample for 0</button>
+        <div class="font-actions"><button id="font-add">Add sample for 0</button><label>Cell W <input id="font-width" type="number" min="1" max="32" value="6"></label><label>H <input id="font-height" type="number" min="1" max="32" value="9"></label><button id="font-size">Set size</button></div>
         <div id="font-samples"></div>
         <h3 id="font-preview-title">0 · compared pixels</h3>
-        <div class="font-comparison"><canvas id="font-preview" aria-label="Click a pixel to ignore or restore it"></canvas><label>Comparison tolerance <input id="font-tolerance" type="number" min="0" max="255" step="1" value="0"></label></div>
-        <button id="font-reset-mask">Reset ignored pixels</button>
+        <div class="font-comparison"><canvas id="font-preview" aria-label="Click a pixel to ignore or restore it"></canvas><div class="font-comparison-controls"><label>Comparison tolerance <input id="font-tolerance" type="number" min="0" max="255" step="1" value="0"></label><button id="font-reset-mask">Reset ignored pixels</button></div></div>
+
         <p id="font-progress"></p><button id="font-export">Export buff_numbers.png</button>
-        <h3>Test recognition</h3><button type="button" id="font-read-area">Read selected area</button><label>New screenshot <input id="font-test" type="file" accept="image/png"></label>
+        <h3>Test recognition</h3><button type="button" id="font-read-area">Read selected area</button>
         <div id="font-test-result"></div>`;
     const el = <T extends HTMLElement>(id: string) => root.querySelector<T>('#' + id)!;
     const status = (text: string) => { el('font-status').textContent = text; };
@@ -49,7 +48,7 @@ export function initFontBuilder(): void {
             el('font-source').appendChild(option);
         }
         render();
-        status(`${files.length} Alt1 captures added. Select a character and align samples before adding them.`);
+        status('');
     });
     const save = () => { drafts[project.fontType] = project; try { localStorage.setItem(storageKey(project.fontType), JSON.stringify(project)); } catch { status('Draft could not be saved locally. Use Save project to keep your work.'); } };
     const paint = (canvas: HTMLCanvasElement, data: Uint8ClampedArray, width: number, height: number, scale = 1) => {
@@ -190,14 +189,6 @@ export function initFontBuilder(): void {
             status('');
         } catch (error) { el('font-test-result').textContent = ''; status((error as Error).message); }
     };
-    el('font-test').addEventListener('change', async () => {
-        const input = el<HTMLInputElement>('font-test'), file = input.files?.[0]; if (!file) return;
-        try {
-            const canvas = await loadImage(file);
-            if (canvas.width * canvas.height > 100000) throw new Error('Use a cropped number screenshot under 100,000 pixels for testing.');
-            showRecognition(canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height));
-        } catch (error) { status((error as Error).message); } finally { input.value = ''; }
-    });
     el('font-type').addEventListener('change', () => {
         const type = el<HTMLSelectElement>('font-type').value as FontType;
         save();
