@@ -3,6 +3,7 @@
 // any webpack loader configuration.
 const fs = require('fs');
 require('./generate-font-images.js');
+require('./generate-bar-images.js');
 const path = require('path');
 
 const imgDir = path.join(__dirname, 'src/images/buffs');

@@ -2121,7 +2121,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "#tabcontainer::after {\n    content: '';\n    display: table;\n    clear: both;\n}\n\n.table-center, #presets-content {\n    margin-top: 10px;\n    margin-left: auto;\n    margin-right: auto;\n    border-collapse: collapse;\n    border-spacing: 0;\n}\n\n.table-center td {\n    padding: 0;\n    margin: 0;\n    border: 1px solid #ffffff;\n\n}\n\n.table-center td.no-border,\n.table-center th.no-border {\n    border: none;\n}\n\n.table-item {\n    color: #ffffff;\n    background-color: transparent;\n    width: 170px;\n    margin: 0;\n    border-radius: 0;\n}\n\n.table-center td div,\n.table-center td label,\n.table-center td select {\n    border-radius: 0;\n}\n\n.setting-item {\n    color: #ffffff;\n    background-color: transparent;\n    /* width: 353px; */\n    /* width: 170px; */\n}\n\n.alert-item {\n    color: #ffffff;\n    background-color: transparent;\n    border-color: #ffffff;\n    width: 305px;\n}\n\n#nexus-content {\n    text-align: center;\n}\n\n.nexus-wrap {\n    display: inline-block;\n    text-align: left;\n    margin-top: 10px;\n}\n\n.nexus-switch {\n    margin-bottom: 4px;\n}\n\n.nexus-table {\n    color: #ffffff;\n    background-color: transparent;\n    border-color: #ffffff;\n    width: 353;\n    border-collapse: collapse;\n    font-size: 12px;\n    font-weight: bold;\n}\n\n.nexus-table th,\n.nexus-table td {\n    border: 1px solid #ffffff;\n    padding: 8px;\n    text-align: left;\n}\n\n.nexus-table thead th {\n    background-color: #333366;\n    color: #ffcc00;\n}\n\n.ability-icon {\n    width: 20px;\n    height: 20px;\n    vertical-align: middle;\n    margin-right: 8px;\n}\n\n.rune-icon {\n    width: 20px;\n    height: 20px;\n    vertical-align: middle;\n    margin-right: 8px;\n}\n\n.form-check {\n    margin-bottom: 0;\n    min-height: 0;\n}\n\n.list-group-item {\n    padding: .3rem .7rem;\n}\n\n.form-check-label {\n    font-size: 14px;\n    font-weight: bold;\n    -webkit-touch-callout: none; /* iOS Safari */\n    -webkit-user-select: none; /* Safari */\n     -khtml-user-select: none; /* Konqueror HTML */\n       -moz-user-select: none; /* Old versions of Firefox */\n        -ms-user-select: none; /* Internet Explorer/Edge */\n            user-select: none; /* Non-prefixed version, currently\n                                  supported by Chrome, Edge, Opera and Firefox */\n}\n\ninput[type=\"checkbox\"]:focus {\n    outline: none !important;\n    box-shadow: 0 0 0 rgb(255, 255, 255) !important;\n}\n\n.input-range {\n    vertical-align: middle;\n}\n\n.warning {\n    background-color: #e60808c5;\n}\n\n#buffOnOffSwitch, #skillingOnOffSwitch, #nexusOnOffSwitch {\n    width: 4.5em;\n    height: 2em;\n    margin-left: -34px;\n    position: relative;\n    display: inline-block;\n}\n\n\n.form-check-label {\n    position: relative;\n    display: inline-block;\n}\n\n.slider:after {\n    content:'OFF';\n    color: gray;\n    display: block;\n    position: absolute;\n    transform: translate(-50%,-50%);\n    top: 56%;\n    left: 35%;\n    font-size: 15px;\n}\n\ninput:checked + .slider:after {\n    content:'ON';\n    color: white;\n    left: -37%;\n}\n\n.settings-container {\n    display: flex;\n    flex-wrap: wrap;\n    padding: 0rem 0rem;\n}\n\n.col-settings {\n    width: 50%;\n    /* padding: .3rem .7rem; */\n}\n\n.border-right {\n    border-right: 1px solid white;\n}\n\nlabel.form-switch {\n    padding: .3rem 0rem .3rem 2.7rem;\n}\n\ninput[type=\"range\"] {\n    width: 140px;\n}\n\n.form-presets {\n    width: 300px;\n}\n\n.form-presets-label, .presets-group {\n    width: 130px;\n}\n\n.dropdown {\n    width: 160px;\n}\n\n.center {\n    margin-top: 10px;\n    text-align: center;\n}\n\n.settings-scroll {\n  overflow-y: auto;\n  padding-right: 6px;\n}/* Compact preset editor: sized for the small Alt1 overlay. */\n#presets-content { max-width: 380px; padding: 0 10px; margin-top: 7px; color: #e8edf1; }\n#presets-content .preset-toolbar { display: flex; gap: 6px; width: 100%; margin: 0 0 6px; }\n#presets-content button, #presets-content summary, #presets-content input[type=\"text\"], #presets-content select {\n    min-height: 28px; border: 1px solid #49606b; border-radius: 4px; background: #152b36; color: #e8edf1;\n    font: 12px/1.2 Arial, sans-serif; padding: 5px 8px;\n}\n#presets-content button, #presets-content summary { cursor: pointer; white-space: nowrap; }\n#presets-content button:hover:not(:disabled), #presets-content summary:hover { background: #284554; border-color: #8aa6b3; }\n#presets-content button:disabled { opacity: .4; cursor: default; }\n#presets-content :focus-visible { outline: 2px solid #66cadd !important; outline-offset: 1px; }\n#presets-content select, #presetName { flex: 1; min-width: 0; width: 0; }\n#presets-content #presetName { background: #0c1e28; }\n#presets-content #presetName::placeholder { color: #9babb3; }\n#presets-content .preset-save { background: #236376; border-color: #3b8ca1; }\n#presets-content .preset-delete { color: #f2acac; }\n.preset-menu { position: relative; }\n#presets-content .preset-menu summary { list-style: none; }\n.preset-menu summary::-webkit-details-marker { display: none; }\n.preset-menu-items { position: absolute; right: 0; top: 33px; width: 145px; z-index: 30; padding: 5px; background: #10232e; border: 1px solid #49606b; border-radius: 5px; box-shadow: 0 5px 16px #0009; }\n#presets-content .preset-menu-items button { display: block; width: 100%; border: 0; text-align: left; }\n.preset-tabs { display: flex; gap: 4px; margin-top: 8px; border-bottom: 1px solid #49606b; }\n#presets-content .preset-tabs button { flex: 1; border: 0; border-radius: 4px 4px 0 0; background: transparent; color: #aabac3; }\n#presets-content .preset-tabs [aria-selected=\"true\"] { color: #f0d99d; background: #203843; box-shadow: inset 0 -2px #d2b36d; }\n.preset-options { max-height: calc(100vh - 130px); overflow-y: auto; scrollbar-width: thin; }\n#presets-content .table-center { width: 100%; table-layout: fixed; margin-top: 5px; }\n#presets-content .table-center td { border: 0; padding: 1px 2px; }\n#presets-content label.table-item { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 25px; padding: 4px 6px; border: 0; border-radius: 3px; font-size: 12px; font-weight: normal; line-height: 17px; cursor: pointer; background: #12273199; }\n#presets-content label.table-item:hover { background: #294450; }\n#presets-content .form-check-input { float: none; flex-shrink: 0; width: 24px; height: 13px; margin: 0; }\n#settings-content { max-width: 380px; padding: 0 10px; margin-top: 7px; color: #e8edf1; font: 12px/1.3 Arial, sans-serif; }\n.settings-tabs { display: flex; gap: 4px; border-bottom: 1px solid #49606b; }\n.settings-tabs button { flex: 1; padding: 7px 4px; border: 0; border-radius: 4px 4px 0 0; background: transparent; color: #aabac3; cursor: pointer; }\n.settings-tabs button[aria-selected=\"true\"] { color: #f0d99d; background: #203843; box-shadow: inset 0 -2px #d2b36d; }\n#settings-content .settings-scroll { padding: 3px 3px 6px 0; scrollbar-width: thin; max-height: calc(100vh - 65px); }\n.setting-range { padding: 6px 5px; border-bottom: 1px solid #49606b66; }\n.setting-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }\n.setting-heading label { margin: 0; }\n.setting-value { display: flex; align-items: center; gap: 5px; }\n.setting-number { display: grid; grid-template-columns: 64px 22px; grid-template-rows: 14px 14px; overflow: hidden; border: 1px solid #49606b; border-radius: 5px; background: #0c1e28; }\n.setting-number:focus-within { border-color: #66cadd; box-shadow: 0 0 0 1px #66cadd55; }\n.setting-value .setting-number input { grid-row: 1 / 3; width: 64px; min-width: 0; height: 28px; padding: 3px 8px; border: 0; border-radius: 0; background: transparent; color: #f0f4f7; text-align: right; font: 12px/1.3 Arial, sans-serif; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }\n.setting-number input::-webkit-inner-spin-button, .setting-number input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }\n.number-step { display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-left: 1px solid #49606b; background: #203843; color: #b7cbd5; font: 13px/1 Arial, sans-serif; cursor: pointer; }\n.number-step-down { border-top: 1px solid #49606b66; }\n.number-step:hover:not(:disabled) { background: #355665; color: #fff; }\n.number-step:active:not(:disabled) { background: #427185; }\n.number-step:disabled { color: #536b76; cursor: default; }\n.setting-value span { color: #aabac3; width: 34px; font-size: 11px; }\n#settings-content input[type=\"range\"] { display: block; width: 100%; height: 14px; margin: 4px 0 0; accent-color: #63b1c5; cursor: pointer; }\n.setting-toggle { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: 5px; border-bottom: 1px solid #49606b66; cursor: pointer; }\n#settings-content .setting-toggle input { float: none; margin: 0; width: 16px; height: 16px; cursor: pointer; }\n#settings-content h3 { font-size: 11px; font-weight: bold; color: #cbb780; letter-spacing: .05em; margin: 10px 5px 3px; }\n.settings-help { color: #aabac3; margin: 5px; font-size: 11px; }\n#settings-content :focus-visible { outline: 2px solid #66cadd !important; outline-offset: 2px; }\n.custom-sound { padding: 7px 5px; border-bottom: 1px solid #49606b66; }\n#alertSoundName { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #aabac3; }\n.sound-actions { display: flex; gap: 5px; margin-top: 7px; }\n.sound-actions button { padding: 5px 7px; border: 1px solid #49606b; border-radius: 4px; background: #203843; color: #e8edf1; font: 12px Arial, sans-serif; cursor: pointer; }\n.sound-actions button:hover:not(:disabled) { background: #355665; }\n.sound-actions button:disabled { opacity: .4; cursor: default; }\n#alertSoundStatus:empty { display: none; }\n#extract-content { max-width: 380px; padding: 8px 10px 16px; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; color: #e8edf1; font: 12px/1.4 Arial, sans-serif; }\n#extractImages { display: block; width: 100%; margin: 6px 0; }\n#extractResults { max-height: none; overflow: visible; }\n#extractResults section { padding: 8px 0; border-top: 1px solid #49606b; }\n#extractResults h3 { font-size: 12px; overflow-wrap: anywhere; color: #cbb780; }\n.extracted-buff { display: flex; align-items: center; gap: 12px; padding: 5px 0; }\n.extracted-buff img { image-rendering: pixelated; flex-shrink: 0; }\n.extracted-buff a { color: #80cfdf; }\n.extract-choice { display: flex; align-items: center; gap: 8px; cursor: pointer; }\n.extract-choice input { accent-color: #80cfdf; }\n.extract-selection-controls { padding: 8px 0; }\n.extract-selection-controls button { padding: 6px 10px; border: 1px solid #49606b; border-radius: 4px; background: #203843; color: #e8edf1; cursor: pointer; }\n.comparison-buff img { background: repeating-conic-gradient(#29404b 0% 25%, #142731 0% 50%) 0 0 / 8px 8px; }\n#extractUrls { display: block; width: 100%; resize: vertical; min-height: 45px; margin: 4px 0; padding: 5px; border: 1px solid #49606b; border-radius: 4px; background: #0c1e28; color: #e8edf1; font: 12px Arial, sans-serif; }\n.extract-url-actions { display: flex; align-items: center; gap: 8px; }\n#extractUrlButton { padding: 5px 8px; border: 1px solid #49606b; border-radius: 4px; background: #203843; color: #e8edf1; cursor: pointer; }\n#extractUrlButton:disabled { opacity: .5; cursor: default; }\n#extractUrlHelp { color: #aabac3; font-size: 11px; }\n#font-content { max-width: 420px; padding: 8px 10px 16px; box-sizing: border-box; overflow: auto; color: #e8edf1; font: 12px/1.4 Arial, sans-serif; }\n#font-content button, #font-content select, #font-content input[type=\"number\"], #font-content .font-actions > label:not(:has(input[type=\"number\"])) { background: #203843; color: #e8edf1; border: 1px solid #49606b; border-radius: 4px; padding: 4px 6px; }\n#font-content button { cursor: pointer; }\n#font-content button:disabled { opacity: .4; cursor: default; }\n#font-content input[type=\"number\"] { width: 49px; }\n#font-content h3 { font-size: 12px; color: #cbb780; margin: 10px 0 5px; }\n.font-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 6px 0; }\n#font-characters { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin: 8px 0; }\n#font-characters [aria-pressed=\"true\"] { border-color: #ffdc72; color: #ffdc72; }\n.font-upload input { display: block; width: 100%; }\n#font-source { width: 100%; margin: 6px 0; }\n.font-source-scroll { overflow: auto; max-height: 210px; border: 1px solid #49606b; margin-bottom: 7px; }\n#font-content canvas { image-rendering: pixelated; background: repeating-conic-gradient(#29404b 0% 25%, #142731 0% 50%) 0 0 / 12px 12px; }\n.font-image-grid { position: relative; display: inline-block; vertical-align: top; }\n.font-image-grid canvas { display: block; cursor: crosshair; }\n.font-image-grid::after { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to right, #ffffff22 1px, transparent 1px), linear-gradient(to bottom, #ffffff22 1px, transparent 1px); background-size: var(--font-zoom) var(--font-zoom); }\n.font-sample { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-bottom: 1px solid #49606b; }\n.font-sample span { flex: 1; overflow-wrap: anywhere; }\n.font-sample canvas { flex-shrink: 0; }\n#font-samples { max-height: 160px; overflow: auto; }\n#font-preview { cursor: crosshair; max-width: none; }\n#font-test-result { overflow: auto; max-height: 220px; }\n#font-status { color: #f0d99d; }\n.capture-panel { margin: 8px 0; padding: 7px; border: 1px solid #49606b; border-radius: 4px; font: 12px/1.4 Arial, sans-serif; }\n.capture-panel summary { cursor: pointer; color: #f0d99d; }\n.capture-panel p { margin: 6px 0; }\n.capture-fields, .capture-actions { display: flex; gap: 5px; flex-wrap: wrap; margin: 6px 0; }\n.capture-fields label { display: flex; align-items: center; gap: 3px; }\n.capture-fields input { width: 60px; }\n.capture-panel button, .capture-panel input, .buff-naming input, .buff-naming select { background: #203843; color: #e8edf1; border: 1px solid #49606b; border-radius: 4px; padding: 4px; font: 12px Arial, sans-serif; }\n.capture-panel button:disabled { opacity: .4; }\n.capture-picker canvas { width: 100%; height: auto; cursor: crosshair; image-rendering: pixelated; }\n.extracted-buff { flex-wrap: wrap; }\n.buff-naming { flex-basis: 100%; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }\n.buff-naming select { flex: 1; min-width: 100px; }\n.buff-naming input { width: 65px; }\n.buff-naming small { width: 100%; color: #aabac3; overflow-wrap: anywhere; }\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "#tabcontainer::after {\n    content: '';\n    display: table;\n    clear: both;\n}\n\n.table-center, #presets-content {\n    margin-top: 10px;\n    margin-left: auto;\n    margin-right: auto;\n    border-collapse: collapse;\n    border-spacing: 0;\n}\n\n.table-center td {\n    padding: 0;\n    margin: 0;\n    border: 1px solid #ffffff;\n\n}\n\n.table-center td.no-border,\n.table-center th.no-border {\n    border: none;\n}\n\n.table-item {\n    color: #ffffff;\n    background-color: transparent;\n    width: 170px;\n    margin: 0;\n    border-radius: 0;\n}\n\n.table-center td div,\n.table-center td label,\n.table-center td select {\n    border-radius: 0;\n}\n\n.setting-item {\n    color: #ffffff;\n    background-color: transparent;\n    /* width: 353px; */\n    /* width: 170px; */\n}\n\n.alert-item {\n    color: #ffffff;\n    background-color: transparent;\n    border-color: #ffffff;\n    width: 305px;\n}\n\n#nexus-content {\n    text-align: center;\n}\n\n.nexus-wrap {\n    display: inline-block;\n    text-align: left;\n    margin-top: 10px;\n}\n\n.nexus-switch {\n    margin-bottom: 4px;\n}\n\n.nexus-table {\n    color: #ffffff;\n    background-color: transparent;\n    border-color: #ffffff;\n    width: 353;\n    border-collapse: collapse;\n    font-size: 12px;\n    font-weight: bold;\n}\n\n.nexus-table th,\n.nexus-table td {\n    border: 1px solid #ffffff;\n    padding: 8px;\n    text-align: left;\n}\n\n.nexus-table thead th {\n    background-color: #333366;\n    color: #ffcc00;\n}\n\n.ability-icon {\n    width: 20px;\n    height: 20px;\n    vertical-align: middle;\n    margin-right: 8px;\n}\n\n.rune-icon {\n    width: 20px;\n    height: 20px;\n    vertical-align: middle;\n    margin-right: 8px;\n}\n\n.form-check {\n    margin-bottom: 0;\n    min-height: 0;\n}\n\n.list-group-item {\n    padding: .3rem .7rem;\n}\n\n.form-check-label {\n    font-size: 14px;\n    font-weight: bold;\n    -webkit-touch-callout: none; /* iOS Safari */\n    -webkit-user-select: none; /* Safari */\n     -khtml-user-select: none; /* Konqueror HTML */\n       -moz-user-select: none; /* Old versions of Firefox */\n        -ms-user-select: none; /* Internet Explorer/Edge */\n            user-select: none; /* Non-prefixed version, currently\n                                  supported by Chrome, Edge, Opera and Firefox */\n}\n\ninput[type=\"checkbox\"]:focus {\n    outline: none !important;\n    box-shadow: 0 0 0 rgb(255, 255, 255) !important;\n}\n\n.input-range {\n    vertical-align: middle;\n}\n\n.warning {\n    background-color: #e60808c5;\n}\n\n#buffOnOffSwitch, #skillingOnOffSwitch, #nexusOnOffSwitch {\n    width: 4.5em;\n    height: 2em;\n    margin-left: -34px;\n    position: relative;\n    display: inline-block;\n}\n\n\n.form-check-label {\n    position: relative;\n    display: inline-block;\n}\n\n.slider:after {\n    content:'OFF';\n    color: gray;\n    display: block;\n    position: absolute;\n    transform: translate(-50%,-50%);\n    top: 56%;\n    left: 35%;\n    font-size: 15px;\n}\n\ninput:checked + .slider:after {\n    content:'ON';\n    color: white;\n    left: -37%;\n}\n\n.settings-container {\n    display: flex;\n    flex-wrap: wrap;\n    padding: 0rem 0rem;\n}\n\n.col-settings {\n    width: 50%;\n    /* padding: .3rem .7rem; */\n}\n\n.border-right {\n    border-right: 1px solid white;\n}\n\nlabel.form-switch {\n    padding: .3rem 0rem .3rem 2.7rem;\n}\n\ninput[type=\"range\"] {\n    width: 140px;\n}\n\n.form-presets {\n    width: 300px;\n}\n\n.form-presets-label, .presets-group {\n    width: 130px;\n}\n\n.dropdown {\n    width: 160px;\n}\n\n.center {\n    margin-top: 10px;\n    text-align: center;\n}\n\n.settings-scroll {\n  overflow-y: auto;\n  padding-right: 6px;\n}/* Compact preset editor: sized for the small Alt1 overlay. */\n#presets-content { max-width: 380px; padding: 0 10px; margin-top: 7px; color: #e8edf1; }\n#presets-content .preset-toolbar { display: flex; gap: 6px; width: 100%; margin: 0 0 6px; }\n#presets-content button, #presets-content summary, #presets-content input[type=\"text\"], #presets-content select {\n    min-height: 28px; border: 1px solid #49606b; border-radius: 4px; background: #152b36; color: #e8edf1;\n    font: 12px/1.2 Arial, sans-serif; padding: 5px 8px;\n}\n#presets-content button, #presets-content summary { cursor: pointer; white-space: nowrap; }\n#presets-content button:hover:not(:disabled), #presets-content summary:hover { background: #284554; border-color: #8aa6b3; }\n#presets-content button:disabled { opacity: .4; cursor: default; }\n#presets-content :focus-visible { outline: 2px solid #66cadd !important; outline-offset: 1px; }\n#presets-content select, #presetName { flex: 1; min-width: 0; width: 0; }\n#presets-content #presetName { background: #0c1e28; }\n#presets-content #presetName::placeholder { color: #9babb3; }\n#presets-content .preset-save { background: #236376; border-color: #3b8ca1; }\n#presets-content .preset-delete { color: #f2acac; }\n.preset-menu { position: relative; }\n#presets-content .preset-menu summary { list-style: none; }\n.preset-menu summary::-webkit-details-marker { display: none; }\n.preset-menu-items { position: absolute; right: 0; top: 33px; width: 145px; z-index: 30; padding: 5px; background: #10232e; border: 1px solid #49606b; border-radius: 5px; box-shadow: 0 5px 16px #0009; }\n#presets-content .preset-menu-items button { display: block; width: 100%; border: 0; text-align: left; }\n.preset-tabs { display: flex; gap: 4px; margin-top: 8px; border-bottom: 1px solid #49606b; }\n#presets-content .preset-tabs button { flex: 1; border: 0; border-radius: 4px 4px 0 0; background: transparent; color: #aabac3; }\n#presets-content .preset-tabs [aria-selected=\"true\"] { color: #f0d99d; background: #203843; box-shadow: inset 0 -2px #d2b36d; }\n.preset-options { max-height: calc(100vh - 130px); overflow-y: auto; scrollbar-width: thin; }\n#presets-content .table-center { width: 100%; table-layout: fixed; margin-top: 5px; }\n#presets-content .table-center td { border: 0; padding: 1px 2px; }\n#presets-content label.table-item { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 25px; padding: 4px 6px; border: 0; border-radius: 3px; font-size: 12px; font-weight: normal; line-height: 17px; cursor: pointer; background: #12273199; }\n#presets-content label.table-item:hover { background: #294450; }\n#presets-content .form-check-input { float: none; flex-shrink: 0; width: 24px; height: 13px; margin: 0; }\n#settings-content { max-width: 380px; padding: 0 10px; margin-top: 7px; color: #e8edf1; font: 12px/1.3 Arial, sans-serif; }\n.settings-tabs { display: flex; gap: 4px; border-bottom: 1px solid #49606b; }\n.settings-tabs button { flex: 1; padding: 7px 4px; border: 0; border-radius: 4px 4px 0 0; background: transparent; color: #aabac3; cursor: pointer; }\n.settings-tabs button[aria-selected=\"true\"] { color: #f0d99d; background: #203843; box-shadow: inset 0 -2px #d2b36d; }\n#settings-content .settings-scroll { padding: 3px 3px 6px 0; scrollbar-width: thin; max-height: calc(100vh - 65px); }\n.setting-range { padding: 6px 5px; border-bottom: 1px solid #49606b66; }\n.setting-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }\n.setting-heading label { margin: 0; }\n.setting-value { display: flex; align-items: center; gap: 5px; }\n.setting-number { display: grid; grid-template-columns: 64px 22px; grid-template-rows: 14px 14px; overflow: hidden; border: 1px solid #49606b; border-radius: 5px; background: #0c1e28; }\n.setting-number:focus-within { border-color: #66cadd; box-shadow: 0 0 0 1px #66cadd55; }\n.setting-value .setting-number input { grid-row: 1 / 3; width: 64px; min-width: 0; height: 28px; padding: 3px 8px; border: 0; border-radius: 0; background: transparent; color: #f0f4f7; text-align: right; font: 12px/1.3 Arial, sans-serif; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }\n.setting-number input::-webkit-inner-spin-button, .setting-number input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }\n.number-step { display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-left: 1px solid #49606b; background: #203843; color: #b7cbd5; font: 13px/1 Arial, sans-serif; cursor: pointer; }\n.number-step-down { border-top: 1px solid #49606b66; }\n.number-step:hover:not(:disabled) { background: #355665; color: #fff; }\n.number-step:active:not(:disabled) { background: #427185; }\n.number-step:disabled { color: #536b76; cursor: default; }\n.setting-value span { color: #aabac3; width: 34px; font-size: 11px; }\n#settings-content input[type=\"range\"] { display: block; width: 100%; height: 14px; margin: 4px 0 0; accent-color: #63b1c5; cursor: pointer; }\n.setting-toggle { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: 5px; border-bottom: 1px solid #49606b66; cursor: pointer; }\n#settings-content .setting-toggle input { float: none; margin: 0; width: 16px; height: 16px; cursor: pointer; }\n#settings-content h3 { font-size: 11px; font-weight: bold; color: #cbb780; letter-spacing: .05em; margin: 10px 5px 3px; }\n.settings-help { color: #aabac3; margin: 5px; font-size: 11px; }\n#settings-content :focus-visible { outline: 2px solid #66cadd !important; outline-offset: 2px; }\n.custom-sound { padding: 7px 5px; border-bottom: 1px solid #49606b66; }\n#alertSoundName { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #aabac3; }\n.sound-actions { display: flex; gap: 5px; margin-top: 7px; }\n.sound-actions button { padding: 5px 7px; border: 1px solid #49606b; border-radius: 4px; background: #203843; color: #e8edf1; font: 12px Arial, sans-serif; cursor: pointer; }\n.sound-actions button:hover:not(:disabled) { background: #355665; }\n.sound-actions button:disabled { opacity: .4; cursor: default; }\n#alertSoundStatus:empty { display: none; }\n#extract-content { max-width: 380px; padding: 8px 10px 16px; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; color: #e8edf1; font: 12px/1.4 Arial, sans-serif; }\n#extractImages { display: block; width: 100%; margin: 6px 0; }\n#extractResults { max-height: none; overflow: visible; }\n#extractResults section { padding: 8px 0; border-top: 1px solid #49606b; }\n#extractResults h3 { font-size: 12px; overflow-wrap: anywhere; color: #cbb780; }\n.extracted-buff { display: flex; align-items: center; gap: 12px; padding: 5px 0; }\n.extracted-buff img { image-rendering: pixelated; flex-shrink: 0; }\n.extracted-buff a { color: #80cfdf; }\n.extract-choice { display: flex; align-items: center; gap: 8px; cursor: pointer; }\n.extract-choice input { accent-color: #80cfdf; }\n.extract-selection-controls { padding: 8px 0; }\n.extract-selection-controls button { padding: 6px 10px; border: 1px solid #49606b; border-radius: 4px; background: #203843; color: #e8edf1; cursor: pointer; }\n.comparison-buff img { background: repeating-conic-gradient(#29404b 0% 25%, #142731 0% 50%) 0 0 / 8px 8px; }\n#extractUrls { display: block; width: 100%; resize: vertical; min-height: 45px; margin: 4px 0; padding: 5px; border: 1px solid #49606b; border-radius: 4px; background: #0c1e28; color: #e8edf1; font: 12px Arial, sans-serif; }\n.extract-url-actions { display: flex; align-items: center; gap: 8px; }\n#extractUrlButton { padding: 5px 8px; border: 1px solid #49606b; border-radius: 4px; background: #203843; color: #e8edf1; cursor: pointer; }\n#extractUrlButton:disabled { opacity: .5; cursor: default; }\n#extractUrlHelp { color: #aabac3; font-size: 11px; }\n#font-content { max-width: 420px; padding: 8px 10px 16px; box-sizing: border-box; overflow: auto; color: #e8edf1; font: 12px/1.4 Arial, sans-serif; }\n#font-content button, #font-content select, #font-content input[type=\"number\"], #font-content .font-actions > label:not(:has(input[type=\"number\"])) { background: #203843; color: #e8edf1; border: 1px solid #49606b; border-radius: 4px; padding: 4px 6px; }\n#font-content button { cursor: pointer; }\n#font-content button:disabled { opacity: .4; cursor: default; }\n#font-content input[type=\"number\"] { width: 49px; }\n#font-content h3 { font-size: 12px; color: #cbb780; margin: 10px 0 5px; }\n.font-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 6px 0; }\n#font-characters { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin: 8px 0; }\n#font-characters [aria-pressed=\"true\"] { border-color: #ffdc72; color: #ffdc72; }\n.font-upload input { display: block; width: 100%; }\n#font-source { width: 100%; margin: 6px 0; }\n.font-source-scroll { overflow: auto; max-height: 210px; border: 1px solid #49606b; margin-bottom: 7px; }\n#font-content canvas { image-rendering: pixelated; background: repeating-conic-gradient(#29404b 0% 25%, #142731 0% 50%) 0 0 / 12px 12px; }\n.font-image-grid { position: relative; display: inline-block; vertical-align: top; }\n.font-image-grid canvas { display: block; cursor: crosshair; }\n.font-image-grid::after { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to right, #ffffff22 1px, transparent 1px), linear-gradient(to bottom, #ffffff22 1px, transparent 1px); background-size: var(--font-zoom) var(--font-zoom); }\n.font-sample { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-bottom: 1px solid #49606b; }\n.font-sample span { flex: 1; overflow-wrap: anywhere; }\n.font-sample canvas { flex-shrink: 0; }\n#font-samples { max-height: 160px; overflow: auto; }\n#font-preview { cursor: crosshair; max-width: none; }\n#font-test-result { overflow: auto; max-height: 220px; }\n#font-status { color: #f0d99d; }\n.capture-panel { margin: 8px 0; padding: 7px; border: 1px solid #49606b; border-radius: 4px; font: 12px/1.4 Arial, sans-serif; }\n.capture-panel summary { cursor: pointer; color: #f0d99d; }\n.capture-panel p { margin: 6px 0; }\n.capture-fields, .capture-actions { display: flex; gap: 5px; flex-wrap: wrap; margin: 6px 0; }\n.capture-fields label { display: flex; align-items: center; gap: 3px; }\n.capture-fields input { width: 60px; }\n.capture-panel button, .capture-panel input, .buff-naming input, .buff-naming select { background: #203843; color: #e8edf1; border: 1px solid #49606b; border-radius: 4px; padding: 4px; font: 12px Arial, sans-serif; }\n.capture-panel button:disabled { opacity: .4; }\n.capture-picker canvas { width: 100%; height: auto; cursor: crosshair; image-rendering: pixelated; }\n.extracted-buff { flex-wrap: wrap; }\n.buff-naming { flex-basis: 100%; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }\n.buff-naming select { flex: 1; min-width: 100px; }\n.buff-naming input { width: 65px; }\n.buff-naming small { width: 100%; color: #aabac3; overflow-wrap: anywhere; }\n.bar-crop-scroll { overflow: auto; max-height: 220px; margin: 6px 0; border: 1px solid #49606b; }\n.bar-crop-scroll canvas { display: block; image-rendering: pixelated; cursor: crosshair; }\n.bar-extract-tools button, .bar-crop-controls button, .bar-extract-tools select, .bar-crop-controls select, #extract-content > select { padding: 5px; border: 1px solid #49606b; border-radius: 4px; background: #203843; color: #e8edf1; }\n.bar-sample-list { max-height: 160px; overflow: auto; }\n.bar-comparison img { image-rendering: pixelated; background: repeating-conic-gradient(#29404b 0% 25%, #142731 0% 50%) 0 0 / 8px 8px; }\n.pixel-editor { width: 100%; margin: 8px 0; }\n.pixel-editor summary { color: #f0d99d; cursor: pointer; }\n.pixel-editor-tools { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }\n.pixel-editor-tools button, .pixel-editor-tools select { padding: 4px; border: 1px solid #49606b; border-radius: 4px; background: #203843; color: #e8edf1; }\n.pixel-editor-scroll { overflow: auto; max-height: 270px; border: 1px solid #49606b; }\n.pixel-editor canvas { display: block; cursor: crosshair; touch-action: none; }\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -24740,6 +24740,148 @@ function enforceExclusiveBuffs(preset = false, preferred) {
 
 /***/ }),
 
+/***/ "./scripts/extract-bars.ts":
+/*!*********************************!*\
+  !*** ./scripts/extract-bars.ts ***!
+  \*********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "BAR_TARGETS": () => (/* binding */ BAR_TARGETS),
+/* harmony export */   "compareBarSamples": () => (/* binding */ compareBarSamples),
+/* harmony export */   "createBarExtraction": () => (/* binding */ createBarExtraction),
+/* harmony export */   "validBarCrop": () => (/* binding */ validBarCrop)
+/* harmony export */ });
+/* harmony import */ var _pixel_editor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./pixel-editor */ "./scripts/pixel-editor.ts");
+
+const BAR_TARGETS = [
+    { label: 'Health', filename: 'health.png' },
+    { label: 'Prayer off', filename: 'prayer_off.png' },
+    { label: 'Prayer on', filename: 'prayer_on.png' },
+    { label: 'Familiar health', filename: 'familiar_health.png' },
+];
+function validBarCrop(x, y, w, h, width, height) {
+    return [x, y, w, h].every(Number.isInteger) && x >= 0 && y >= 0 && w > 0 && h > 0 && w <= 128 && h <= 128 && x + w <= width && y + h <= height;
+}
+function compareBarSamples(samples) {
+    if (samples.length < 2)
+        throw new Error('Add at least two aligned samples.');
+    const first = samples[0];
+    if (samples.some(s => s.width !== first.width || s.height !== first.height))
+        throw new Error('Use the same crop width and height for every sample.');
+    const out = new Uint8ClampedArray(first.data);
+    for (let i = 0; i < out.length; i += 4)
+        if (first.data[i + 3] !== 255 || samples.some(s => [0, 1, 2, 3].some(c => s.data[i + c] !== first.data[i + c])))
+            out.fill(0, i, i + 4);
+    if (!out.some((v, i) => i % 4 === 3 && v > 0))
+        throw new Error('No matching pixels remain. Check alignment or select a more stable part of the bar.');
+    return out;
+}
+function createBarExtraction(host, registerUrl) {
+    const heading = document.createElement('div');
+    heading.className = 'bar-extract-tools';
+    heading.innerHTML = '<h3>Bar locator</h3><p>Crop a stable icon or corner, avoiding the changing fill and numbers. Use matching crop sizes across screenshots.</p><select aria-label="Bar image name"></select><p>Yellow = locator crop. Cyan = the current reader area (125 × 27, starting 5 pixels left/up). Position the locator so that area includes the bar numbers.</p><button type="button">Compare samples</button><p role="status"></p><div class="bar-sample-list"></div><div class="bar-comparison"></div><p>Save the PNG in src/images/100%/ and rebuild. No top-40% mask is applied.</p>';
+    host.appendChild(heading);
+    const target = heading.querySelector('select');
+    BAR_TARGETS.forEach(t => target.add(new Option(t.label, t.filename)));
+    const status = heading.querySelector('[role="status"]');
+    const list = heading.querySelector('.bar-sample-list'), comparison = heading.querySelector('.bar-comparison');
+    const samples = [];
+    const downloads = [];
+    target.onchange = () => downloads.forEach(link => link.download = target.value);
+    async function showPng(pixels, parent, label) {
+        const canvas = document.createElement('canvas');
+        canvas.width = pixels.width;
+        canvas.height = pixels.height;
+        canvas.getContext('2d').putImageData(pixels, 0, 0);
+        const blob = await new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Could not encode PNG.')), 'image/png'));
+        const url = URL.createObjectURL(blob);
+        registerUrl(url);
+        const img = document.createElement('img');
+        img.src = url;
+        img.width = pixels.width;
+        img.height = pixels.height;
+        img.alt = label;
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = target.value;
+        link.textContent = `${label} · ${pixels.width} × ${pixels.height}`;
+        downloads.push(link);
+        parent.appendChild(img);
+        parent.appendChild(link);
+        if (parent === comparison)
+            (0,_pixel_editor__WEBPACK_IMPORTED_MODULE_0__.addPixelEditor)(parent, pixels, link, img);
+    }
+    const compare = heading.querySelector('button');
+    compare.onclick = async () => {
+        compare.disabled = true;
+        try {
+            const data = compareBarSamples(samples.map(s => s.pixels));
+            const pixels = new ImageData(samples[0].pixels.width, samples[0].pixels.height);
+            pixels.data.set(data);
+            comparison.textContent = '';
+            await showPng(pixels, comparison, 'Download comparison');
+            status.textContent = `Compared ${samples.length} samples; differences are transparent.`;
+        }
+        catch (e) {
+            status.textContent = e.message;
+        }
+        finally {
+            compare.disabled = false;
+        }
+    };
+    return { addSource(canvas, section, name) {
+            const controls = document.createElement('div');
+            controls.className = 'bar-crop-controls';
+            controls.innerHTML = '<div class="capture-fields">' + ['X', 'Y', 'W', 'H'].map((n, i) => `<label>${n}<input aria-label="Crop ${n}" type="number" min="${i < 2 ? 0 : 1}" value="${i < 2 ? 0 : 12}"></label>`).join('') + '</div><label>Zoom <select><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select></label><div class="bar-crop-scroll"><canvas></canvas></div><button type="button">Add crop sample</button>';
+            section.appendChild(controls);
+            const fields = Array.from(controls.querySelectorAll('input')), zoom = controls.querySelector('select'), preview = controls.querySelector('canvas'), add = controls.querySelector('button');
+            fields[2].value = String(Math.min(12, canvas.width));
+            fields[3].value = String(Math.min(12, canvas.height));
+            function draw() { preview.width = canvas.width; preview.height = canvas.height; preview.style.width = canvas.width * Number(zoom.value) + 'px'; preview.style.height = canvas.height * Number(zoom.value) + 'px'; const ctx = preview.getContext('2d'); ctx.drawImage(canvas, 0, 0); const [x, y, w, h] = fields.map(f => Number(f.value)); ctx.lineWidth = 1; ctx.strokeStyle = '#5deaff'; ctx.strokeRect(x - 5 + .5, y - 5 + .5, 124, 26); ctx.strokeStyle = '#ffdc72'; ctx.strokeRect(x + .5, y + .5, w - 1, h - 1); }
+            fields.forEach(f => f.onchange = draw);
+            zoom.onchange = draw;
+            preview.onclick = event => { const rect = preview.getBoundingClientRect(); fields[0].value = String(Math.floor((event.clientX - rect.left) * canvas.width / rect.width)); fields[1].value = String(Math.floor((event.clientY - rect.top) * canvas.height / rect.height)); draw(); };
+            add.onclick = async () => {
+                const [x, y, w, h] = fields.map(f => Number(f.value));
+                if (!validBarCrop(x, y, w, h, canvas.width, canvas.height)) {
+                    status.textContent = 'Keep the entire crop inside the image, with dimensions from 1 to 128.';
+                    return;
+                }
+                add.disabled = true;
+                try {
+                    const pixels = canvas.getContext('2d').getImageData(x, y, w, h), row = document.createElement('div');
+                    row.className = 'extracted-buff';
+                    const caption = document.createElement('span');
+                    caption.textContent = name;
+                    row.appendChild(caption);
+                    await showPng(pixels, row, 'Download crop');
+                    const entry = { pixels, row };
+                    samples.push(entry);
+                    comparison.textContent = '';
+                    const remove = document.createElement('button');
+                    remove.textContent = 'Remove';
+                    remove.onclick = () => { samples.splice(samples.indexOf(entry), 1); row.remove(); comparison.textContent = ''; status.textContent = `${samples.length} samples.`; };
+                    row.appendChild(remove);
+                    list.appendChild(row);
+                    status.textContent = `${samples.length} samples ready.`;
+                }
+                catch (e) {
+                    status.textContent = e.message;
+                }
+                finally {
+                    add.disabled = false;
+                }
+            };
+            draw();
+        } };
+}
+
+
+/***/ }),
+
 /***/ "./scripts/extract-buffs.ts":
 /*!**********************************!*\
   !*** ./scripts/extract-buffs.ts ***!
@@ -24759,6 +24901,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _alt1_capture__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./alt1-capture */ "./scripts/alt1-capture.ts");
 /* harmony import */ var _buff_image_naming__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./buff-image-naming */ "./scripts/buff-image-naming.ts");
+/* harmony import */ var _extract_bars__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./extract-bars */ "./scripts/extract-bars.ts");
+/* harmony import */ var _pixel_editor__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./pixel-editor */ "./scripts/pixel-editor.ts");
+
+
 
 
 function selectBuffCrops(sources, selections) {
@@ -24875,6 +25021,11 @@ function initBuffExtractor() {
     const urlButton = document.getElementById('extractUrlButton');
     let urls = [];
     let busy = false;
+    const mode = document.createElement('select');
+    mode.setAttribute('aria-label', 'Extraction mode');
+    mode.add(new Option('Buff icons (automatic border)', 'buff'));
+    mode.add(new Option('Bar locators (manual crop)', 'bar'));
+    document.getElementById('extract-content').prepend(mode);
     let captureActive = false;
     let capturedFiles = [];
     const captureHost = document.createElement('div');
@@ -24885,6 +25036,7 @@ function initBuffExtractor() {
     }, () => !busy, active => {
         captureActive = active;
         input.disabled = urlButton.disabled = urlInput.disabled = active || busy;
+        mode.disabled = active || busy;
     });
     async function processImages(files) {
         if (busy)
@@ -24892,11 +25044,14 @@ function initBuffExtractor() {
         if (!files.length)
             return;
         busy = true;
+        mode.disabled = true;
         input.disabled = urlButton.disabled = urlInput.disabled = true;
         urls.forEach(url => URL.revokeObjectURL(url));
         urls = [];
         results.textContent = '';
         results.onchange = null;
+        const barMode = mode.value === 'bar';
+        const barEditor = barMode ? (0,_extract_bars__WEBPACK_IMPORTED_MODULE_2__.createBarExtraction)(results, url => urls.push(url)) : null;
         let count = 0;
         const sourceCrops = [];
         const selections = [];
@@ -24921,6 +25076,8 @@ function initBuffExtractor() {
             skipLabel.appendChild(skip);
             skipLabel.appendChild(document.createTextNode('Skip this image'));
             section.appendChild(skipLabel);
+            if (barMode)
+                skipLabel.hidden = true;
             let source = '';
             try {
                 source = file.file ? URL.createObjectURL(file.file) : normalizeImgurUrl(file.url);
@@ -24949,6 +25106,11 @@ function initBuffExtractor() {
                 canvas.height = image.naturalHeight;
                 const context = canvas.getContext('2d');
                 context.drawImage(image, 0, 0);
+                if (barEditor) {
+                    barEditor.addSource(canvas, section, file.name);
+                    count++;
+                    continue;
+                }
                 const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
                 const boxes = findBuffBoxes(pixels);
                 if (!boxes.length)
@@ -25047,6 +25209,7 @@ function initBuffExtractor() {
                 row.appendChild(link);
                 section.appendChild(row);
                 (0,_buff_image_naming__WEBPACK_IMPORTED_MODULE_1__.addBuffNaming)(row, link, filename);
+                (0,_pixel_editor__WEBPACK_IMPORTED_MODULE_3__.addPixelEditor)(section, pixels, link, preview);
                 const note = document.createElement('p');
                 note.textContent = `Compared ${crops.length} icons. Keeps the top 40% inside the border; differences and the lower interior are transparent.`;
                 if (!matching.some((value, index) => index % 4 === 3 && value > 0))
@@ -25101,9 +25264,12 @@ function initBuffExtractor() {
             await renderComparison(groups[groupIndex], section, 'Automatic comparison · buff ' + (groupIndex + 1), 'buff_comparison_' + (groupIndex + 1) + '.png');
         }
         status.textContent = `${count} buff icon${count === 1 ? '' : 's'} extracted from ${files.length} image${files.length === 1 ? '' : 's'}.`;
+        if (barMode)
+            status.textContent = `${count} images loaded. Select and add locator crops, then compare samples.`;
         busy = false;
         input.disabled = urlButton.disabled = urlInput.disabled = false;
         input.value = '';
+        mode.disabled = captureActive;
     }
     input.addEventListener('change', () => {
         capturedFiles = [];
@@ -25577,6 +25743,116 @@ function initFontBuilder() {
         render();
     });
     render();
+}
+
+
+/***/ }),
+
+/***/ "./scripts/pixel-editor.ts":
+/*!*********************************!*\
+  !*** ./scripts/pixel-editor.ts ***!
+  \*********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "addPixelEditor": () => (/* binding */ addPixelEditor),
+/* harmony export */   "editPixelArea": () => (/* binding */ editPixelArea)
+/* harmony export */ });
+function editPixelArea(target, original, width, height, x1, y1, x2, y2, restore = false) {
+    for (let y = Math.max(0, Math.min(y1, y2)); y <= Math.min(height - 1, Math.max(y1, y2)); y++)
+        for (let x = Math.max(0, Math.min(x1, x2)); x <= Math.min(width - 1, Math.max(x1, x2)); x++) {
+            const i = (y * width + x) * 4;
+            if (restore)
+                target.set(original.slice(i, i + 4), i);
+            else
+                target.fill(0, i, i + 4);
+        }
+}
+function addPixelEditor(host, pixels, link, preview) {
+    const original = new Uint8ClampedArray(pixels.data), working = new Uint8ClampedArray(original), history = [];
+    const details = document.createElement('details');
+    details.className = 'pixel-editor';
+    details.innerHTML = '<summary>Edit pixels</summary><div class="pixel-editor-tools"><select aria-label="Pixel editing tool"><option value="erase">Erase brush</option><option value="rectangle">Clear rectangle</option><option value="restore">Restore brush</option></select><label>Zoom <select aria-label="Pixel editor zoom"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label><button type="button" data-undo>Undo</button><button type="button" data-reset>Reset</button></div><p>Drag to erase or restore. Clear rectangle removes the selected area on release. Downloads update automatically.</p><div class="pixel-editor-scroll"><canvas aria-label="Pixel editor"></canvas></div><p role="status"></p>';
+    host.appendChild(details);
+    const selects = details.querySelectorAll('select'), tool = selects[0], zoom = selects[1], canvas = details.querySelector('canvas');
+    const undo = details.querySelector('[data-undo]'), reset = details.querySelector('[data-reset]'), status = details.querySelector('[role="status"]');
+    const output = document.createElement('canvas');
+    output.width = pixels.width;
+    output.height = pixels.height;
+    let start = null, last = null, stroke = null;
+    const point = (event) => { const rect = canvas.getBoundingClientRect(); return { x: Math.max(0, Math.min(pixels.width - 1, Math.floor((event.clientX - rect.left) * pixels.width / rect.width))), y: Math.max(0, Math.min(pixels.height - 1, Math.floor((event.clientY - rect.top) * pixels.height / rect.height))) }; };
+    function render(update = true) {
+        const ctx = output.getContext('2d'), image = ctx.createImageData(pixels.width, pixels.height);
+        image.data.set(working);
+        ctx.putImageData(image, 0, 0);
+        const scale = Number(zoom.value);
+        canvas.width = pixels.width * scale;
+        canvas.height = pixels.height * scale;
+        const view = canvas.getContext('2d');
+        view.imageSmoothingEnabled = false;
+        for (let y = 0; y < pixels.height; y++)
+            for (let x = 0; x < pixels.width; x++) {
+                view.fillStyle = (x + y) % 2 ? '#29404b' : '#142731';
+                view.fillRect(x * scale, y * scale, scale, scale);
+            }
+        view.drawImage(output, 0, 0, canvas.width, canvas.height);
+        view.strokeStyle = '#ffffff25';
+        view.lineWidth = 1;
+        view.beginPath();
+        for (let x = 0; x <= canvas.width; x += scale) {
+            view.moveTo(x + .5, 0);
+            view.lineTo(x + .5, canvas.height);
+        }
+        for (let y = 0; y <= canvas.height; y += scale) {
+            view.moveTo(0, y + .5);
+            view.lineTo(canvas.width, y + .5);
+        }
+        view.stroke();
+        if (start && last && tool.value === 'rectangle') {
+            view.strokeStyle = '#ffdc72';
+            view.lineWidth = 2;
+            view.strokeRect(Math.min(start.x, last.x) * scale + 1, Math.min(start.y, last.y) * scale + 1, (Math.abs(start.x - last.x) + 1) * scale - 2, (Math.abs(start.y - last.y) + 1) * scale - 2);
+        }
+        if (update) {
+            const url = output.toDataURL('image/png');
+            link.href = url;
+            preview.src = url;
+        }
+        undo.disabled = !history.length;
+    }
+    const remember = (snapshot) => { history.push(snapshot); if (history.length > 50)
+        history.shift(); };
+    function brush(a, b) {
+        const steps = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+        for (let n = 0; n <= steps; n++) {
+            const t = steps ? n / steps : 0, x = Math.round(a.x + (b.x - a.x) * t), y = Math.round(a.y + (b.y - a.y) * t);
+            editPixelArea(working, original, pixels.width, pixels.height, x, y, x, y, tool.value === 'restore');
+        }
+    }
+    canvas.onpointerdown = event => { if (event.button !== 0)
+        return; event.preventDefault(); start = last = point(event); stroke = new Uint8ClampedArray(working); canvas.setPointerCapture(event.pointerId); if (tool.value !== 'rectangle')
+        brush(start, start); render(tool.value !== 'rectangle'); };
+    canvas.onpointermove = event => { if (!start || !last)
+        return; const next = point(event); if (tool.value !== 'rectangle')
+        brush(last, next); last = next; render(tool.value !== 'rectangle'); };
+    canvas.onpointerup = event => { if (!start || !stroke)
+        return; const end = point(event); if (tool.value === 'rectangle')
+        editPixelArea(working, original, pixels.width, pixels.height, start.x, start.y, end.x, end.y);
+    else if (last)
+        brush(last, end); remember(stroke); start = last = null; stroke = null; if (canvas.hasPointerCapture(event.pointerId))
+        canvas.releasePointerCapture(event.pointerId); render(); status.textContent = 'Edits applied to the download.'; };
+    canvas.onpointercancel = () => { if (stroke)
+        working.set(stroke); start = last = null; stroke = null; render(); };
+    undo.onclick = () => { const prior = history.pop(); if (prior) {
+        working.set(prior);
+        render();
+        status.textContent = 'Last edit undone.';
+    } };
+    reset.onclick = () => { remember(new Uint8ClampedArray(working)); working.set(original); render(); status.textContent = 'Original comparison restored.'; };
+    zoom.onchange = () => render(false);
+    render(false);
 }
 
 
@@ -26128,6 +26404,23 @@ null==d?void 0:d))},attrHooks:{type:{set:function(a,b){if(!o.radioValue&&"radio"
 
 /***/ }),
 
+/***/ "./scripts/bar-images-data.js":
+/*!************************************!*\
+  !*** ./scripts/bar-images-data.js ***!
+  \************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "barImagesData": () => (/* binding */ barImagesData)
+/* harmony export */ });
+// Generated from bar locator PNGs; current images take priority over dated archives.
+const barImagesData = {"health":"iVBORw0KGgoAAAANSUhEUgAAABIAAAAQCAMAAAAs2N9uAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAB4UExURZpOKvtvMf5wMcddMMVcMPxvMaBRLf5mK/5cJ/dkK/lkK59RLf5TJP1MI9VIIM9gMO1FIeQ9He07HfxcJ/9DHY86HeA0Gf42Fo46HaY5HKk6G+4uFt0sFaw6G6s6G7w1GL81F741F8A1F9AyGs8yGtE6HtA6HgAAAIn7U7MAAAAodFJOU////////////////////////////////////////////////////wC+qi4YAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGHRFWHRTb2Z0d2FyZQBQYWludC5ORVQgNS4xLjlsbto+AAAAtmVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECABAAAABaAAAAaYcEAAEAAABqAAAAAAAAAGAAAAABAAAAYAAAAAEAAABQYWludC5ORVQgNS4xLjkAAwAAkAcABAAAADAyMzABoAMAAQAAAAEAAAAFoAQAAQAAAJQAAAAAAAAAAgABAAIABAAAAFI5OAACAAcABAAAADAxMDAAAAAATM/ASCWP16AAAACkSURBVChTTcjrWsIwEIThNaKJuKtpWDpCqige5v7v0Gfbgs6vb16h3KSUbklyk1K6E8p9zqWU/EBu58iPkouqqZan5wjTkiWr1VrN4kdolmK1DnXdUKuVoDZc14J25v/JbSd79dbGdQ2uL8KD+R+5HSjk0dHHaZqmscOPDOKrowd1+BsX4glhHTjFm4nvQO/Ax3wW4hkAzkuvxE/ga80L8fvnUr8ObBpUqNEUvgAAAABJRU5ErkJggg==","prayer_off":"iVBORw0KGgoAAAANSUhEUgAAABMAAAATCAYAAAByUDbMAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAAYAAAAAEAAABgAAAAAQAAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAABMz8BIJY/XoAAABBpJREFUOE9t1Ftsk2Ucx/Hve+px67qt69pitzJOE3DUcXCYTBnEM4kmGAXFxEgMl3Kp8cJwYbjwZnqlMTEqAR0JcQENIRJHxEkgIB1UyDZ2PtCNtZS2a9/2PXkx2oDjd/PkuXg++eVJ/n+Bx+SVt96L3EukPtKzRHVN3/HuJ59y7MjnyIp83lZHrKa+7sszJ46O//+d9PDl9fcPemuqG4+Y8/afbaanwyF7InXhIM/t3ctY7AaSao+IRWdHMakfCqwOe7d07bo0OHBFXYbt3n/Am4jf6XNbDW+4HDU4bR4ANj6/nVDrOrRsnoXRBC67B0lSEEpKRyqReLl9V2fP0PVrKoBYhuZuzvW5ZV/U5ajF5fAiigqeUD0t7W14LJGW9jaqArWIooLL4cXlqMUt+6JzN+f6du8/4K0089YEjyw1qsVhcyNLNgyKrH12E9HNW1E8OtX2WnKLGRYmZlBEO5IoIwgS6FLg/mLCMTM5fFZ4Yc87EXWcMae9hipXPVgCJT1PY1uIPR98iL/eUf4J5pMqJ7/7lrnrs9hkFwgWuXySQvE+jggrJZ8v/Jnd9HTYlCrAQjPzBNpW8OaBgxXIWyWilizcLpnIk1EmZwdJ37mLZQEIGKZGrphECtav/VgRXRHd0HA2VLG+czOvvr3vEQjAYROWQKdMc+sm8kaeVGoe9X4Ww9IpqQVV8vtavveu8BPd2cnW114kumXbMqicCuiSaQi34FvdhK3aRio9RzaVjAhfHL9gNW1sA8BjiSjVOl7ZvQx6OOmcSVpfRMvKZAQTgMn4dYRNT+20gs3r2LBtO6vao6x8IkJD3eOb8QACuJtSGZseZ+SfGP9evkhifAQpvGL9Dj2jRaZvDTMxOEgun8MfXoXbpaCWLBw2YRk0nyzwx6+n+Kv3NLcvX6OYyWOI6nkpuLo5KmvODkVxoS2qzA6PMDlzm1UbtuB2yhXw4UbHv/mKW39eRssVkSQF09Iwqgq9Umvb04OFlHpIlhREUUZEYmFimqk7I0vgg4blRse+7mbsUhxFcoAgYJoaxdIinoB7nzQ+dCsdXNvktQpShygICKKEIIqkZmYpCQaBpjVoSpFM2uTcqV+I9/Ujyw4EQcAwSpQ0FbNmsfvvc7/1iAD+UPCwLuViJU3FMEpYpoFlQPxiP6NTo2hZmbGpUQb6L2AZYJlGBdKlXCwUDh2mPOhnThxN+9c0dulSLlYoZjBMDbBYmJhm+MpVMoLJ8JWr3JueBSwMU6NQzKBLuZh/TWPX6Z9+TFewMhhqDXTZGq3uklZA01UsLG5c6gdr6bSw0HSVklbA1mh1h1oDXWdOHE2XjUeW41B8QJ0aGz77zEudPyCqFNWSmk3ejTS3rufi6ZNIdvG8p8nd27jSt+/33p6eofhAZTEC/AfNz+Fy3xvCNAAAAABJRU5ErkJggg==","prayer_on":"iVBORw0KGgoAAAANSUhEUgAAABMAAAATCAYAAAByUDbMAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAAYAAAAAEAAABgAAAAAQAAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAABMz8BIJY/XoAAAA9ZJREFUOE91lNtrFGcYxn/zzczOHmY32TSTja4J3bWmHtrQCkEhUouUXLRQL0TSC/8BoSCive+VCFalUPC25KrphaWCaWut4KlRYqW1sfGASTXG3RzcmZ2d2Z3Z2d3phY2N0T43L9/L9/14Xni+V+J/tHv7sZweCwZaUml0cP8nXD31DSLsGHZq6sT31z6bWX0fQFrd2L39WK6vR5/WY+1IkoSl2Wz7dJjrX43S7qcIwxCnZnFv1smvhsorD/t2HT20sXf9WSO1hqS+hkZToG9Jk85nCSpVNDNBSu8mrsZp0+MHeo2tzq2Z8+MvwfbtOnoot+aNL9r0XlJJA1mK4cZturb1YugpmlGBOWvRJnWjRVNAjJgmD60Eyvw7Wu+6TWc7k1n0eDeqSGL7JuSbbHi7DzXZIKG2sWQ9xSvI6JqBrMQQkkyoxoa69K0jdx//bAmAnkx2OhXpQtIMIE7JsbA6i/TvfBcjrdGuJDA6NPp3voObKVByLCCOpBmkIl30ZLLTAPJHA8dyRmffgbhmoAiVcm0JJzPL4J5BjA4NgHZd4NVDEjGFjtxa7j28hf8UFKI0mgp+K+S1+FsjIhJRB8KGwHJLFJt/IzaX2bFnECP9H2hlNdIaO/YMIjaXWQwfY7klCCUiEXVA3ph7f1LubJLZmuD1nVk29m94wdFKRSPSc4dt3QZKNiRQSyw8naVmW3ulL0d/D7s35QBIhQI12aBdSbwEWinLaWE1XIKKgi21AChOzSCLJx2fF/6ao25XCGMySa2dREzBq4dEIy9lGst59rhSDnk0N8eDq5P89t2v/HnuKvL67g+mElLn3spDj8KDAuXKIum12VcCl0ELJZ9r565w95dprKkqYVVQqTjDolb1J1pNiaimI5fjPLo8z9jIaRZN/wXAcl00fcZGTvPo8jxyOU5U02lJHrWqPyEu3j4yU2sU8Rs2oaijyUnMSY8zX3/LQslb5ehZ35z00OQkoajjN2xqXpmLt4/MCADLLuYd16QeuARNl2hUx5yyufLDBRZLPlbDZaHkcWXsAuZUBUVVCZou9cDFcU0su5hn+TtNPxm31mW2OJIkhoQsQ9ii1Qopl5dI5QxS0TQP52b548cJhK+hCIVGq07VMzHtucPnb5wYew4DePB4fLwn0+8ISRlqtUKEDI5ZRk1Ax5t57ly6TuHWHJoaJQjq1AMXyy4ePn/jxPFlxgth+una8eO2N5N3/Hn85rNk3795G0K4f3MSQgm/WcLx56k2CvmVIF61HJf14XsHc0FQGwha3ujHB/dz5uQpVBEdVtXYxNilk6/ctP8AzeDDzNesXiQAAAAASUVORK5CYII=","familiar_health":"iVBORw0KGgoAAAANSUhEUgAAAHAAAAAVCAYAAACe2WqiAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAAYAAAAAEAAABgAAAAAQAAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAABMz8BIJY/XoAAAAV9JREFUaEPt17FO20Acx/Gvz2c7jpS4tuUY0gEJnoVH6NCJnaFTXysvwIJArJGyhrAgllQZyGBw7AYfS6e7rUKKQf/PePpuP91JB0IIIf6TZx+szs9NXJZEWQbGoLRmX9e8bDaczmZOLw5L2QevDw9UiwW7pydoW96qCq+ueVuv7VT0gHOj7srS5EVBGAbQdShjUL5PMBoxvbl1enFYziBXJydmpBTR6wuxMfgAvo8/HnO2vHd6cVjOE5qmKXXb0rUtqmnw2hbTNPzd7exU9IAzYJ7nZGFI6HkoA+rfLQy0tlPRA86AXdfxLUkYxzE6DPB1gI4iBsOhnYoecAZ8nM/RSUJcFAzSlChLibOcQZLYqegBZ8BtVbFZLomOpwyn3xmWR8RFgdnv7VT0gDPgdRTRbLc8r1boyQSdZXTG8Lz+Y6eiBz7kW/D716Wxz4QQQgghhBBflQdw8fOHfAM+qXcNBGH+ywqSBwAAAABJRU5ErkJggg=="};
+
+
+/***/ }),
+
 /***/ "./scripts/bar.js":
 /*!************************!*\
   !*** ./scripts/bar.js ***!
@@ -26361,13 +26654,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "getNexusImages": () => (/* binding */ getNexusImages),
 /* harmony export */   "getNumberImages": () => (/* binding */ getNumberImages)
 /* harmony export */ });
-/* harmony import */ var _buff_font_data_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./buff-font-data.js */ "./scripts/buff-font-data.js");
+/* harmony import */ var _bar_images_data_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./bar-images-data.js */ "./scripts/bar-images-data.js");
+/* harmony import */ var _buff_font_data_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./buff-font-data.js */ "./scripts/buff-font-data.js");
+
 
 let numberImages = {
     100: [
-        { id: 1, name: "buffNumbers", imgData: _buff_font_data_js__WEBPACK_IMPORTED_MODULE_0__.buffFontData },
-        { id: 2, name: "barNumbers", imgData: _buff_font_data_js__WEBPACK_IMPORTED_MODULE_0__.barFontData },
-        { id: 3, name: "familiarNumbers", imgData: _buff_font_data_js__WEBPACK_IMPORTED_MODULE_0__.familiarFontData },
+        { id: 1, name: "buffNumbers", imgData: _buff_font_data_js__WEBPACK_IMPORTED_MODULE_1__.buffFontData },
+        { id: 2, name: "barNumbers", imgData: _buff_font_data_js__WEBPACK_IMPORTED_MODULE_1__.barFontData },
+        { id: 3, name: "familiarNumbers", imgData: _buff_font_data_js__WEBPACK_IMPORTED_MODULE_1__.familiarFontData },
         { id: 4, name: "whiteNexusNumbers", imgData: "iVBORw0KGgoAAAANSUhEUgAAAEIAAAAICAMAAAB6SdnQAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAGUExURf///wAAAFXC034AAAACdFJOU/8A5bcwSgAAAAlwSFlzAAAOwwAADsMBx2+oZAAAABh0RVh0U29mdHdhcmUAUGFpbnQuTkVUIDUuMS45bG7aPgAAALZlWElmSUkqAAgAAAAFABoBBQABAAAASgAAABsBBQABAAAAUgAAACgBAwABAAAAAgAAADEBAgAQAAAAWgAAAGmHBAABAAAAagAAAAAAAABgAAAAAQAAAGAAAAABAAAAUGFpbnQuTkVUIDUuMS45AAMAAJAHAAQAAAAwMjMwAaADAAEAAAABAAAABaAEAAEAAACUAAAAAAAAAAIAAQACAAQAAABSOTgAAgAHAAQAAAAwMTAwAAAAAEzPwEglj9egAAAAc0lEQVQoU22RAQ7AMAgC9f+fXiogtFmWqEU826y6q5uhq05GkIB2bR2RnvkwNRKObivJsB47uZHe2/qAOJiIyQ8iNJSsRbZk9UY4AcE63kb/kP4QnMIYDGq+CCzBSTlal3kR3mJEGvSn5s42713jrWzv7g+DTwFyFUdIwAAAAABJRU5ErkJggg==" },
         { id: 5, name: "yellowNexusNumbers", imgData: "iVBORw0KGgoAAAANSUhEUgAAAEIAAAAICAMAAAB6SdnQAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAGUExURf//AAAAAIvH1Y8AAAACdFJOU/8A5bcwSgAAAAlwSFlzAAAOwwAADsMBx2+oZAAAABh0RVh0U29mdHdhcmUAUGFpbnQuTkVUIDUuMS45bG7aPgAAALZlWElmSUkqAAgAAAAFABoBBQABAAAASgAAABsBBQABAAAAUgAAACgBAwABAAAAAgAAADEBAgAQAAAAWgAAAGmHBAABAAAAagAAAAAAAABgAAAAAQAAAGAAAAABAAAAUGFpbnQuTkVUIDUuMS45AAMAAJAHAAQAAAAwMjMwAaADAAEAAAABAAAABaAEAAEAAACUAAAAAAAAAAIAAQACAAQAAABSOTgAAgAHAAQAAAAwMTAwAAAAAEzPwEglj9egAAAAc0lEQVQoU22RAQ7AMAgC9f+fXiogtFmWqEU826y6q5uhq05GkIB2bR2RnvkwNRKObivJsB47uZHe2/qAOJiIyQ8iNJSsRbZk9UY4AcE63kb/kP4QnMIYDGq+CCzBSTlal3kR3mJEGvSn5s42713jrWzv7g+DTwFyFUdIwAAAAABJRU5ErkJggg==" },
     ]
@@ -26379,15 +26674,15 @@ function getNumberImages() {
 
 let barImages = {
     100: [
-        { id: 1, name: "lowHealthBar", imgData: "iVBORw0KGgoAAAANSUhEUgAAABIAAAAQCAMAAAAs2N9uAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAB4UExURZpOKvtvMf5wMcddMMVcMPxvMaBRLf5mK/5cJ/dkK/lkK59RLf5TJP1MI9VIIM9gMO1FIeQ9He07HfxcJ/9DHY86HeA0Gf42Fo46HaY5HKk6G+4uFt0sFaw6G6s6G7w1GL81F741F8A1F9AyGs8yGtE6HtA6HgAAAIn7U7MAAAAodFJOU////////////////////////////////////////////////////wC+qi4YAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGHRFWHRTb2Z0d2FyZQBQYWludC5ORVQgNS4xLjlsbto+AAAAtmVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECABAAAABaAAAAaYcEAAEAAABqAAAAAAAAAGAAAAABAAAAYAAAAAEAAABQYWludC5ORVQgNS4xLjkAAwAAkAcABAAAADAyMzABoAMAAQAAAAEAAAAFoAQAAQAAAJQAAAAAAAAAAgABAAIABAAAAFI5OAACAAcABAAAADAxMDAAAAAATM/ASCWP16AAAACkSURBVChTTcjrWsIwEIThNaKJuKtpWDpCqige5v7v0Gfbgs6vb16h3KSUbklyk1K6E8p9zqWU/EBu58iPkouqqZan5wjTkiWr1VrN4kdolmK1DnXdUKuVoDZc14J25v/JbSd79dbGdQ2uL8KD+R+5HSjk0dHHaZqmscOPDOKrowd1+BsX4glhHTjFm4nvQO/Ax3wW4hkAzkuvxE/ga80L8fvnUr8ObBpUqNEUvgAAAABJRU5ErkJggg==" },
+        { id: 1, name: "lowHealthBar", imgData: _bar_images_data_js__WEBPACK_IMPORTED_MODULE_0__.barImagesData.health },
         // Poisoned, not implemented yet
         // { id: 2, name: "lowHealthBar", imgData: "iVBORw0KGgoAAAANSUhEUgAAAFoAAAAUCAYAAAAN+ioeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAPhSURBVFhH7ZhbTBRXGID/mdnbLLvLgpsSEOOYEGpp0kAwdTUNVkWtGgP0tW1c+sA7b00fGtOGB+ODj8aHlo1JX4smVaCiiLdgExKaJt4g2YESEKS7C3tjd3Zm/P+5GPZGiK87X/Zk5pz55zx8HP75z2GgAl3nzoeyW2IPyy22c46EQGNyzi8q8t5Zp0u49fDO7bAWaLErSkQfPXW6V5KeXXX7NwR3DQZghIPTn+VkAFUFSKcAUrFa0ek8Mvjkr7Gb+lOLnSgQfaS7dfiTzkjIbgd4+0aGTFKBGh+AE4UTWRK8CcB7WGhu4SAVB3j9z/7wo9H5fj3CohLvRf94vX74wsVkiFawyforG9y4lgHepWqrWZYYOH+Rg487WCNCX+F/3vCEhwailuwd0LT+9Fug99w3myMbUW2sADkP8OslCRQFYOAXO7BGGtlObT3And99fT9/v26lkQpoosdXHBG8CFzSDuvpHA1pBNwO7Rr5T9IChX2YU5DiGNkj0a14pjF3QBu0KIEbvNIUavksHYqtqZCWZEjHGZC2GLC78KNHfWxON34QsZl9woyTOBm2MHfzNYw/0NCwMH03MasFWBTAKr54D0kmSJ4J3e/UTMx7mkOtjfdoHYsS2LXFfDvdkLA4VhQf0kzZ5lwWpbALM5KwmlUhwePX7gOhd2kOmssYsiiCzaGgmTFdciwvF7RUjC3biuOIqVEZaC6L8jCHT/ojYI8LbcdwE3JQTwGOBFYfslZJVCTA2SHn1WOWXqrwYkoBVfKKz+4lKlYe3/4wVLV/Caazq2XEu2e+N5cBaETZbSh7E3d828lgHiZ43CVux+cHeI6SV1Cyg8cU8n/LzZmH833G4xI+DX6hxtfeGL3qggme6A7Z+IlhDktmKtcau5j3sk3BxZBwkvzilQrLUyq4vLhzxBIvn+nun74/YR02lUHLFZ+f8EY89QmBepkEA01fMtDcwMByvPx/epOfgaVVXMkPdMmAv2TUK/59v3LaqHa0QwuXq2uQUgcJ41Hc4oQCS0ZtXQ6STDGmZHqX5jAeW5RBO7lYmJt72SwEBUVdaldxVTswjaz+iwZxVfOYe7cTjQGsoGRPLYCCIfksXrOHw4/HJy8bIRZl0MsMg6OngsMKOx2y2XCh4lpPotTASRbqMR8TUczbsUkFeJTMYEWYz9PWMhh+end6Vyd3rR2H1NRG0Ze2SigQTZzt+7p3PTF5lbHFBBZXLMn+6Cv9WHQN621PHa5gfEvN14kB7/HB0ZE/dn1id/a7AZyxOikRbYLCQ5up1z2ZLbE9p6a1HZ+DcYu8S5j11bTeQsFWdbFrAN4BZiTT8cU3b1gAAAAASUVORK5CYII=" },
         // Prayer off
-        { id: 3, name: "lowPrayerBar", imgData: "iVBORw0KGgoAAAANSUhEUgAAABMAAAATCAYAAAByUDbMAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAAYAAAAAEAAABgAAAAAQAAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAABMz8BIJY/XoAAABBpJREFUOE9t1Ftsk2Ucx/Hve+px67qt69pitzJOE3DUcXCYTBnEM4kmGAXFxEgMl3Kp8cJwYbjwZnqlMTEqAR0JcQENIRJHxEkgIB1UyDZ2PtCNtZS2a9/2PXkx2oDjd/PkuXg++eVJ/n+Bx+SVt96L3EukPtKzRHVN3/HuJ59y7MjnyIp83lZHrKa+7sszJ46O//+d9PDl9fcPemuqG4+Y8/afbaanwyF7InXhIM/t3ctY7AaSao+IRWdHMakfCqwOe7d07bo0OHBFXYbt3n/Am4jf6XNbDW+4HDU4bR4ANj6/nVDrOrRsnoXRBC67B0lSEEpKRyqReLl9V2fP0PVrKoBYhuZuzvW5ZV/U5ajF5fAiigqeUD0t7W14LJGW9jaqArWIooLL4cXlqMUt+6JzN+f6du8/4K0089YEjyw1qsVhcyNLNgyKrH12E9HNW1E8OtX2WnKLGRYmZlBEO5IoIwgS6FLg/mLCMTM5fFZ4Yc87EXWcMae9hipXPVgCJT1PY1uIPR98iL/eUf4J5pMqJ7/7lrnrs9hkFwgWuXySQvE+jggrJZ8v/Jnd9HTYlCrAQjPzBNpW8OaBgxXIWyWilizcLpnIk1EmZwdJ37mLZQEIGKZGrphECtav/VgRXRHd0HA2VLG+czOvvr3vEQjAYROWQKdMc+sm8kaeVGoe9X4Ww9IpqQVV8vtavveu8BPd2cnW114kumXbMqicCuiSaQi34FvdhK3aRio9RzaVjAhfHL9gNW1sA8BjiSjVOl7ZvQx6OOmcSVpfRMvKZAQTgMn4dYRNT+20gs3r2LBtO6vao6x8IkJD3eOb8QACuJtSGZseZ+SfGP9evkhifAQpvGL9Dj2jRaZvDTMxOEgun8MfXoXbpaCWLBw2YRk0nyzwx6+n+Kv3NLcvX6OYyWOI6nkpuLo5KmvODkVxoS2qzA6PMDlzm1UbtuB2yhXw4UbHv/mKW39eRssVkSQF09Iwqgq9Umvb04OFlHpIlhREUUZEYmFimqk7I0vgg4blRse+7mbsUhxFcoAgYJoaxdIinoB7nzQ+dCsdXNvktQpShygICKKEIIqkZmYpCQaBpjVoSpFM2uTcqV+I9/Ujyw4EQcAwSpQ0FbNmsfvvc7/1iAD+UPCwLuViJU3FMEpYpoFlQPxiP6NTo2hZmbGpUQb6L2AZYJlGBdKlXCwUDh2mPOhnThxN+9c0dulSLlYoZjBMDbBYmJhm+MpVMoLJ8JWr3JueBSwMU6NQzKBLuZh/TWPX6Z9+TFewMhhqDXTZGq3uklZA01UsLG5c6gdr6bSw0HSVklbA1mh1h1oDXWdOHE2XjUeW41B8QJ0aGz77zEudPyCqFNWSmk3ejTS3rufi6ZNIdvG8p8nd27jSt+/33p6eofhAZTEC/AfNz+Fy3xvCNAAAAABJRU5ErkJggg==" },
+        { id: 3, name: "lowPrayerBar", imgData: _bar_images_data_js__WEBPACK_IMPORTED_MODULE_0__.barImagesData.prayer_off },
         // Prayer on
-        { id: 4, name: "lowPrayerBar", imgData: "iVBORw0KGgoAAAANSUhEUgAAABMAAAATCAYAAAByUDbMAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAAYAAAAAEAAABgAAAAAQAAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAABMz8BIJY/XoAAAA9ZJREFUOE91lNtrFGcYxn/zzczOHmY32TSTja4J3bWmHtrQCkEhUouUXLRQL0TSC/8BoSCive+VCFalUPC25KrphaWCaWut4KlRYqW1sfGASTXG3RzcmZ2d2Z3Z2d3phY2N0T43L9/L9/14Xni+V+J/tHv7sZweCwZaUml0cP8nXD31DSLsGHZq6sT31z6bWX0fQFrd2L39WK6vR5/WY+1IkoSl2Wz7dJjrX43S7qcIwxCnZnFv1smvhsorD/t2HT20sXf9WSO1hqS+hkZToG9Jk85nCSpVNDNBSu8mrsZp0+MHeo2tzq2Z8+MvwfbtOnoot+aNL9r0XlJJA1mK4cZturb1YugpmlGBOWvRJnWjRVNAjJgmD60Eyvw7Wu+6TWc7k1n0eDeqSGL7JuSbbHi7DzXZIKG2sWQ9xSvI6JqBrMQQkkyoxoa69K0jdx//bAmAnkx2OhXpQtIMIE7JsbA6i/TvfBcjrdGuJDA6NPp3voObKVByLCCOpBmkIl30ZLLTAPJHA8dyRmffgbhmoAiVcm0JJzPL4J5BjA4NgHZd4NVDEjGFjtxa7j28hf8UFKI0mgp+K+S1+FsjIhJRB8KGwHJLFJt/IzaX2bFnECP9H2hlNdIaO/YMIjaXWQwfY7klCCUiEXVA3ph7f1LubJLZmuD1nVk29m94wdFKRSPSc4dt3QZKNiRQSyw8naVmW3ulL0d/D7s35QBIhQI12aBdSbwEWinLaWE1XIKKgi21AChOzSCLJx2fF/6ao25XCGMySa2dREzBq4dEIy9lGst59rhSDnk0N8eDq5P89t2v/HnuKvL67g+mElLn3spDj8KDAuXKIum12VcCl0ELJZ9r565w95dprKkqYVVQqTjDolb1J1pNiaimI5fjPLo8z9jIaRZN/wXAcl00fcZGTvPo8jxyOU5U02lJHrWqPyEu3j4yU2sU8Rs2oaijyUnMSY8zX3/LQslb5ehZ35z00OQkoajjN2xqXpmLt4/MCADLLuYd16QeuARNl2hUx5yyufLDBRZLPlbDZaHkcWXsAuZUBUVVCZou9cDFcU0su5hn+TtNPxm31mW2OJIkhoQsQ9ii1Qopl5dI5QxS0TQP52b548cJhK+hCIVGq07VMzHtucPnb5wYew4DePB4fLwn0+8ISRlqtUKEDI5ZRk1Ax5t57ly6TuHWHJoaJQjq1AMXyy4ePn/jxPFlxgth+una8eO2N5N3/Hn85rNk3795G0K4f3MSQgm/WcLx56k2CvmVIF61HJf14XsHc0FQGwha3ujHB/dz5uQpVBEdVtXYxNilk6/ctP8AzeDDzNesXiQAAAAASUVORK5CYII=" },
+        { id: 4, name: "lowPrayerBar", imgData: _bar_images_data_js__WEBPACK_IMPORTED_MODULE_0__.barImagesData.prayer_on },
         // Familiar health
-        { id: 5, name: "lowFamiliarBar", imgData: "iVBORw0KGgoAAAANSUhEUgAAAHAAAAAVCAYAAACe2WqiAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAAYAAAAAEAAABgAAAAAQAAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAABMz8BIJY/XoAAAAV9JREFUaEPt17FO20Acx/Gvz2c7jpS4tuUY0gEJnoVH6NCJnaFTXysvwIJArJGyhrAgllQZyGBw7AYfS6e7rUKKQf/PePpuP91JB0IIIf6TZx+szs9NXJZEWQbGoLRmX9e8bDaczmZOLw5L2QevDw9UiwW7pydoW96qCq+ueVuv7VT0gHOj7srS5EVBGAbQdShjUL5PMBoxvbl1enFYziBXJydmpBTR6wuxMfgAvo8/HnO2vHd6cVjOE5qmKXXb0rUtqmnw2hbTNPzd7exU9IAzYJ7nZGFI6HkoA+rfLQy0tlPRA86AXdfxLUkYxzE6DPB1gI4iBsOhnYoecAZ8nM/RSUJcFAzSlChLibOcQZLYqegBZ8BtVbFZLomOpwyn3xmWR8RFgdnv7VT0gDPgdRTRbLc8r1boyQSdZXTG8Lz+Y6eiBz7kW/D716Wxz4QQQgghhBBflQdw8fOHfAM+qXcNBGH+ywqSBwAAAABJRU5ErkJggg==" }
+        { id: 5, name: "lowFamiliarBar", imgData: _bar_images_data_js__WEBPACK_IMPORTED_MODULE_0__.barImagesData.familiar_health }
     ]
 };
 

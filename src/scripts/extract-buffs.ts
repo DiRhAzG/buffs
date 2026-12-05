@@ -1,5 +1,7 @@
 import { initCapturePanel } from './alt1-capture';
 import { addBuffNaming } from './buff-image-naming';
+import { createBarExtraction } from './extract-bars';
+import { addPixelEditor } from './pixel-editor';
 export interface BuffBox { x: number; y: number; size: number; color: string; }
 
 export function selectBuffCrops<T>(sources: T[][], selections: number[]): T[] {
@@ -100,6 +102,11 @@ export function initBuffExtractor(): void {
     const urlButton = document.getElementById('extractUrlButton') as HTMLButtonElement;
     let urls: string[] = [];
     let busy = false;
+    const mode = document.createElement('select');
+    mode.setAttribute('aria-label', 'Extraction mode');
+    mode.add(new Option('Buff icons (automatic border)', 'buff'));
+    mode.add(new Option('Bar locators (manual crop)', 'bar'));
+    document.getElementById('extract-content')!.prepend(mode);
     let captureActive = false;
     let capturedFiles: File[] = [];
     const captureHost = document.createElement('div');
@@ -110,15 +117,19 @@ export function initBuffExtractor(): void {
     }, () => !busy, active => {
         captureActive = active;
         input.disabled = urlButton.disabled = urlInput.disabled = active || busy;
+        mode.disabled = active || busy;
     });
     async function processImages(files: { name: string; file?: File; url?: string }[]) {
         if (busy) return;
         if (!files.length) return;
         busy = true;
+        mode.disabled = true;
         input.disabled = urlButton.disabled = urlInput.disabled = true;
         urls.forEach(url => URL.revokeObjectURL(url)); urls = [];
         results.textContent = '';
         results.onchange = null;
+        const barMode = mode.value === 'bar';
+        const barEditor = barMode ? createBarExtraction(results, url => urls.push(url)) : null;
         let count = 0;
         const sourceCrops: ImageData[][] = [];
         const selections: number[] = [];
@@ -137,6 +148,7 @@ export function initBuffExtractor(): void {
             skip.addEventListener('change', () => { selections[sourceIndex] = -1; });
             skipLabel.appendChild(skip); skipLabel.appendChild(document.createTextNode('Skip this image'));
             section.appendChild(skipLabel);
+            if (barMode) skipLabel.hidden = true;
             let source = '';
             try {
                 source = file.file ? URL.createObjectURL(file.file) : normalizeImgurUrl(file.url!);
@@ -158,6 +170,7 @@ export function initBuffExtractor(): void {
                 const canvas = document.createElement('canvas'); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
                 const context = canvas.getContext('2d')!;
                 context.drawImage(image, 0, 0);
+                if (barEditor) { barEditor.addSource(canvas, section, file.name); count++; continue; }
                 const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
                 const boxes = findBuffBoxes(pixels);
                 if (!boxes.length) throw new Error('No complete green or red buff border found. Use an original, unscaled PNG screenshot.');
@@ -211,6 +224,7 @@ export function initBuffExtractor(): void {
                 const link = document.createElement('a'); link.href = url; link.download = filename; link.textContent = `Download comparison · ${canvas.width} × ${canvas.height}`;
                 row.appendChild(preview); row.appendChild(link); section.appendChild(row);
                 addBuffNaming(row, link, filename);
+                addPixelEditor(section, pixels, link, preview);
                 const note = document.createElement('p');
                 note.textContent = `Compared ${crops.length} icons. Keeps the top 40% inside the border; differences and the lower interior are transparent.`;
                 if (!matching.some((value, index) => index % 4 === 3 && value > 0)) note.textContent += ' No visible pixels match across all icons.';
@@ -247,8 +261,10 @@ export function initBuffExtractor(): void {
             await renderComparison(groups[groupIndex], section, 'Automatic comparison · buff ' + (groupIndex + 1), 'buff_comparison_' + (groupIndex + 1) + '.png');
         }
         status.textContent = `${count} buff icon${count === 1 ? '' : 's'} extracted from ${files.length} image${files.length === 1 ? '' : 's'}.`;
+        if (barMode) status.textContent = `${count} images loaded. Select and add locator crops, then compare samples.`;
         busy = false;
         input.disabled = urlButton.disabled = urlInput.disabled = false; input.value = '';
+        mode.disabled = captureActive;
     }
     input.addEventListener('change', () => {
         capturedFiles = [];

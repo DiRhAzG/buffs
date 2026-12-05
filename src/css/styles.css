@@ -327,3 +327,14 @@ input[type="range"] {
 .buff-naming select { flex: 1; min-width: 100px; }
 .buff-naming input { width: 65px; }
 .buff-naming small { width: 100%; color: #aabac3; overflow-wrap: anywhere; }
+.bar-crop-scroll { overflow: auto; max-height: 220px; margin: 6px 0; border: 1px solid #49606b; }
+.bar-crop-scroll canvas { display: block; image-rendering: pixelated; cursor: crosshair; }
+.bar-extract-tools button, .bar-crop-controls button, .bar-extract-tools select, .bar-crop-controls select, #extract-content > select { padding: 5px; border: 1px solid #49606b; border-radius: 4px; background: #203843; color: #e8edf1; }
+.bar-sample-list { max-height: 160px; overflow: auto; }
+.bar-comparison img { image-rendering: pixelated; background: repeating-conic-gradient(#29404b 0% 25%, #142731 0% 50%) 0 0 / 8px 8px; }
+.pixel-editor { width: 100%; margin: 8px 0; }
+.pixel-editor summary { color: #f0d99d; cursor: pointer; }
+.pixel-editor-tools { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+.pixel-editor-tools button, .pixel-editor-tools select { padding: 4px; border: 1px solid #49606b; border-radius: 4px; background: #203843; color: #e8edf1; }
+.pixel-editor-scroll { overflow: auto; max-height: 270px; border: 1px solid #49606b; }
+.pixel-editor canvas { display: block; cursor: crosshair; touch-action: none; }

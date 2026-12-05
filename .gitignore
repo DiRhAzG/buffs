@@ -2,3 +2,4 @@ package-lock.json
 node_modules
 src/scripts/buff-images-data.js
 src/scripts/buff-font-data.js
+src/scripts/bar-images-data.js
