@@ -25318,7 +25318,7 @@ __webpack_require__.r(__webpack_exports__);
 const FONT_CHARACTERS = '0123456789mh';
 const FONT_TYPES = {
     buff: { label: 'Buff', characters: FONT_CHARACTERS, filename: 'buff_numbers.png', width: 6, height: 9 },
-    bar: { label: 'Bar', characters: '0123456789/mh', filename: 'bar_numbers.png', width: 6, height: 9 },
+    bar: { label: 'Bar', characters: '0123456789/', filename: 'bar_numbers.png', width: 6, height: 9 },
     familiar: { label: 'Familiar', characters: '0123456789/', filename: 'familiar_numbers.png', width: 7, height: 10 },
 };
 const fontCharacters = (project) => FONT_TYPES[project.fontType].characters;
@@ -25383,7 +25383,7 @@ function buildFontSheet(project) {
 }
 function findFontMatches(project, image) {
     const matches = [];
-    for (const char of FONT_CHARACTERS) {
+    for (const char of fontCharacters(project)) {
         if (!glyphReady(project, char))
             continue;
         const glyph = compareGlyph(project, char);
@@ -26536,7 +26536,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 // Generated from src/images/100%/*_numbers.png
 const buffFontData = "iVBORw0KGgoAAAANSUhEUgAAAEgAAAAJCAYAAACR6WqOAAAAAXNSR0IArs4c6QAAAmlJREFUSEulVs3rMVEUPsOUfO5k7WNnyXYWFBaK/0C2SiL/hjQlWVlZsJeiFIXlbO2QpbJSRvJx3+783jtd153L730tZO6ce85znvOcc0hAfRBCSJIkiT7Dv9lz/ExsaHtiZ+WH3KHt6Fg8X/QdFhex/4T7Ex7W7wsmERnP5xPZbDYJB/D7/XA8Hk3ynE4nyufz0O/3gSEVk2fc4ZHNEh6JREyy9/s93G43M4Yk/bghGImtz+eD1WoFg8EAisUiiW/EpTHj+Ha7HT0eDyEeIUG8REajEcpmswawRqOB6vU6sATRlVVVFWq12ovysN9yuQztdvujIkUArd7RuDudDiqVSkYcWp3RaBTW67UZf7FYIEVRzGeR8rAvTLDBrKIosFwu3xKhSRARlEwmYTabvd13uVxI13UuQQQAT8G4IM1m0xIPPRVwHvf7Hcmy/KJuXdchlUrBdDp980NUhv1sNhsUCoUMMmjCxuMxymQyP60Qj8dB07R/IugvWEPe3yqBAFFVFVWr1bfKb7dbCIfDxjmdDDvD6Hin0wl5PB7AI4GcHw4HFAgEPuJilGTmYpzjr0QiAfP5/H8IeuPm2xlEX5xMJiidTkMul4PhcGji2e12KBgMvuBj5xPxc71ekcPh+EgKHVc45EWz4psWE6lG0zQUi8WMIlhtIF6LFQoF6PV63CR5G9VqGfxW0dyFhQ/pCvHY5G2xT8FZP7IsGyR1u13ABLBJ0fY8xdDx3G43Op/PZmu2Wi2oVCq/Us3XCrLo65eZQhMkUgN5R5LHfwUul4vlFmPt8RIis8yqUDy14Pnj9XqFpIsKKmqxPyL48wEBY7piAAAAAElFTkSuQmCC";
-const barFontData = "iVBORw0KGgoAAAANSUhEUgAAAE4AAAAJCAYAAACc9xrJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsEAAA7BAbiRa+0AAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAA2XYBAOgDAADZdgEA6AMAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAAACMojeFEB6NgAAAhtJREFUSEutls1u4jAQxwcSwXJrOXLiaXgdTkgI8QCII9L2tn0HLtuHQNxbHoCINGlK7JjECcweGkfGHylh+5OQ8Mx4ZP89nhigJMs4iv8qCTtZfU1JKK1yxXFcm5eeUquf8xSLorD6byEMP76dL6+3MYQQdFxXSzCdTjUbAMB8PsfNZmP0EULQabdlH7puxxgLAND51at8vV4XxW88HuN6vbbOk3l+/mONcxzH6oM64Ti3V5qAEIIAYIw7+L7R7vsHoz2OY1W4/6Iocnx8fNDy5fn1vrbbrRYDANDp2A8NACAM3nE2m+kxiIjfTeY8swrXFEoJtkvhPM/TcuZ5rtnuIU0ZjkajKtdH9Fmb93K5XPlFQZ3PZ/M8zjm2Wq3KSWmiBXKeYbdbL64AEWvjKKVaxb28/K3GiIiTyQQBAJ6eftfmEkSRuVftdrvKHirC+cpNUdctxqq94taKu1U4AIDVamWNpZSi4+hX1fP2COUVc6V+GgR6K/g8Es3WlNfXN5T7W5JcFwy19DbGyjjGTjgcDo1BgqbCAQAcDl89rigKDIJ3DMMAoTwo9bRlOM+w3+9b/QLxsSqK+6+2XDCqUOrYyHK5rA26RziZwWBQzSWEoDw2sVgsrH616afpzzyVVKHUsRXGmDVQFi7PcySEYBRFeFTeYYTUv8tA+ThUZW/geLQ3c/kqCxjTN5qm5j3t919tQUYVSh0LxJr/AQZqoeJu30h7AAAAAElFTkSuQmCC";
+const barFontData = "iVBORw0KGgoAAAANSUhEUgAAAEIAAAAJCAYAAACGy/pHAAAACXBIWXMAAA7CAAAOwgEVKEqAAAABwUlEQVR4nK1WwY6CMBBFIbDeVo+e/Bp/x5OJBz/AeDRZb+s/eFk/wnh3/QAJLIhIrVhIZlO1WGnL4spLOLTTzkxfZx7VtBvOZwKaAkd8UtqexRGhzNfhcCj0i06x0k5IDGmavpSX7++e2x9FEeiGIWwaDAZSR8PhEJbLJSh91eu8DQzDVCZkvjUyW6NhAft6vR7M5/NSB5nNPpXrdF2/2ghRVwKfPE1YZnNcVzrvuo50nlZBjoiXkKYJNJvvgr8keTzXarWSxjTN2yUAAGQDBQg5K4l4FghFUL8RYdu25ABJJXHiGEO328187YJ9sV9aEbVaLVuE0BFkRFhWMVkMlNgiO0JIqIjF4gv4/f1+/zKeTj9KxQwCea9vNpts3s8R4eYruWxFWCWJoJhMJlBIhC62hm1vgZW0wemR54mttw8vrfoS1utvyPSBAuMTdDqdSomgcJyrRlBl97wf8H0PGPHCbeRitVqtP2Mx8aYaof0TQgGMx+PKieDRbreBF15+LMNoNFLa8yIYx9X92jUKjHHhLTEiqJjRwwRBAGHuHRBFxe8CCl4sMRb1iCEM1eLGt849//v7hIEKpmz/dnttQx6/AQVVj8+f8JEAAAAASUVORK5CYII=";
 const familiarFontData = "iVBORw0KGgoAAAANSUhEUgAAAE0AAAAKCAYAAADxVNNkAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAYdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuOWxu2j4AAAC2ZVhJZklJKgAIAAAABQAaAQUAAQAAAEoAAAAbAQUAAQAAAFIAAAAoAQMAAQAAAAIAAAAxAQIAEAAAAFoAAABphwQAAQAAAGoAAAAAAAAAYAAAAAEAAABgAAAAAQAAAFBhaW50Lk5FVCA1LjEuOQADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlAAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAABMz8BIJY/XoAAAAs9JREFUSEudlk9L41AUxa9VItSVCCOFcVHUhUxBUNx1q9ClOxdddSfi1/ATiOtxnZ2rcRxBEOpGEMEuKhQabdqmaWhNazVT5cwmL7x/iY4/CDTv3PuanLx73yMKeX5+Rsd1we5lAGi1Xr+PXr+v1TzPw3A41Go88tyQ4DVGx3XxdzwGaeIZco7v+/A8TxmnUGu321otka2trdhJAWBmZkarrays4M/5OX6fnSn68vIyTNNE9f5e0RgAMD09Lehzc3Ngl2EYkdbr9aLf3xcWkE6nIcfv7e2hXC5HcU9PT9HvXC6Hk5MTXF9fK8+zubmJVquljCv0uQkZv05PhbF8Po8k0xgvLy+xehAEsZrOtCQmJyc/HUvh/N/m54Wc19dXMI0fJyLiDWdxAgCwuLQkCI1GQwn8jGmWZSXqPA3bjmJ504bDIR4eHtDpdJS5+Bd4fHxUdMZgMFC0w8NDZYzC/56PMZSIyHEcTExMiLkAMDs7KwzqVsVnTJMZDAZ4f3+PzZmamgJpVtr6+jp+5HIolUrocu0CAC4vL6P7+4SST6VSglatVtF2HMiGdj0PBwcHwpi8+thzRuhMG4cNlucrphERFQoF3N3dJebJpsmwPgYAa2trQpzcg+I2pa7nYXd3F6ZpKqvYtm0EQRD1c9lYBQDIZrNCkKMpja+axmC7KBKQcxjsI0JTSroPnJJ6His3vhfe3t4KMZlMBoZhYH9/Hzc3N6CYiiMKjwU7OzuCWL66UoLxgWn8DqeD33BWV1fBrmKxCADY2NhIzKfQ+O3tbSGuXq9/mKcze5SwaTGarabazxiVSiUS4pamzrSu19XG/i9IKE/5CFSr1bRxlLB7u66Lo6MjrSZjcxsU6foZ4+fxMXzfj5qu3ERJYxpXVQJMtywLQRBAfggdkEzzfR+j0Si6l48YdrMJx3G088atjIuLC+Eded7e3tDiDraxRoX8Aw8qsdlrES+nAAAAAElFTkSuQmCC";
 
 
@@ -26738,7 +26738,7 @@ let buffValues = "0123456789mh";
 
 let imgBarNumbers;
 let barNumbers = new _alt1_base_dist_imagedetect__WEBPACK_IMPORTED_MODULE_1__.ImageDataSet();
-let barValues = "0123456789/mh";
+let barValues = "0123456789/";
 
 let imgFamiliarNumbers;
 let familiarNumbers = new _alt1_base_dist_imagedetect__WEBPACK_IMPORTED_MODULE_1__.ImageDataSet();
@@ -27500,7 +27500,7 @@ let defaultSettings = [
     { name: "presetsTab", value: "true" },
     { name: "compareTab", value: "false" },
     { name: "fontTab", value: "false" },
-    { name: "extractTab", value: "true" },
+    { name: "extractTab", value: "false" },
     { name: "soundVolumeSlider", value: "0.2" },
     { name: "lowHealthSlider", value: "5000" },
     { name: "lowPrayerSlider", value: "200" },

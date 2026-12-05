@@ -2,7 +2,7 @@ export const FONT_CHARACTERS = '0123456789mh';
 export type FontType = 'buff' | 'bar' | 'familiar';
 export const FONT_TYPES = {
     buff: { label: 'Buff', characters: FONT_CHARACTERS, filename: 'buff_numbers.png', width: 6, height: 9 },
-    bar: { label: 'Bar', characters: '0123456789/mh', filename: 'bar_numbers.png', width: 6, height: 9 },
+    bar: { label: 'Bar', characters: '0123456789/', filename: 'bar_numbers.png', width: 6, height: 9 },
     familiar: { label: 'Familiar', characters: '0123456789/', filename: 'familiar_numbers.png', width: 7, height: 10 },
 };
 export const fontCharacters = (project: FontProject) => FONT_TYPES[project.fontType].characters;
@@ -61,7 +61,7 @@ export function buildFontSheet(project: FontProject): Uint8ClampedArray {
 }
 export function findFontMatches(project: FontProject, image: { width: number; height: number; data: ArrayLike<number> }): { char: string; x: number; y: number }[] {
     const matches: { char: string; x: number; y: number }[] = [];
-    for (const char of FONT_CHARACTERS) {
+    for (const char of fontCharacters(project)) {
         if (!glyphReady(project, char)) continue;
         const glyph = compareGlyph(project, char);
         const indices: number[] = [];

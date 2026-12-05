@@ -29,7 +29,7 @@ let defaultSettings = [
 	{ name: "presetsTab", value: "true" },
 	{ name: "compareTab", value: "false" },
 	{ name: "fontTab", value: "false" },
-	{ name: "extractTab", value: "true" },
+	{ name: "extractTab", value: "false" },
 	{ name: "soundVolumeSlider", value: "0.2" },
 	{ name: "lowHealthSlider", value: "5000" },
 	{ name: "lowPrayerSlider", value: "200" },

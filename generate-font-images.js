@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const fonts = [
     {name:'buff',characters:'0123456789mh'},
-    {name:'bar',characters:'0123456789/mh'},
+    {name:'bar',characters:'0123456789/'},
     {name:'familiar',characters:'0123456789/'},
 ];
 const lines = ['// Generated from src/images/100%/*_numbers.png'];

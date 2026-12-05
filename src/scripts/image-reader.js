@@ -9,7 +9,7 @@ let buffValues = "0123456789mh";
 
 let imgBarNumbers;
 let barNumbers = new ImageDataSet();
-let barValues = "0123456789/mh";
+let barValues = "0123456789/";
 
 let imgFamiliarNumbers;
 let familiarNumbers = new ImageDataSet();

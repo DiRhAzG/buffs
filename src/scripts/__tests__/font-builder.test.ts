@@ -54,7 +54,7 @@ it('tests recognition using opaque template pixels and reader tolerance without 
 it('exports bar and familiar sheets with the proper character counts and slash placement', () => {
     for (const type of ['bar', 'familiar'] as const) {
         const p = newFontProject(1, 1, type);
-        const chars = type === 'bar' ? '0123456789/mh' : '0123456789/';
+        const chars = '0123456789/';
         [...chars].forEach((char, index) => {
             const pixels = [index, 20, 30, 255];
             p.glyphs[char].samples = [{name:'a',pixels}, {name:'b',pixels:[...pixels]}];
@@ -70,4 +70,16 @@ it('loads legacy buff drafts and rejects unknown font types', () => {
     const legacy: any = newFontProject(); delete legacy.fontType;
     expect(parseFontProject(JSON.stringify(legacy)).fontType).toBe('buff');
     expect(() => parseFontProject(JSON.stringify({...legacy,fontType:'unknown'}))).toThrow('font type');
+});
+
+it('loads older bar drafts without timer letters and recognizes the slash', () => {
+    const p = newFontProject(1, 1, 'bar');
+    const pixels = [255, 255, 255, 255];
+    p.glyphs['/'].samples = [{name:'a', pixels}, {name:'b', pixels:[...pixels]}];
+    p.glyphs['m'] = {samples:[], ignored:[]};
+    p.glyphs['h'] = {samples:[], ignored:[]};
+    const loaded = parseFontProject(JSON.stringify(p));
+    expect(Object.keys(loaded.glyphs).join('')).toBe('0123456789/');
+    expect(loaded.glyphs['/']).toEqual(p.glyphs['/']);
+    expect(findFontMatches(loaded, {width:1, height:1, data:pixels})).toEqual([{char:'/', x:0, y:0}]);
 });

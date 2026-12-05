@@ -41,7 +41,7 @@ it('switches between separate drafts and preserves the original buff samples', (
     initFontBuilder();
     const select = document.getElementById('font-type') as HTMLSelectElement;
     select.value='bar'; select.dispatchEvent(new Event('change'));
-    expect(document.querySelectorAll('#font-characters button').length).toBe(13);
+    expect(document.querySelectorAll('#font-characters button').length).toBe(11);
     expect(document.getElementById('font-export')!.textContent).toBe('Export bar_numbers.png');
     (document.getElementById('font-width') as HTMLInputElement).value='8';
     document.getElementById('font-size')!.click();
