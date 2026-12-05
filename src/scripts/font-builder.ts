@@ -8,14 +8,14 @@ import { initCapturePanel } from './alt1-capture';
 export function initFontBuilder(): void {
     const root = document.getElementById('font-content')!;
     root.innerHTML = `
-        <label>Font type <select id="font-type"><option value="buff">Buff</option><option value="bar">Bar</option><option value="familiar">Familiar</option></select></label>
-        <div class="font-actions"><button id="font-save">Save project</button><label>Load project<input id="font-load" type="file" accept=".json" hidden></label><button id="font-clear">Clear</button></div>
+        <div class="font-actions font-toolbar"><label>Font type <select id="font-type"><option value="buff">Buff</option><option value="bar">Bar</option><option value="familiar">Familiar</option></select></label>
+        <button id="font-save">Save project</button><label>Load project<input id="font-load" type="file" accept=".json" hidden></label><button id="font-clear">Clear</button></div>
         <p id="font-status" role="status"></p>
         <div class="font-actions"><label>Cell W <input id="font-width" type="number" min="1" max="32" value="6"></label><label>H <input id="font-height" type="number" min="1" max="32" value="9"></label><button id="font-size">Set size</button></div>
         <div id="font-characters" aria-label="Character checklist"></div>
         <label class="font-upload"><input aria-label="Add screenshots" id="font-files" type="file" accept="image/png" multiple></label>
-        <select id="font-source" aria-label="Source screenshot"></select>
-        <div class="font-actions"><label>Zoom <select id="font-zoom"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label><label>X <input id="font-x" type="number" min="0" value="0"></label><label>Y <input id="font-y" type="number" min="0" value="0"></label></div>
+        <div class="font-actions font-source-toolbar" id="font-source-toolbar"><select id="font-source" aria-label="Source screenshot"></select>
+        <label>Zoom <select id="font-zoom"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label><label>X <input id="font-x" type="number" min="0" value="0"></label><label>Y <input id="font-y" type="number" min="0" value="0"></label></div>
         <div class="font-source-scroll"><div class="font-image-grid"><canvas id="font-canvas" aria-label="Screenshot crop selector"></canvas></div></div>
         <button id="font-add">Add sample for 0</button>
         <div id="font-samples"></div>
@@ -40,7 +40,7 @@ export function initFontBuilder(): void {
     let character = '0';
     const sources: { name: string; canvas: HTMLCanvasElement }[] = [];
     const captureHost = document.createElement('div');
-    el('font-source').before(captureHost);
+    el('font-source-toolbar').before(captureHost);
     initCapturePanel(captureHost, async files => {
         for (const file of files) {
             const canvas = await loadImage(file);
@@ -128,7 +128,7 @@ export function initFontBuilder(): void {
         if (!current || !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x + project.width > current.canvas.width || y + project.height > current.canvas.height) { status('Position the entire cell inside the screenshot.'); return; }
         if (project.glyphs[character].samples.length >= 100) { status('Maximum 100 samples per character.'); return; }
         const pixels = Array.from(current.canvas.getContext('2d')!.getImageData(x, y, project.width, project.height).data);
-        project.glyphs[character].samples.push({ name: `${current.name} (${x}, ${y})`, pixels }); status('Sample added. Select another screenshot or position for the next sample.'); save(); render();
+        project.glyphs[character].samples.push({ name: `${current.name} (${x}, ${y})`, pixels }); status(''); save(); render();
     };
     el('font-preview').onclick = event => {
         const canvas = el<HTMLCanvasElement>('font-preview'), rect = canvas.getBoundingClientRect();
@@ -171,7 +171,7 @@ export function initFontBuilder(): void {
         const matches = findFontMatches(project, pixels);
         const readings = groupFontMatches(matches, project.width);
         const output = el('font-test-result');
-        output.textContent = FONT_TYPES[project.fontType].label + ': ' + (readings.length ? readings.map(r => r.text + ' (' + r.x + ', ' + r.y + ')').join('; ') : 'No numbers found.');
+        output.textContent = readings.length ? readings.map(r => r.text).join(' ') : 'No numbers found.';
         if (matches.length === 500) output.appendChild(document.createTextNode(' Match limit reached; results may be incomplete.'));
         const canvas = document.createElement('canvas'); paint(canvas, pixels.data, pixels.width, pixels.height, 4); output.appendChild(canvas);
     }
@@ -187,7 +187,7 @@ export function initFontBuilder(): void {
             if (region.width * region.height > 100000) throw new Error('Choose a smaller number area (under 100,000 pixels).');
             if (![...fontCharacters(project)].some(c => glyphReady(project, c))) throw new Error('Add at least two samples for a character before testing this font.');
             showRecognition(a1lib.capture(region.x, region.y, region.width, region.height));
-            status(FONT_TYPES[project.fontType].label + ' read from selected area. Positions are relative to the area; ? means ambiguous characters.');
+            status('');
         } catch (error) { el('font-test-result').textContent = ''; status((error as Error).message); }
     };
     el('font-test').addEventListener('change', async () => {

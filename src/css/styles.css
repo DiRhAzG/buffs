@@ -300,7 +300,9 @@ input[type="range"] {
 #font-characters { display: grid; grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 3px; margin: 8px 0; }
 #font-characters [aria-pressed="true"] { border-color: #ffdc72; color: #ffdc72; }
 .font-upload input { display: block; width: 100%; }
-#font-source { width: 100%; margin: 6px 0; }
+#font-source { flex: 1; width: 0; min-width: 60px; margin: 0; }
+.font-source-toolbar { flex-wrap: nowrap; }
+.font-source-toolbar > label { flex-shrink: 0; white-space: nowrap; }
 .font-source-scroll { overflow: auto; max-height: 40vh; border: 1px solid #49606b; margin-bottom: 7px; }
 #font-content canvas { image-rendering: pixelated; background: repeating-conic-gradient(#29404b 0% 25%, #142731 0% 50%) 0 0 / 12px 12px; }
 .font-image-grid { position: relative; display: inline-block; vertical-align: top; }
