@@ -1,3 +1,6 @@
+import * as a1lib from '@alt1/base';
+import { validateCaptureRegion } from './alt1-capture';
+import { groupFontMatches } from './font-recognition';
 import { validTolerance } from './pixel-tolerance';
 import { FONT_TYPES, FontType, fontCharacters, FontProject, newFontProject, parseFontProject, compareGlyph, glyphReady, buildFontSheet, findFontMatches } from './font-builder-model';
 import { initCapturePanel } from './alt1-capture';
@@ -5,27 +8,24 @@ import { initCapturePanel } from './alt1-capture';
 export function initFontBuilder(): void {
     const root = document.getElementById('font-content')!;
     root.innerHTML = `
-        <label>Font type <select id="font-type"><option value="buff">Buff</option><option value="bar">Bar</option><option value="familiar">Familiar</option></select></label><p>Build characters from aligned samples on different backgrounds. Changing/translucent pixels become transparent.</p>
+        <label>Font type <select id="font-type"><option value="buff">Buff</option><option value="bar">Bar</option><option value="familiar">Familiar</option></select></label>
         <div class="font-actions"><button id="font-save">Save project</button><label>Load project<input id="font-load" type="file" accept=".json" hidden></label><button id="font-clear">Clear</button></div>
         <p id="font-status" role="status"></p>
         <div class="font-actions"><label>Cell W <input id="font-width" type="number" min="1" max="32" value="6"></label><label>H <input id="font-height" type="number" min="1" max="32" value="9"></label><button id="font-size">Set size</button></div>
-        <label>Comparison tolerance <input id="font-tolerance" type="number" min="0" max="255" step="1" value="0"></label><p class="settings-help">Maximum RGB difference across all samples (inclusive). 0 = exact. Transparency must match.</p>
+        <label>Comparison tolerance <input id="font-tolerance" type="number" min="0" max="255" step="1" value="0"></label>
         <div id="font-characters" aria-label="Character checklist"></div>
-        <label class="font-upload">Add screenshots <input id="font-files" type="file" accept="image/png" multiple></label>
+        <label class="font-upload"><input aria-label="Add screenshots" id="font-files" type="file" accept="image/png" multiple></label>
         <select id="font-source" aria-label="Source screenshot"></select>
         <div class="font-actions"><label>Zoom <select id="font-zoom"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label><label>X <input id="font-x" type="number" min="0" value="0"></label><label>Y <input id="font-y" type="number" min="0" value="0"></label></div>
-        <p class="settings-help">Click the top-left of a character cell. Use X/Y to adjust by one pixel. Keep the same baseline and padding in every sample.</p>
         <div class="font-source-scroll"><div class="font-image-grid"><canvas id="font-canvas" aria-label="Screenshot crop selector"></canvas></div></div>
         <button id="font-add">Add sample for 0</button>
         <div id="font-samples"></div>
         <h3 id="font-preview-title">0 · compared pixels</h3>
         <canvas id="font-preview" aria-label="Click a pixel to ignore or restore it"></canvas>
-        <p class="settings-help">Click preview pixels to ignore/restore them. Use different backgrounds: identical background pixels also match.</p>
         <button id="font-reset-mask">Reset ignored pixels</button>
         <p id="font-progress"></p><button id="font-export">Export buff_numbers.png</button>
-        <p class="settings-help">Save the PNG in src/images/100%/ and rebuild. Cell size is inferred automatically. Save a project to keep your samples for later edits.</p>
-        <h3>Test recognition</h3><label>New screenshot <input id="font-test" type="file" accept="image/png"></label>
-        <p class="settings-help">Tests completed characters with the reader’s pixel tolerance. Multiple matches can reveal ambiguous templates.</p><div id="font-test-result"></div>`;
+        <h3>Test recognition</h3><button type="button" id="font-read-area">Read selected area</button><label>New screenshot <input id="font-test" type="file" accept="image/png"></label>
+        <div id="font-test-result"></div>`;
     const el = <T extends HTMLElement>(id: string) => root.querySelector<T>('#' + id)!;
     const status = (text: string) => { el('font-status').textContent = text; };
     const storageKey = (type: FontType) => type === 'buff' ? 'buffFontBuilder' : type + 'FontBuilder';
@@ -168,15 +168,35 @@ export function initFontBuilder(): void {
             canvas.toBlob(blob => { if (blob) download(blob, filename); else status('Could not export PNG.'); }, 'image/png');
         } catch (error) { status((error as Error).message); }
     };
+    function showRecognition(pixels: ImageData) {
+        const matches = findFontMatches(project, pixels);
+        const readings = groupFontMatches(matches, project.width);
+        const output = el('font-test-result');
+        output.textContent = FONT_TYPES[project.fontType].label + ': ' + (readings.length ? readings.map(r => r.text + ' (' + r.x + ', ' + r.y + ')').join('; ') : 'No numbers found.');
+        if (matches.length === 500) output.appendChild(document.createTextNode(' Match limit reached; results may be incomplete.'));
+        const canvas = document.createElement('canvas'); paint(canvas, pixels.data, pixels.width, pixels.height, 4); output.appendChild(canvas);
+    }
+    el('font-read-area').onclick = () => {
+        try {
+            const alt = (window as any).alt1;
+            if (!alt) throw new Error('Open the app in Alt1 to read the selected area.');
+            if (!alt.permissionPixel) throw new Error('Enable pixel permission for this app in Alt1.');
+            if (!alt.rsLinked) throw new Error('Link Alt1 to RuneScape first.');
+            const value = (name: string) => Number(captureHost.querySelector<HTMLInputElement>('[data-field="' + name + '"]')!.value);
+            const region = {x:value('x'), y:value('y'), width:value('width'), height:value('height')};
+            validateCaptureRegion(region, alt.rsWidth, alt.rsHeight);
+            if (region.width * region.height > 100000) throw new Error('Choose a smaller number area (under 100,000 pixels).');
+            if (![...fontCharacters(project)].some(c => glyphReady(project, c))) throw new Error('Add at least two samples for a character before testing this font.');
+            showRecognition(a1lib.capture(region.x, region.y, region.width, region.height));
+            status(FONT_TYPES[project.fontType].label + ' read from selected area. Positions are relative to the area; ? means ambiguous characters.');
+        } catch (error) { el('font-test-result').textContent = ''; status((error as Error).message); }
+    };
     el('font-test').addEventListener('change', async () => {
         const input = el<HTMLInputElement>('font-test'), file = input.files?.[0]; if (!file) return;
         try {
             const canvas = await loadImage(file);
-            if (canvas.width * canvas.height > 100000) throw new Error('Use a cropped timer screenshot under 100,000 pixels for testing.');
-            const matches = findFontMatches(project, canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height));
-            const output = el('font-test-result'); output.textContent = matches.length ? matches.map(m => `${m.char} at (${m.x}, ${m.y})`).join('; ') : 'No matches. Add more samples, check alignment, or remove background pixels.';
-            if (matches.length === 500) output.appendChild(document.createTextNode(' Result limit reached; templates may be too sparse.'));
-            canvas.style.width = canvas.width * 4 + 'px'; canvas.style.imageRendering = 'pixelated'; output.appendChild(canvas);
+            if (canvas.width * canvas.height > 100000) throw new Error('Use a cropped number screenshot under 100,000 pixels for testing.');
+            showRecognition(canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height));
         } catch (error) { status((error as Error).message); } finally { input.value = ''; }
     });
     el('font-type').addEventListener('change', () => {
