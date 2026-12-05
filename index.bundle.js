@@ -24754,7 +24754,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "createBarExtraction": () => (/* binding */ createBarExtraction),
 /* harmony export */   "validBarCrop": () => (/* binding */ validBarCrop)
 /* harmony export */ });
-/* harmony import */ var _pixel_editor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./pixel-editor */ "./scripts/pixel-editor.ts");
+/* harmony import */ var _pixel_tolerance__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./pixel-tolerance */ "./scripts/pixel-tolerance.ts");
+/* harmony import */ var _pixel_editor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./pixel-editor */ "./scripts/pixel-editor.ts");
+
 
 const BAR_TARGETS = [
     { label: 'Health', filename: 'health.png' },
@@ -24765,7 +24767,7 @@ const BAR_TARGETS = [
 function validBarCrop(x, y, w, h, width, height) {
     return [x, y, w, h].every(Number.isInteger) && x >= 0 && y >= 0 && w > 0 && h > 0 && w <= 128 && h <= 128 && x + w <= width && y + h <= height;
 }
-function compareBarSamples(samples) {
+function compareBarSamples(samples, tolerance = 0) {
     if (samples.length < 2)
         throw new Error('Add at least two aligned samples.');
     const first = samples[0];
@@ -24773,7 +24775,7 @@ function compareBarSamples(samples) {
         throw new Error('Use the same crop width and height for every sample.');
     const out = new Uint8ClampedArray(first.data);
     for (let i = 0; i < out.length; i += 4)
-        if (first.data[i + 3] !== 255 || samples.some(s => [0, 1, 2, 3].some(c => s.data[i + c] !== first.data[i + c])))
+        if (first.data[i + 3] !== 255 || !(0,_pixel_tolerance__WEBPACK_IMPORTED_MODULE_0__.pixelsWithinTolerance)(samples.map(s => s.data), i, tolerance))
             out.fill(0, i, i + 4);
     if (!out.some((v, i) => i % 4 === 3 && v > 0))
         throw new Error('No matching pixels remain. Check alignment or select a more stable part of the bar.');
@@ -24782,7 +24784,7 @@ function compareBarSamples(samples) {
 function createBarExtraction(host, registerUrl) {
     const heading = document.createElement('div');
     heading.className = 'bar-extract-tools';
-    heading.innerHTML = '<h3>Bar locator</h3><p>Crop a stable icon or corner, avoiding the changing fill and numbers. Use matching crop sizes across screenshots.</p><select aria-label="Bar image name"></select><p>Yellow = locator crop. Cyan = the current reader area (125 × 27, starting 5 pixels left/up). Position the locator so that area includes the bar numbers.</p><button type="button">Compare samples</button><p role="status"></p><div class="bar-sample-list"></div><div class="bar-comparison"></div><p>Save the PNG in src/images/100%/ and rebuild. No top-40% mask is applied.</p>';
+    heading.innerHTML = '<h3>Bar locator</h3><p>Crop a stable icon or corner, avoiding the changing fill and numbers. Use matching crop sizes across screenshots.</p><select aria-label="Bar image name"></select><p>Yellow = locator crop. Cyan = the current reader area (125 × 27, starting 5 pixels left/up). Position the locator so that area includes the bar numbers.</p><label>Comparison tolerance <input class="bar-tolerance" type="number" min="0" max="255" step="1" value="0"></label><p>0 = exact; maximum RGB difference across all samples, inclusive. Compare again to apply changes and reset pixel edits.</p><button type="button">Compare samples</button><p role="status"></p><div class="bar-sample-list"></div><div class="bar-comparison"></div><p>Save the PNG in src/images/100%/ and rebuild. No top-40% mask is applied.</p>';
     host.appendChild(heading);
     const target = heading.querySelector('select');
     BAR_TARGETS.forEach(t => target.add(new Option(t.label, t.filename)));
@@ -24812,13 +24814,16 @@ function createBarExtraction(host, registerUrl) {
         parent.appendChild(img);
         parent.appendChild(link);
         if (parent === comparison)
-            (0,_pixel_editor__WEBPACK_IMPORTED_MODULE_0__.addPixelEditor)(parent, pixels, link, img);
+            (0,_pixel_editor__WEBPACK_IMPORTED_MODULE_1__.addPixelEditor)(parent, pixels, link, img);
     }
     const compare = heading.querySelector('button');
     compare.onclick = async () => {
         compare.disabled = true;
         try {
-            const data = compareBarSamples(samples.map(s => s.pixels));
+            const tolerance = Number(heading.querySelector('.bar-tolerance').value);
+            if (!(0,_pixel_tolerance__WEBPACK_IMPORTED_MODULE_0__.validTolerance)(tolerance))
+                throw new Error('Tolerance must be a whole number from 0 to 255.');
+            const data = compareBarSamples(samples.map(s => s.pixels), tolerance);
             const pixels = new ImageData(samples[0].pixels.width, samples[0].pixels.height);
             pixels.data.set(data);
             comparison.textContent = '';
@@ -24899,10 +24904,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "normalizeImgurUrl": () => (/* binding */ normalizeImgurUrl),
 /* harmony export */   "selectBuffCrops": () => (/* binding */ selectBuffCrops)
 /* harmony export */ });
-/* harmony import */ var _alt1_capture__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./alt1-capture */ "./scripts/alt1-capture.ts");
-/* harmony import */ var _buff_image_naming__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./buff-image-naming */ "./scripts/buff-image-naming.ts");
-/* harmony import */ var _extract_bars__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./extract-bars */ "./scripts/extract-bars.ts");
-/* harmony import */ var _pixel_editor__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./pixel-editor */ "./scripts/pixel-editor.ts");
+/* harmony import */ var _pixel_tolerance__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./pixel-tolerance */ "./scripts/pixel-tolerance.ts");
+/* harmony import */ var _alt1_capture__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./alt1-capture */ "./scripts/alt1-capture.ts");
+/* harmony import */ var _buff_image_naming__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./buff-image-naming */ "./scripts/buff-image-naming.ts");
+/* harmony import */ var _extract_bars__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./extract-bars */ "./scripts/extract-bars.ts");
+/* harmony import */ var _pixel_editor__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./pixel-editor */ "./scripts/pixel-editor.ts");
+
 
 
 
@@ -24939,7 +24946,7 @@ function keepTopInterior(data, width, height) {
     }
     return result;
 }
-function matchingBuffPixels(images) {
+function matchingBuffPixels(images, tolerance = 0) {
     if (images.length < 2)
         throw new Error('Choose at least two images to compare.');
     const first = images[0];
@@ -24947,10 +24954,9 @@ function matchingBuffPixels(images) {
         throw new Error('Comparison requires icons of the same size. Individual crops are still available.');
     }
     const result = new Uint8ClampedArray(first.data);
-    // Compare uses variance 1 with strict bounds: all four integer channels must match exactly.
+    // Preserve the first sample color when every sample is within the inclusive tolerance.
     for (let i = 0; i < result.length; i += 4) {
-        if (images.some(image => image.data[i] !== first.data[i] || image.data[i + 1] !== first.data[i + 1] ||
-            image.data[i + 2] !== first.data[i + 2] || image.data[i + 3] !== first.data[i + 3])) {
+        if (!(0,_pixel_tolerance__WEBPACK_IMPORTED_MODULE_0__.pixelsWithinTolerance)(images.map(image => image.data), i, tolerance)) {
             result.fill(0, i, i + 4);
         }
     }
@@ -25030,7 +25036,7 @@ function initBuffExtractor() {
     let capturedFiles = [];
     const captureHost = document.createElement('div');
     document.getElementById('extract-content').insertBefore(captureHost, input.parentElement === document.getElementById('extract-content') ? input : results);
-    (0,_alt1_capture__WEBPACK_IMPORTED_MODULE_0__.initCapturePanel)(captureHost, async (files) => {
+    (0,_alt1_capture__WEBPACK_IMPORTED_MODULE_1__.initCapturePanel)(captureHost, async (files) => {
         capturedFiles = [...capturedFiles, ...files].slice(-30);
         await processImages(capturedFiles.map(file => ({ name: file.name, file })));
     }, () => !busy, active => {
@@ -25051,7 +25057,7 @@ function initBuffExtractor() {
         results.textContent = '';
         results.onchange = null;
         const barMode = mode.value === 'bar';
-        const barEditor = barMode ? (0,_extract_bars__WEBPACK_IMPORTED_MODULE_2__.createBarExtraction)(results, url => urls.push(url)) : null;
+        const barEditor = barMode ? (0,_extract_bars__WEBPACK_IMPORTED_MODULE_3__.createBarExtraction)(results, url => urls.push(url)) : null;
         let count = 0;
         const sourceCrops = [];
         const selections = [];
@@ -25148,7 +25154,7 @@ function initBuffExtractor() {
                     row.appendChild(link);
                     section.appendChild(row);
                     count++;
-                    (0,_buff_image_naming__WEBPACK_IMPORTED_MODULE_1__.addBuffNaming)(row, link, link.download);
+                    (0,_buff_image_naming__WEBPACK_IMPORTED_MODULE_2__.addBuffNaming)(row, link, link.download);
                     fileCrops.push(cropPixels);
                 }
             }
@@ -25171,7 +25177,7 @@ function initBuffExtractor() {
             message.textContent = error instanceof Error ? error.message : 'Could not group the extracted buffs.';
             results.appendChild(message);
         }
-        async function renderComparison(crops, section, label, filename) {
+        async function renderComparison(crops, section, label, filename, tolerance = 0) {
             var _a;
             const oldUrl = (_a = section.querySelector('a')) === null || _a === void 0 ? void 0 : _a.href;
             if (oldUrl) {
@@ -25182,8 +25188,32 @@ function initBuffExtractor() {
             const title = document.createElement('h3');
             title.textContent = label;
             section.appendChild(title);
+            const control = document.createElement('label');
+            control.textContent = 'Comparison tolerance ';
+            const field = document.createElement('input');
+            field.type = 'number';
+            field.min = '0';
+            field.max = '255';
+            field.step = '1';
+            field.value = String(tolerance);
+            field.setAttribute('aria-label', 'Comparison tolerance');
+            control.appendChild(field);
+            section.appendChild(control);
+            const help = document.createElement('p');
+            help.className = 'settings-help';
+            help.textContent = '0 = exact; maximum RGB difference across all samples, inclusive. Changing tolerance rebuilds the result and resets pixel edits.';
+            section.appendChild(help);
+            field.onchange = async () => {
+                const value = Number(field.value);
+                if (!(0,_pixel_tolerance__WEBPACK_IMPORTED_MODULE_0__.validTolerance)(value)) {
+                    field.value = String(tolerance);
+                    return;
+                }
+                field.disabled = true;
+                await renderComparison(crops, section, label, filename, value);
+            };
             try {
-                const matching = keepTopInterior(matchingBuffPixels(crops), crops[0].width, crops[0].height);
+                const matching = keepTopInterior(matchingBuffPixels(crops, tolerance), crops[0].width, crops[0].height);
                 const canvas = document.createElement('canvas');
                 canvas.width = crops[0].width;
                 canvas.height = crops[0].height;
@@ -25208,8 +25238,8 @@ function initBuffExtractor() {
                 row.appendChild(preview);
                 row.appendChild(link);
                 section.appendChild(row);
-                (0,_buff_image_naming__WEBPACK_IMPORTED_MODULE_1__.addBuffNaming)(row, link, filename);
-                (0,_pixel_editor__WEBPACK_IMPORTED_MODULE_3__.addPixelEditor)(section, pixels, link, preview);
+                (0,_buff_image_naming__WEBPACK_IMPORTED_MODULE_2__.addBuffNaming)(row, link, filename);
+                (0,_pixel_editor__WEBPACK_IMPORTED_MODULE_4__.addPixelEditor)(section, pixels, link, preview);
                 const note = document.createElement('p');
                 note.textContent = `Compared ${crops.length} icons. Keeps the top 40% inside the border; differences and the lower interior are transparent.`;
                 if (!matching.some((value, index) => index % 4 === 3 && value > 0))
@@ -25315,6 +25345,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "newFontProject": () => (/* binding */ newFontProject),
 /* harmony export */   "parseFontProject": () => (/* binding */ parseFontProject)
 /* harmony export */ });
+/* harmony import */ var _pixel_tolerance__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./pixel-tolerance */ "./scripts/pixel-tolerance.ts");
+
 const FONT_CHARACTERS = '0123456789mh';
 const FONT_TYPES = {
     buff: { label: 'Buff', characters: FONT_CHARACTERS, filename: 'buff_numbers.png', width: 6, height: 9 },
@@ -25326,10 +25358,10 @@ function newFontProject(width = 6, height = 9, fontType = 'buff') {
     const glyphs = {};
     for (const character of FONT_TYPES[fontType].characters)
         glyphs[character] = { samples: [], ignored: [] };
-    return { version: 1, fontType, width, height, glyphs };
+    return { version: 1, tolerance: 0, fontType, width, height, glyphs };
 }
 function parseFontProject(text) {
-    var _a;
+    var _a, _b;
     const value = JSON.parse(text);
     if ((value === null || value === void 0 ? void 0 : value.version) !== 1 || !Number.isInteger(value.width) || !Number.isInteger(value.height) ||
         value.width < 1 || value.width > 32 || value.height < 1 || value.height > 32)
@@ -25338,8 +25370,11 @@ function parseFontProject(text) {
     if (!['buff', 'bar', 'familiar'].includes(fontType))
         throw new Error('Invalid font type.');
     const clean = newFontProject(value.width, value.height, fontType);
+    clean.tolerance = (_a = value.tolerance) !== null && _a !== void 0 ? _a : 0;
+    if (!(0,_pixel_tolerance__WEBPACK_IMPORTED_MODULE_0__.validTolerance)(clean.tolerance))
+        throw new Error('Tolerance must be a whole number from 0 to 255.');
     for (const char of fontCharacters(clean)) {
-        const glyph = (_a = value.glyphs) === null || _a === void 0 ? void 0 : _a[char];
+        const glyph = (_b = value.glyphs) === null || _b === void 0 ? void 0 : _b[char];
         if (!glyph || !Array.isArray(glyph.samples) || glyph.samples.length > 100 || !Array.isArray(glyph.ignored) ||
             glyph.ignored.some((n) => !Number.isInteger(n) || n < 0 || n >= value.width * value.height))
             throw new Error('Invalid character samples.');
@@ -25353,6 +25388,7 @@ function parseFontProject(text) {
     return clean;
 }
 function compareGlyph(project, character) {
+    var _a;
     const { samples, ignored } = project.glyphs[character];
     const result = new Uint8ClampedArray(project.width * project.height * 4);
     if (!samples.length)
@@ -25360,7 +25396,7 @@ function compareGlyph(project, character) {
     for (let i = 0; i < result.length; i += 4) {
         if (ignored.includes(i / 4) || samples[0].pixels[i + 3] !== 255)
             continue;
-        if (samples.every(sample => [0, 1, 2, 3].every(channel => sample.pixels[i + channel] === samples[0].pixels[i + channel]))) {
+        if ((0,_pixel_tolerance__WEBPACK_IMPORTED_MODULE_0__.pixelsWithinTolerance)(samples.map(sample => sample.pixels), i, (_a = project.tolerance) !== null && _a !== void 0 ? _a : 0)) {
             result.set(samples[0].pixels.slice(i, i + 4), i);
         }
     }
@@ -25421,8 +25457,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "initFontBuilder": () => (/* binding */ initFontBuilder)
 /* harmony export */ });
-/* harmony import */ var _font_builder_model__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./font-builder-model */ "./scripts/font-builder-model.ts");
-/* harmony import */ var _alt1_capture__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./alt1-capture */ "./scripts/alt1-capture.ts");
+/* harmony import */ var _pixel_tolerance__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./pixel-tolerance */ "./scripts/pixel-tolerance.ts");
+/* harmony import */ var _font_builder_model__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./font-builder-model */ "./scripts/font-builder-model.ts");
+/* harmony import */ var _alt1_capture__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./alt1-capture */ "./scripts/alt1-capture.ts");
+
 
 
 function initFontBuilder() {
@@ -25432,6 +25470,7 @@ function initFontBuilder() {
         <div class="font-actions"><button id="font-save">Save project</button><label>Load project<input id="font-load" type="file" accept=".json" hidden></label><button id="font-clear">Clear</button></div>
         <p id="font-status" role="status"></p>
         <div class="font-actions"><label>Cell W <input id="font-width" type="number" min="1" max="32" value="6"></label><label>H <input id="font-height" type="number" min="1" max="32" value="9"></label><button id="font-size">Set size</button></div>
+        <label>Comparison tolerance <input id="font-tolerance" type="number" min="0" max="255" step="1" value="0"></label><p class="settings-help">Maximum RGB difference across all samples (inclusive). 0 = exact. Transparency must match.</p>
         <div id="font-characters" aria-label="Character checklist"></div>
         <label class="font-upload">Add screenshots <input id="font-files" type="file" accept="image/png" multiple></label>
         <select id="font-source" aria-label="Source screenshot"></select>
@@ -25457,14 +25496,14 @@ function initFontBuilder() {
             return drafts[type];
         const saved = localStorage.getItem(storageKey(type));
         if (saved) {
-            const parsed = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.parseFontProject)(saved);
+            const parsed = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.parseFontProject)(saved);
             if (parsed.fontType !== type)
                 throw new Error('Saved draft has the wrong font type.');
             return parsed;
         }
-        return (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.newFontProject)(_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[type].width, _font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[type].height, type);
+        return (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.newFontProject)(_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.FONT_TYPES[type].width, _font_builder_model__WEBPACK_IMPORTED_MODULE_1__.FONT_TYPES[type].height, type);
     }
-    let project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.newFontProject)();
+    let project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.newFontProject)();
     try {
         project = loadDraft('buff');
     }
@@ -25475,7 +25514,7 @@ function initFontBuilder() {
     const sources = [];
     const captureHost = document.createElement('div');
     el('font-source').before(captureHost);
-    (0,_alt1_capture__WEBPACK_IMPORTED_MODULE_1__.initCapturePanel)(captureHost, async (files) => {
+    (0,_alt1_capture__WEBPACK_IMPORTED_MODULE_2__.initCapturePanel)(captureHost, async (files) => {
         for (const file of files) {
             const canvas = await loadImage(file);
             sources.push({ name: file.name, canvas });
@@ -25525,15 +25564,17 @@ function initFontBuilder() {
         ctx.strokeRect(number('font-x') + .5, number('font-y') + .5, project.width - 1, project.height - 1);
     };
     const render = () => {
+        var _a;
         el('font-type').value = project.fontType;
-        el('font-export').textContent = 'Export ' + _font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[project.fontType].filename;
+        el('font-tolerance').value = String((_a = project.tolerance) !== null && _a !== void 0 ? _a : 0);
+        el('font-export').textContent = 'Export ' + _font_builder_model__WEBPACK_IMPORTED_MODULE_1__.FONT_TYPES[project.fontType].filename;
         el('font-width').value = String(project.width);
         el('font-height').value = String(project.height);
         const checklist = el('font-characters');
         checklist.textContent = '';
-        for (const char of (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project)) {
+        for (const char of (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.fontCharacters)(project)) {
             const button = document.createElement('button');
-            button.textContent = char + ((0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.glyphReady)(project, char) ? ' ✓' : '');
+            button.textContent = char + ((0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.glyphReady)(project, char) ? ' ✓' : '');
             button.title = `${project.glyphs[char].samples.length} samples`;
             button.setAttribute('aria-pressed', String(char === character));
             button.onclick = () => { character = char; render(); };
@@ -25558,13 +25599,13 @@ function initFontBuilder() {
             row.appendChild(remove);
             samples.appendChild(row);
         });
-        const compared = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.compareGlyph)(project, character);
+        const compared = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.compareGlyph)(project, character);
         const retained = compared.filter((v, i) => i % 4 === 3 && v === 255).length;
         el('font-preview-title').textContent = `${character} · ${project.glyphs[character].samples.length} samples · ${retained} pixels retained`;
         paint(el('font-preview'), compared, project.width, project.height, 12);
-        const ready = [...(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project)].filter(char => (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.glyphReady)(project, char));
-        el('font-progress').textContent = `${ready.length}/${(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project).length} ready. Each needs two or more samples and retained pixels.`;
-        el('font-export').disabled = ready.length !== (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project).length;
+        const ready = [...(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.fontCharacters)(project)].filter(char => (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.glyphReady)(project, char));
+        el('font-progress').textContent = `${ready.length}/${(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.fontCharacters)(project).length} ready. Each needs two or more samples and retained pixels.`;
+        el('font-export').disabled = ready.length !== (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.fontCharacters)(project).length;
         el('font-test-result').textContent = '';
         draw();
     };
@@ -25641,9 +25682,20 @@ function initFontBuilder() {
         save();
         render();
     };
+    el('font-tolerance').addEventListener('change', () => {
+        const value = number('font-tolerance');
+        if (!(0,_pixel_tolerance__WEBPACK_IMPORTED_MODULE_0__.validTolerance)(value)) {
+            status('Tolerance must be a whole number from 0 to 255.');
+            render();
+            return;
+        }
+        project.tolerance = value;
+        save();
+        render();
+    });
     el('font-reset-mask').onclick = () => { project.glyphs[character].ignored = []; save(); render(); };
     el('font-size').onclick = () => {
-        if ([...(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project)].some(char => project.glyphs[char].samples.length)) {
+        if ([...(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.fontCharacters)(project)].some(char => project.glyphs[char].samples.length)) {
             status('Save your project, then Clear before changing cell dimensions.');
             render();
             return;
@@ -25653,12 +25705,12 @@ function initFontBuilder() {
             status('Cell dimensions must be whole numbers from 1 to 32.');
             return;
         }
-        project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.newFontProject)(width, height, project.fontType);
+        project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.newFontProject)(width, height, project.fontType);
         save();
         render();
     };
     el('font-clear').onclick = () => { if (window.confirm('Clear all font samples and masks? Save project first to keep a copy.')) {
-        project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.newFontProject)(project.width, project.height, project.fontType);
+        project = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.newFontProject)(project.width, project.height, project.fontType);
         save();
         render();
         status('Draft cleared.');
@@ -25672,9 +25724,9 @@ function initFontBuilder() {
         try {
             if (file.size > 8000000)
                 throw new Error('Project file is too large.');
-            const loaded = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.parseFontProject)(await file.text());
+            const loaded = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.parseFontProject)(await file.text());
             const target = loaded.fontType === project.fontType ? project : loadDraft(loaded.fontType);
-            if ([...(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(target)].some(char => target.glyphs[char].samples.length) && !window.confirm('Replace the ' + _font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[loaded.fontType].label + ' draft with this project?'))
+            if ([...(0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.fontCharacters)(target)].some(char => target.glyphs[char].samples.length) && !window.confirm('Replace the ' + _font_builder_model__WEBPACK_IMPORTED_MODULE_1__.FONT_TYPES[loaded.fontType].label + ' draft with this project?'))
                 return;
             save();
             project = loaded;
@@ -25692,9 +25744,9 @@ function initFontBuilder() {
     });
     el('font-export').onclick = () => {
         try {
-            const data = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.buildFontSheet)(project), canvas = document.createElement('canvas');
-            paint(canvas, data, project.width * (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.fontCharacters)(project).length, project.height);
-            const filename = _font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[project.fontType].filename;
+            const data = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.buildFontSheet)(project), canvas = document.createElement('canvas');
+            paint(canvas, data, project.width * (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.fontCharacters)(project).length, project.height);
+            const filename = _font_builder_model__WEBPACK_IMPORTED_MODULE_1__.FONT_TYPES[project.fontType].filename;
             canvas.toBlob(blob => { if (blob)
                 download(blob, filename);
             else
@@ -25713,7 +25765,7 @@ function initFontBuilder() {
             const canvas = await loadImage(file);
             if (canvas.width * canvas.height > 100000)
                 throw new Error('Use a cropped timer screenshot under 100,000 pixels for testing.');
-            const matches = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.findFontMatches)(project, canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height));
+            const matches = (0,_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.findFontMatches)(project, canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height));
             const output = el('font-test-result');
             output.textContent = matches.length ? matches.map(m => `${m.char} at (${m.x}, ${m.y})`).join('; ') : 'No matches. Add more samples, check alignment, or remove background pixels.';
             if (matches.length === 500)
@@ -25735,7 +25787,7 @@ function initFontBuilder() {
         try {
             project = loadDraft(type);
             character = '0';
-            status(_font_builder_model__WEBPACK_IMPORTED_MODULE_0__.FONT_TYPES[type].label + ' draft selected.');
+            status(_font_builder_model__WEBPACK_IMPORTED_MODULE_1__.FONT_TYPES[type].label + ' draft selected.');
         }
         catch (error) {
             status(error.message);
@@ -25854,6 +25906,36 @@ function addPixelEditor(host, pixels, link, preview) {
     zoom.onchange = () => render(false);
     render(false);
 }
+
+
+/***/ }),
+
+/***/ "./scripts/pixel-tolerance.ts":
+/*!************************************!*\
+  !*** ./scripts/pixel-tolerance.ts ***!
+  \************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "pixelsWithinTolerance": () => (/* binding */ pixelsWithinTolerance),
+/* harmony export */   "validTolerance": () => (/* binding */ validTolerance)
+/* harmony export */ });
+// Inclusive maximum channel spread across every sample, independent of sample order.
+function pixelsWithinTolerance(samples, offset, tolerance = 0) {
+    for (let c = 0; c < 4; c++) {
+        let low = 255, high = 0;
+        for (const sample of samples) {
+            low = Math.min(low, sample[offset + c]);
+            high = Math.max(high, sample[offset + c]);
+        }
+        if (high - low > (c === 3 ? 0 : tolerance))
+            return false;
+    }
+    return true;
+}
+function validTolerance(value) { return Number.isInteger(value) && value >= 0 && value <= 255; }
 
 
 /***/ }),

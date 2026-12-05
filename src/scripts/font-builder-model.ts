@@ -1,3 +1,4 @@
+import { pixelsWithinTolerance, validTolerance } from './pixel-tolerance';
 export const FONT_CHARACTERS = '0123456789mh';
 export type FontType = 'buff' | 'bar' | 'familiar';
 export const FONT_TYPES = {
@@ -8,11 +9,11 @@ export const FONT_TYPES = {
 export const fontCharacters = (project: FontProject) => FONT_TYPES[project.fontType].characters;
 export interface FontSample { name: string; pixels: number[]; }
 export interface FontGlyph { samples: FontSample[]; ignored: number[]; }
-export interface FontProject { version: 1; fontType: FontType; width: number; height: number; glyphs: { [character: string]: FontGlyph }; }
+export interface FontProject { version: 1; tolerance?: number; fontType: FontType; width: number; height: number; glyphs: { [character: string]: FontGlyph }; }
 export function newFontProject(width = 6, height = 9, fontType: FontType = 'buff'): FontProject {
     const glyphs: FontProject['glyphs'] = {};
     for (const character of FONT_TYPES[fontType].characters) glyphs[character] = { samples: [], ignored: [] };
-    return { version: 1, fontType, width, height, glyphs };
+    return { version: 1, tolerance: 0, fontType, width, height, glyphs };
 }
 export function parseFontProject(text: string): FontProject {
     const value = JSON.parse(text);
@@ -21,6 +22,8 @@ export function parseFontProject(text: string): FontProject {
     const fontType = value.fontType === undefined ? 'buff' : value.fontType;
     if (!['buff', 'bar', 'familiar'].includes(fontType)) throw new Error('Invalid font type.');
     const clean = newFontProject(value.width, value.height, fontType);
+    clean.tolerance = value.tolerance ?? 0;
+    if (!validTolerance(clean.tolerance!)) throw new Error('Tolerance must be a whole number from 0 to 255.');
     for (const char of fontCharacters(clean)) {
         const glyph = value.glyphs?.[char];
         if (!glyph || !Array.isArray(glyph.samples) || glyph.samples.length > 100 || !Array.isArray(glyph.ignored) ||
@@ -39,7 +42,7 @@ export function compareGlyph(project: FontProject, character: string): Uint8Clam
     if (!samples.length) return result;
     for (let i = 0; i < result.length; i += 4) {
         if (ignored.includes(i / 4) || samples[0].pixels[i + 3] !== 255) continue;
-        if (samples.every(sample => [0, 1, 2, 3].every(channel => sample.pixels[i + channel] === samples[0].pixels[i + channel]))) {
+        if (pixelsWithinTolerance(samples.map(sample => sample.pixels), i, project.tolerance ?? 0)) {
             result.set(samples[0].pixels.slice(i, i + 4), i);
         }
     }

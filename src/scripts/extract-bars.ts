@@ -1,3 +1,4 @@
+import { pixelsWithinTolerance, validTolerance } from './pixel-tolerance';
 import { addPixelEditor } from './pixel-editor';
 export const BAR_TARGETS = [
     { label: 'Health', filename: 'health.png' },
@@ -8,18 +9,18 @@ export const BAR_TARGETS = [
 export function validBarCrop(x: number,y: number,w: number,h: number,width: number,height: number): boolean {
     return [x,y,w,h].every(Number.isInteger)&&x>=0&&y>=0&&w>0&&h>0&&w<=128&&h<=128&&x+w<=width&&y+h<=height;
 }
-export function compareBarSamples(samples: ImageData[]): Uint8ClampedArray {
+export function compareBarSamples(samples: ImageData[], tolerance = 0): Uint8ClampedArray {
     if(samples.length<2)throw new Error('Add at least two aligned samples.');
     const first=samples[0];
     if(samples.some(s=>s.width!==first.width||s.height!==first.height))throw new Error('Use the same crop width and height for every sample.');
     const out=new Uint8ClampedArray(first.data);
-    for(let i=0;i<out.length;i+=4)if(first.data[i+3]!==255||samples.some(s=>[0,1,2,3].some(c=>s.data[i+c]!==first.data[i+c])))out.fill(0,i,i+4);
+    for(let i=0;i<out.length;i+=4)if(first.data[i+3]!==255||!pixelsWithinTolerance(samples.map(s=>s.data),i,tolerance))out.fill(0,i,i+4);
     if(!out.some((v,i)=>i%4===3&&v>0))throw new Error('No matching pixels remain. Check alignment or select a more stable part of the bar.');
     return out;
 }
 export function createBarExtraction(host:HTMLElement, registerUrl:(url:string)=>void) {
     const heading=document.createElement('div');heading.className='bar-extract-tools';
-    heading.innerHTML='<h3>Bar locator</h3><p>Crop a stable icon or corner, avoiding the changing fill and numbers. Use matching crop sizes across screenshots.</p><select aria-label="Bar image name"></select><p>Yellow = locator crop. Cyan = the current reader area (125 × 27, starting 5 pixels left/up). Position the locator so that area includes the bar numbers.</p><button type="button">Compare samples</button><p role="status"></p><div class="bar-sample-list"></div><div class="bar-comparison"></div><p>Save the PNG in src/images/100%/ and rebuild. No top-40% mask is applied.</p>';
+    heading.innerHTML='<h3>Bar locator</h3><p>Crop a stable icon or corner, avoiding the changing fill and numbers. Use matching crop sizes across screenshots.</p><select aria-label="Bar image name"></select><p>Yellow = locator crop. Cyan = the current reader area (125 × 27, starting 5 pixels left/up). Position the locator so that area includes the bar numbers.</p><label>Comparison tolerance <input class="bar-tolerance" type="number" min="0" max="255" step="1" value="0"></label><p>0 = exact; maximum RGB difference across all samples, inclusive. Compare again to apply changes and reset pixel edits.</p><button type="button">Compare samples</button><p role="status"></p><div class="bar-sample-list"></div><div class="bar-comparison"></div><p>Save the PNG in src/images/100%/ and rebuild. No top-40% mask is applied.</p>';
     host.appendChild(heading);
     const target=heading.querySelector('select')!;BAR_TARGETS.forEach(t=>target.add(new Option(t.label,t.filename)));
     const status=heading.querySelector('[role="status"]')!;
@@ -39,7 +40,7 @@ export function createBarExtraction(host:HTMLElement, registerUrl:(url:string)=>
     const compare=heading.querySelector('button')!;
     compare.onclick=async()=>{
         compare.disabled=true;
-        try{const data=compareBarSamples(samples.map(s=>s.pixels));const pixels=new ImageData(samples[0].pixels.width,samples[0].pixels.height);pixels.data.set(data);comparison.textContent='';await showPng(pixels,comparison,'Download comparison');status.textContent=`Compared ${samples.length} samples; differences are transparent.`;}
+        try{const tolerance=Number(heading.querySelector<HTMLInputElement>('.bar-tolerance')!.value);if(!validTolerance(tolerance))throw new Error('Tolerance must be a whole number from 0 to 255.');const data=compareBarSamples(samples.map(s=>s.pixels),tolerance);const pixels=new ImageData(samples[0].pixels.width,samples[0].pixels.height);pixels.data.set(data);comparison.textContent='';await showPng(pixels,comparison,'Download comparison');status.textContent=`Compared ${samples.length} samples; differences are transparent.`;}
         catch(e){status.textContent=(e as Error).message;}finally{compare.disabled=false;}
     };
     return {addSource(canvas:HTMLCanvasElement,section:HTMLElement,name:string){

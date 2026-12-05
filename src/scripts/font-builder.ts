@@ -1,3 +1,4 @@
+import { validTolerance } from './pixel-tolerance';
 import { FONT_TYPES, FontType, fontCharacters, FontProject, newFontProject, parseFontProject, compareGlyph, glyphReady, buildFontSheet, findFontMatches } from './font-builder-model';
 import { initCapturePanel } from './alt1-capture';
 
@@ -8,6 +9,7 @@ export function initFontBuilder(): void {
         <div class="font-actions"><button id="font-save">Save project</button><label>Load project<input id="font-load" type="file" accept=".json" hidden></label><button id="font-clear">Clear</button></div>
         <p id="font-status" role="status"></p>
         <div class="font-actions"><label>Cell W <input id="font-width" type="number" min="1" max="32" value="6"></label><label>H <input id="font-height" type="number" min="1" max="32" value="9"></label><button id="font-size">Set size</button></div>
+        <label>Comparison tolerance <input id="font-tolerance" type="number" min="0" max="255" step="1" value="0"></label><p class="settings-help">Maximum RGB difference across all samples (inclusive). 0 = exact. Transparency must match.</p>
         <div id="font-characters" aria-label="Character checklist"></div>
         <label class="font-upload">Add screenshots <input id="font-files" type="file" accept="image/png" multiple></label>
         <select id="font-source" aria-label="Source screenshot"></select>
@@ -70,6 +72,7 @@ export function initFontBuilder(): void {
     };
     const render = () => {
         el<HTMLSelectElement>('font-type').value = project.fontType;
+        el<HTMLInputElement>('font-tolerance').value = String(project.tolerance ?? 0);
         el('font-export').textContent = 'Export ' + FONT_TYPES[project.fontType].filename;
         el<HTMLInputElement>('font-width').value = String(project.width); el<HTMLInputElement>('font-height').value = String(project.height);
         const checklist = el('font-characters'); checklist.textContent = '';
@@ -135,6 +138,11 @@ export function initFontBuilder(): void {
         const index = y * project.width + x, ignored = project.glyphs[character].ignored;
         project.glyphs[character].ignored = ignored.includes(index) ? ignored.filter(n => n !== index) : [...ignored, index]; save(); render();
     };
+    el('font-tolerance').addEventListener('change', () => {
+        const value = number('font-tolerance');
+        if (!validTolerance(value)) { status('Tolerance must be a whole number from 0 to 255.'); render(); return; }
+        project.tolerance = value; save(); render();
+    });
     el('font-reset-mask').onclick = () => { project.glyphs[character].ignored = []; save(); render(); };
     el('font-size').onclick = () => {
         if ([...fontCharacters(project)].some(char => project.glyphs[char].samples.length)) { status('Save your project, then Clear before changing cell dimensions.'); render(); return; }

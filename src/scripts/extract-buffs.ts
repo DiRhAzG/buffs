@@ -1,3 +1,4 @@
+import { pixelsWithinTolerance, validTolerance } from './pixel-tolerance';
 import { initCapturePanel } from './alt1-capture';
 import { addBuffNaming } from './buff-image-naming';
 import { createBarExtraction } from './extract-bars';
@@ -35,17 +36,16 @@ export function keepTopInterior(data: Uint8ClampedArray, width: number, height: 
     return result;
 }
 
-export function matchingBuffPixels(images: { width: number; height: number; data: Uint8ClampedArray }[]): Uint8ClampedArray {
+export function matchingBuffPixels(images: { width: number; height: number; data: Uint8ClampedArray }[], tolerance = 0): Uint8ClampedArray {
     if (images.length < 2) throw new Error('Choose at least two images to compare.');
     const first = images[0];
     if (images.some(image => image.width !== first.width || image.height !== first.height)) {
         throw new Error('Comparison requires icons of the same size. Individual crops are still available.');
     }
     const result = new Uint8ClampedArray(first.data);
-    // Compare uses variance 1 with strict bounds: all four integer channels must match exactly.
+    // Preserve the first sample color when every sample is within the inclusive tolerance.
     for (let i = 0; i < result.length; i += 4) {
-        if (images.some(image => image.data[i] !== first.data[i] || image.data[i + 1] !== first.data[i + 1] ||
-            image.data[i + 2] !== first.data[i + 2] || image.data[i + 3] !== first.data[i + 3])) {
+        if (!pixelsWithinTolerance(images.map(image => image.data), i, tolerance)) {
             result.fill(0, i, i + 4);
         }
     }
@@ -205,14 +205,24 @@ export function initBuffExtractor(): void {
             message.textContent = error instanceof Error ? error.message : 'Could not group the extracted buffs.';
             results.appendChild(message);
         }
-        async function renderComparison(crops: ImageData[], section: HTMLElement, label: string, filename: string) {
+        async function renderComparison(crops: ImageData[], section: HTMLElement, label: string, filename: string, tolerance = 0) {
             const oldUrl = section.querySelector('a')?.href;
             if (oldUrl) { URL.revokeObjectURL(oldUrl); urls = urls.filter(url => url !== oldUrl); }
             section.textContent = '';
             const title = document.createElement('h3'); title.textContent = label;
             section.appendChild(title);
+            const control = document.createElement('label'); control.textContent = 'Comparison tolerance ';
+            const field = document.createElement('input'); field.type = 'number'; field.min = '0'; field.max = '255'; field.step = '1'; field.value = String(tolerance);
+            field.setAttribute('aria-label', 'Comparison tolerance'); control.appendChild(field); section.appendChild(control);
+            const help = document.createElement('p'); help.className = 'settings-help'; help.textContent = '0 = exact; maximum RGB difference across all samples, inclusive. Changing tolerance rebuilds the result and resets pixel edits.'; section.appendChild(help);
+            field.onchange = async () => {
+                const value = Number(field.value);
+                if (!validTolerance(value)) { field.value = String(tolerance); return; }
+                field.disabled = true;
+                await renderComparison(crops, section, label, filename, value);
+            };
             try {
-                const matching = keepTopInterior(matchingBuffPixels(crops), crops[0].width, crops[0].height);
+                const matching = keepTopInterior(matchingBuffPixels(crops, tolerance), crops[0].width, crops[0].height);
                 const canvas = document.createElement('canvas'); canvas.width = crops[0].width; canvas.height = crops[0].height;
                 const context = canvas.getContext('2d')!;
                 const pixels = context.createImageData(canvas.width, canvas.height); pixels.data.set(matching);
