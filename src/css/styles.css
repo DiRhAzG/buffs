@@ -347,3 +347,5 @@ input[type="range"] {
 .extracted-buff, .extract-url-actions { flex-wrap: wrap; }
 .extracted-buff a { overflow-wrap: anywhere; }
 #extractUrls { box-sizing: border-box; }
+
+.font-comparison { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 12px; }

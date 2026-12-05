@@ -12,7 +12,6 @@ export function initFontBuilder(): void {
         <div class="font-actions"><button id="font-save">Save project</button><label>Load project<input id="font-load" type="file" accept=".json" hidden></label><button id="font-clear">Clear</button></div>
         <p id="font-status" role="status"></p>
         <div class="font-actions"><label>Cell W <input id="font-width" type="number" min="1" max="32" value="6"></label><label>H <input id="font-height" type="number" min="1" max="32" value="9"></label><button id="font-size">Set size</button></div>
-        <label>Comparison tolerance <input id="font-tolerance" type="number" min="0" max="255" step="1" value="0"></label>
         <div id="font-characters" aria-label="Character checklist"></div>
         <label class="font-upload"><input aria-label="Add screenshots" id="font-files" type="file" accept="image/png" multiple></label>
         <select id="font-source" aria-label="Source screenshot"></select>
@@ -21,7 +20,7 @@ export function initFontBuilder(): void {
         <button id="font-add">Add sample for 0</button>
         <div id="font-samples"></div>
         <h3 id="font-preview-title">0 · compared pixels</h3>
-        <canvas id="font-preview" aria-label="Click a pixel to ignore or restore it"></canvas>
+        <div class="font-comparison"><canvas id="font-preview" aria-label="Click a pixel to ignore or restore it"></canvas><label>Comparison tolerance <input id="font-tolerance" type="number" min="0" max="255" step="1" value="0"></label></div>
         <button id="font-reset-mask">Reset ignored pixels</button>
         <p id="font-progress"></p><button id="font-export">Export buff_numbers.png</button>
         <h3>Test recognition</h3><button type="button" id="font-read-area">Read selected area</button><label>New screenshot <input id="font-test" type="file" accept="image/png"></label>
@@ -72,7 +71,7 @@ export function initFontBuilder(): void {
     };
     const render = () => {
         el<HTMLSelectElement>('font-type').value = project.fontType;
-        el<HTMLInputElement>('font-tolerance').value = String(project.tolerance ?? 0);
+        el<HTMLInputElement>('font-tolerance').value = String(project.glyphs[character].tolerance ?? project.tolerance ?? 0);
         el('font-export').textContent = 'Export ' + FONT_TYPES[project.fontType].filename;
         el<HTMLInputElement>('font-width').value = String(project.width); el<HTMLInputElement>('font-height').value = String(project.height);
         const checklist = el('font-characters'); checklist.textContent = '';
@@ -141,7 +140,7 @@ export function initFontBuilder(): void {
     el('font-tolerance').addEventListener('change', () => {
         const value = number('font-tolerance');
         if (!validTolerance(value)) { status('Tolerance must be a whole number from 0 to 255.'); render(); return; }
-        project.tolerance = value; save(); render();
+        project.glyphs[character].tolerance = value; save(); render();
     });
     el('font-reset-mask').onclick = () => { project.glyphs[character].ignored = []; save(); render(); };
     el('font-size').onclick = () => {

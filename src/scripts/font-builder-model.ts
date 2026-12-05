@@ -8,7 +8,7 @@ export const FONT_TYPES = {
 };
 export const fontCharacters = (project: FontProject) => FONT_TYPES[project.fontType].characters;
 export interface FontSample { name: string; pixels: number[]; }
-export interface FontGlyph { samples: FontSample[]; ignored: number[]; }
+export interface FontGlyph { tolerance?: number; samples: FontSample[]; ignored: number[]; }
 export interface FontProject { version: 1; tolerance?: number; fontType: FontType; width: number; height: number; glyphs: { [character: string]: FontGlyph }; }
 export function newFontProject(width = 6, height = 9, fontType: FontType = 'buff'): FontProject {
     const glyphs: FontProject['glyphs'] = {};
@@ -28,7 +28,9 @@ export function parseFontProject(text: string): FontProject {
         const glyph = value.glyphs?.[char];
         if (!glyph || !Array.isArray(glyph.samples) || glyph.samples.length > 100 || !Array.isArray(glyph.ignored) ||
             glyph.ignored.some((n: number) => !Number.isInteger(n) || n < 0 || n >= value.width * value.height)) throw new Error('Invalid character samples.');
-        clean.glyphs[char] = { ignored: [...glyph.ignored], samples: glyph.samples.map((sample: FontSample) => {
+        const tolerance = glyph.tolerance ?? clean.tolerance ?? 0;
+        if (!validTolerance(tolerance)) throw new Error('Tolerance must be a whole number from 0 to 255.');
+        clean.glyphs[char] = { ...(glyph.tolerance !== undefined ? {tolerance} : {}), ignored: [...glyph.ignored], samples: glyph.samples.map((sample: FontSample) => {
             if (typeof sample.name !== 'string' || !Array.isArray(sample.pixels) || sample.pixels.length !== value.width * value.height * 4 ||
                 sample.pixels.some(n => !Number.isInteger(n) || n < 0 || n > 255)) throw new Error('Invalid sample pixels.');
             return { name: sample.name, pixels: [...sample.pixels] };
@@ -42,7 +44,7 @@ export function compareGlyph(project: FontProject, character: string): Uint8Clam
     if (!samples.length) return result;
     for (let i = 0; i < result.length; i += 4) {
         if (ignored.includes(i / 4) || samples[0].pixels[i + 3] !== 255) continue;
-        if (pixelsWithinTolerance(samples.map(sample => sample.pixels), i, project.tolerance ?? 0)) {
+        if (pixelsWithinTolerance(samples.map(sample => sample.pixels), i, project.glyphs[character].tolerance ?? project.tolerance ?? 0)) {
             result.set(samples[0].pixels.slice(i, i + 4), i);
         }
     }

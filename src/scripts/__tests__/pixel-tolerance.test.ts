@@ -26,3 +26,13 @@ it('saves font tolerance, loads legacy drafts as exact, and still excludes trans
     p.glyphs['0'].samples[1].pixels[3]=254;
     expect(Array.from(compareGlyph(p,'0'))).toEqual([0,0,0,0]);
 });
+it('keeps tolerance independent for each glyph and preserves it in saved projects', () => {
+    const p = newFontProject(1,1);
+    for (const char of ['0','1']) p.glyphs[char].samples=[100,105].map(v=>({name:'sample',pixels:[v,100,100,255]}));
+    p.glyphs['0'].tolerance=5;
+    expect(compareGlyph(p,'0')[3]).toBe(255);
+    expect(compareGlyph(p,'1')[3]).toBe(0);
+    const loaded=parseFontProject(JSON.stringify(p));
+    expect(compareGlyph(loaded,'0')[3]).toBe(255);
+    expect(compareGlyph(loaded,'1')[3]).toBe(0);
+});

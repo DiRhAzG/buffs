@@ -232,7 +232,7 @@ export function initBuffExtractor(): void {
                 const row = document.createElement('div'); row.className = 'extracted-buff comparison-buff';
                 const preview = document.createElement('img'); preview.src = url; preview.alt = 'Pixels shared by all extracted icons'; preview.width = canvas.width; preview.height = canvas.height;
                 const link = document.createElement('a'); link.href = url; link.download = filename; link.textContent = `Download comparison · ${canvas.width} × ${canvas.height}`;
-                row.appendChild(preview); row.appendChild(link); section.appendChild(row);
+                row.appendChild(preview); row.appendChild(control); row.appendChild(link); section.appendChild(row);
                 addBuffNaming(row, link, filename);
                 addPixelEditor(section, pixels, link, preview);
                 const note = document.createElement('p');
