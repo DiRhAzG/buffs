@@ -171,7 +171,7 @@ export function readNumbers(buffer, type = "") {
                             if (!match) continue;
                             // console.log(a);
                             // All pixels in number match, so add it to our number array
-                            numberMatch.push({ startWidth: bw, startHeight: bh, num: a });
+                            numberMatch.push({ startWidth: bw, startHeight: bh, num: a, x: bw - nbw, y: bh - nbh, width: numBuffer.width, height: numBuffer.height });
                         }
                     }
                     
@@ -191,6 +191,13 @@ export function readNumbers(buffer, type = "") {
     }
 
     // console.log(numberMatch);
+
+    // A sparse slash template can also match strokes inside a recognized digit.
+    // Do not let those overlapping matches truncate the value before the real slash.
+    numberMatch = numberMatch.filter(candidate => numberValues[candidate.num] !== '/' ||
+        !numberMatch.some(digit => /[0-9]/.test(numberValues[digit.num]) &&
+            candidate.startWidth >= digit.x && candidate.startWidth < digit.x + digit.width &&
+            candidate.startHeight >= digit.y && candidate.startHeight < digit.y + digit.height));
 
     // Create the full number using the array of numbers found
     if (numberMatch.length > 0) {
